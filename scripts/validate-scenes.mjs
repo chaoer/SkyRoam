@@ -124,7 +124,7 @@ export async function validateScenes(root) {
       if (info.size > 20 * 1024 * 1024 && !meta.assets?.baseUrl) {
         warnings.push(`${path.relative(root, file)} 超过 20MB，建议通过 assets.baseUrl 外链`);
       }
-      if (/\.(html|js|css)$/.test(file)) {
+      if (/\.(html|js|css)$/.test(file) && !/[\\/]vendor[\\/]/.test(file)) {
         const text = await readFile(file, 'utf8');
         if (ABSOLUTE_REF.test(text)) {
           fail(errors, file, '检测到以 / 开头的绝对路径（子路径部署会 404，请改为相对路径）');

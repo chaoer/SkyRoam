@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>黄鹤楼 · 数字孪生 | Yellow Crane Tower</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2210%22 fill=%22%23b23a2c%22/%3E%3Ctext x=%2232%22 y=%2244%22 font-size=%2236%22 text-anchor=%22middle%22 fill=%22%23f7e9cf%22%3E鹤%3C/text%3E%3C/svg%3E">
+<meta name="description" content="黄鹤楼景区三维数字孪生：蛇山地形、主楼五层四抱厦、白云阁、胜像宝塔、长江大桥与武汉三镇。" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div id="app">
+  <canvas id="scene" aria-label="黄鹤楼三维场景"></canvas>
+  <div id="vignette"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="seal" aria-hidden="true"><span>黄鹤楼</span></div>
+      <div class="brand-txt">
+        <h1>黄鹤楼<span class="dot">·</span>数字孪生</h1>
+        <p>YELLOW CRANE TOWER <i></i> 蛇山 · 武昌 · 长江南岸</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button id="btn-labels" class="chip" title="显示/隐藏景点标注">标注</button>
+      <button id="btn-help" class="chip" title="操作说明">操作</button>
+    </div>
+  </header>
+
+  <aside id="sidebar" class="panel">
+    <div class="panel-head">
+      <h2>景点导览 <small>SCENIC SPOTS</small></h2>
+      <button id="btn-poi-toggle" class="ghost" aria-label="收起">—</button>
+    </div>
+    <div class="tabs" id="poi-tabs"></div>
+    <div class="poi-scroll"><ul id="poi-list" class="poi-list"></ul></div>
+    <div class="sidebar-foot"><span>蛇山</span> 东西绵延 · 与龟山隔江相望</div>
+  </aside>
+
+  <div class="dock" id="dock">
+    <div class="dock-group" id="mode-group">
+      <button data-mode="orbit" class="dock-btn active" title="环绕观察"><b>环</b><span>环视</span></button>
+      <button data-mode="walk" class="dock-btn" title="第一人称漫步"><b>步</b><span>漫步</span></button>
+      <button data-mode="tour" class="dock-btn" title="自动巡游"><b>游</b><span>飞览</span></button>
+    </div>
+    <i class="dock-sep"></i>
+    <div class="dock-group" id="time-group">
+      <button data-time="dawn" class="dock-btn" title="清晨"><b>晨</b><span>清晨</span></button>
+      <button data-time="day" class="dock-btn active" title="正午"><b>昼</b><span>正午</span></button>
+      <button data-time="dusk" class="dock-btn" title="黄昏"><b>暮</b><span>黄昏</span></button>
+      <button data-time="night" class="dock-btn" title="夜晚"><b>夜</b><span>夜色</span></button>
+    </div>
+    <i class="dock-sep"></i>
+    <button id="btn-reset" class="dock-btn" title="回到全景"><b>归</b><span>复位</span></button>
+  </div>
+
+  <div id="minimap" class="panel">
+    <div class="mm-head"><span>景区平面</span><small>N ↑</small></div>
+    <canvas id="minimap-canvas" width="480" height="330"></canvas>
+    <div class="mm-legend"><i class="lg-tower"></i>主楼 <i class="lg-spot"></i>景点 <i class="lg-water"></i>长江</div>
+  </div>
+
+  <section id="info" class="panel info" aria-live="polite">
+    <button id="info-close" class="ghost info-close" aria-label="关闭">×</button>
+    <div class="info-cat" id="info-cat">西区 · 主楼</div>
+    <h3 id="info-title">黄鹤楼</h3>
+    <p class="info-en" id="info-en">Yellow Crane Tower</p>
+    <div class="info-rule"></div>
+    <p class="info-text" id="info-text"></p>
+    <ul class="info-facts" id="info-facts"></ul>
+    <div class="info-actions">
+      <button id="btn-fly" class="btn-main">飞往此处</button>
+      <button id="btn-walk-here" class="btn-sub">在此漫步</button>
+    </div>
+  </section>
+
+  <div id="tour-bar" class="tour-bar">
+    <div class="tour-step" id="tour-step">01 / 12</div>
+    <div class="tour-text"><h3 id="tour-title"></h3><p id="tour-desc"></p></div>
+    <div class="tour-ctrl">
+      <button id="tour-prev" aria-label="上一站">‹</button>
+      <button id="tour-play" aria-label="暂停">❚❚</button>
+      <button id="tour-next" aria-label="下一站">›</button>
+    </div>
+    <div class="tour-progress"><i id="tour-progress-fill"></i></div>
+  </div>
+
+  <div id="walk-hud" class="walk-hud">
+    <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 行走</span>
+    <span><kbd>Shift</kbd> 疾行</span>
+    <span><kbd>拖拽</kbd> 转向</span>
+    <span><kbd>空格</kbd> 登高</span>
+    <span><kbd>Esc</kbd> 退出</span>
+  </div>
+  <div id="crosshair"></div>
+  <div id="toast"></div>
+
+  <div id="compass" class="compass"><span>北</span><i></i></div>
+
+  <div id="help" class="help-pop panel">
+    <h4>游览方式</h4>
+    <ul>
+      <li><b>环视</b>：按住鼠标左键旋转，滚轮缩放，右键平移。</li>
+      <li><b>漫步</b>：点击画面锁定视角，WASD 行走，Shift 疾行，空格升降，Esc 退出。</li>
+      <li><b>飞览</b>：自动沿推荐游线巡航，可暂停、切换站点。</li>
+      <li><b>景点</b>：点击左侧列表、场景中的标签或小地图圆点即可飞往。</li>
+      <li><b>时辰</b>：晨、昼、暮、夜四种光照，黄昏与夜色最宜观楼。</li>
+    </ul>
+    <p class="help-note">模型依据公开测绘资料与实景照片按示意比例重建，局部尺度经过压缩以便浏览。</p>
+  </div>
+</div>
+
+<div id="loader">
+  <div class="loader-inner">
+    <svg class="crane" viewBox="0 0 240 150" aria-hidden="true">
+      <path d="M28 96c22-4 38-16 52-34 10-13 24-23 45-23 8 0 15 2 21 5 5-8 13-13 23-13-3 5-4 10-3 14 9 4 16 12 18 22 2 10-2 18-9 24-9 8-23 11-39 9-14-2-27-8-39-17-13-10-25-14-41-13-10 1-19 5-28 12-1-1-1-3 0-6z"/>
+      <path d="M96 92c4 12 12 21 24 27-14-2-26-9-34-21z"/>
+      <circle cx="169" cy="35" r="3" fill="#b83a2b"/>
+    </svg>
+    <div class="loader-title">黄鹤楼</div>
+    <div class="loader-sub">白云千载空悠悠</div>
+    <div class="loader-bar"><i id="loader-fill"></i></div>
+    <div class="loader-status" id="loader-status">正在铺陈蛇山地形…</div>
+  </div>
+</div>
+
+<div id="err"></div>
+<script>
+  window.addEventListener('error', function (e) {
+    var el = document.getElementById('err');
+    if (el) { el.style.display = 'block'; el.textContent = '加载出错：' + (e.message || e.error || '未知错误'); }
+  });
+</script>
+<script src="vendor/three.min.js"></script>
+<script src="js/util.js"></script>
+<script src="js/textures.js"></script>
+<script src="js/geometry.js"></script>
+<script src="js/controls.js"></script>
+<script src="js/tower.js"></script>
+<script src="js/world.js"></script>
+<script src="js/park.js"></script>
+<script src="js/props.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

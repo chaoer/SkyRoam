@@ -1,901 +1,135 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-04T12:20:04.533Z",
+  "generatedAt": "2026-12-04T12:59:24.340Z",
   "scenes": [
     {
       "schemaVersion": 1,
-      "id": "huangshan",
+      "id": "yellow-crane-tower",
       "name": {
-        "zh": "黄山",
-        "en": "Mount Huang",
+        "zh": "黄鹤楼",
+        "en": "Yellow Crane Tower",
         "pinyin": [
-          "huangshan",
-          "yingkesong"
+          "huanghelou"
         ],
         "initials": [
-          "hs",
-          "yks"
+          "hhl"
         ]
       },
       "aliases": [
-        "黄山风景区",
-        "迎客松",
-        "云海"
+        "武汉黄鹤楼",
+        "蛇山"
       ],
       "type": "webgl",
       "coords": {
-        "lat": 30.134,
-        "lon": 118.167,
-        "viewZoom": 1.26
-      },
-      "clarityRadiusKm": 160,
-      "admin": {
-        "continent": "asia",
-        "countryISO": "CN",
-        "province": "安徽省",
-        "city": "黄山市",
-        "county": "黄山区"
-      },
-      "adminNames": {
-        "zh": [
-          "亚洲",
-          "中国",
-          "安徽省",
-          "黄山市",
-          "黄山区"
-        ],
-        "en": [
-          "Asia",
-          "China",
-          "Anhui",
-          "Huangshan",
-          "Huangshan District"
-        ]
-      },
-      "entry": "index.html",
-      "embed": null,
-      "thumbnail": "thumb.svg",
-      "desc": {
-        "zh": "花岗岩峰林刺破云海，峭壁上的松树与清晨的光构成水墨层次。"
-      },
-      "tags": [
-        "山岳",
-        "云海",
-        "世界遗产"
-      ],
-      "license": {
-        "code": "CC-BY-4.0",
-        "attribution": "SkyRoam Team",
-        "sourceUrl": null
-      },
-      "credits": [
-        {
-          "role": "author",
-          "name": "SkyRoam Team"
-        }
-      ],
-      "generator": {
-        "kind": "hand"
-      },
-      "assets": {
-        "format": "webgl",
-        "bytes": 0,
-        "baseUrl": null
-      },
-      "status": "live",
-      "folder": "scenes/asia/china/anhui/huangshan/huangshan",
-      "entryPath": "scenes/asia/china/anhui/huangshan/huangshan/index.html",
-      "thumbPath": "scenes/asia/china/anhui/huangshan/huangshan/thumb.svg",
-      "searchKeys": [
-        "ah",
-        "ahs",
-        "anhui",
-        "anhuisheng",
-        "asia",
-        "china",
-        "hs",
-        "hsfj",
-        "hsfjq",
-        "hsq",
-        "hss",
-        "huangshan",
-        "huangshandistrict",
-        "huangshanfengjing",
-        "huangshanfengjingqu",
-        "huangshanqu",
-        "huangshanshi",
-        "mounthuang",
-        "shanyue",
-        "shijieyichan",
-        "sjyc",
-        "sy",
-        "yazhou",
-        "yh",
-        "yingkesong",
-        "yks",
-        "yunhai",
-        "yz",
-        "zg",
-        "zhongguo",
-        "世界遗产",
-        "中国",
-        "云海",
-        "亚洲",
-        "安徽",
-        "安徽省",
-        "山岳",
-        "迎客松",
-        "黄山",
-        "黄山区",
-        "黄山市",
-        "黄山风景",
-        "黄山风景区"
-      ]
-    },
-    {
-      "schemaVersion": 1,
-      "id": "forbidden-city",
-      "name": {
-        "zh": "故宫 · 紫禁城",
-        "en": "The Forbidden City",
-        "pinyin": [
-          "gugong",
-          "zijincheng"
-        ],
-        "initials": [
-          "gg",
-          "zjc"
-        ]
-      },
-      "aliases": [
-        "故宫博物院",
-        "Palace Museum"
-      ],
-      "type": "webgl",
-      "coords": {
-        "lat": 39.9163,
-        "lon": 116.3972,
-        "viewZoom": 1.24
-      },
-      "clarityRadiusKm": 160,
-      "admin": {
-        "continent": "asia",
-        "countryISO": "CN",
-        "province": "北京市",
-        "city": "北京市",
-        "county": "东城区"
-      },
-      "adminNames": {
-        "zh": [
-          "亚洲",
-          "中国",
-          "北京市",
-          "北京市",
-          "东城区"
-        ],
-        "en": [
-          "Asia",
-          "China",
-          "Beijing",
-          "Beijing",
-          "Dongcheng"
-        ]
-      },
-      "entry": "index.html",
-      "embed": null,
-      "thumbnail": "thumb.svg",
-      "desc": {
-        "zh": "明清两代的皇家宫殿，中轴对称的红墙金瓦建筑群，世界文化遗产。"
-      },
-      "tags": [
-        "古建筑",
-        "世界遗产"
-      ],
-      "license": {
-        "code": "CC-BY-4.0",
-        "attribution": "SkyRoam Team",
-        "sourceUrl": null
-      },
-      "credits": [
-        {
-          "role": "author",
-          "name": "SkyRoam Team"
-        }
-      ],
-      "generator": {
-        "kind": "hand"
-      },
-      "assets": {
-        "format": "webgl",
-        "bytes": 0,
-        "baseUrl": null
-      },
-      "status": "live",
-      "folder": "scenes/asia/china/beijing/dongcheng/forbidden-city",
-      "entryPath": "scenes/asia/china/beijing/dongcheng/forbidden-city/index.html",
-      "thumbPath": "scenes/asia/china/beijing/dongcheng/forbidden-city/thumb.svg",
-      "searchKeys": [
-        "asia",
-        "beijing",
-        "beijingshi",
-        "bj",
-        "bjs",
-        "china",
-        "dc",
-        "dcq",
-        "dongcheng",
-        "dongchengqu",
-        "gg",
-        "gg · zjc",
-        "ggbwy",
-        "gjz",
-        "gugong",
-        "gugong · zijincheng",
-        "gugongbowuyuan",
-        "gujianzhu",
-        "palacemuseum",
-        "shijieyichan",
-        "sjyc",
-        "theforbiddencity",
-        "yazhou",
-        "yz",
-        "zg",
-        "zhongguo",
-        "zijincheng",
-        "zjc",
-        "世界遗产",
-        "东城",
-        "东城区",
-        "中国",
-        "亚洲",
-        "北京",
-        "北京市",
-        "古建筑",
-        "故宫博物院",
-        "故宫紫禁城"
-      ]
-    },
-    {
-      "schemaVersion": 1,
-      "id": "great-wall",
-      "name": {
-        "zh": "八达岭长城",
-        "en": "Badaling Great Wall",
-        "pinyin": [
-          "badalingchangcheng",
-          "changcheng"
-        ],
-        "initials": [
-          "bdlcc",
-          "cc"
-        ]
-      },
-      "aliases": [
-        "万里长城",
-        "八达岭"
-      ],
-      "type": "webgl",
-      "coords": {
-        "lat": 40.3597,
-        "lon": 116.0175,
-        "viewZoom": 1.26
-      },
-      "clarityRadiusKm": 160,
-      "admin": {
-        "continent": "asia",
-        "countryISO": "CN",
-        "province": "北京市",
-        "city": "北京市",
-        "county": "延庆区"
-      },
-      "adminNames": {
-        "zh": [
-          "亚洲",
-          "中国",
-          "北京市",
-          "北京市",
-          "延庆区"
-        ],
-        "en": [
-          "Asia",
-          "China",
-          "Beijing",
-          "Beijing",
-          "Yanqing"
-        ]
-      },
-      "entry": "index.html",
-      "embed": null,
-      "thumbnail": "thumb.svg",
-      "desc": {
-        "zh": "沿山脊蜿蜒起伏的明长城，敌楼与垛口构成标志性的锯齿剪影。"
-      },
-      "tags": [
-        "古建筑",
-        "世界遗产",
-        "山景"
-      ],
-      "license": {
-        "code": "CC-BY-4.0",
-        "attribution": "SkyRoam Team",
-        "sourceUrl": null
-      },
-      "credits": [
-        {
-          "role": "author",
-          "name": "SkyRoam Team"
-        }
-      ],
-      "generator": {
-        "kind": "hand"
-      },
-      "assets": {
-        "format": "webgl",
-        "bytes": 0,
-        "baseUrl": null
-      },
-      "status": "live",
-      "folder": "scenes/asia/china/beijing/yanqing/great-wall",
-      "entryPath": "scenes/asia/china/beijing/yanqing/great-wall/index.html",
-      "thumbPath": "scenes/asia/china/beijing/yanqing/great-wall/thumb.svg",
-      "searchKeys": [
-        "asia",
-        "badaling",
-        "badalingchangcheng",
-        "badalinggreatwall",
-        "bdl",
-        "bdlcc",
-        "beijing",
-        "beijingshi",
-        "bj",
-        "bjs",
-        "cc",
-        "changcheng",
-        "china",
-        "gjz",
-        "gujianzhu",
-        "shanjing",
-        "shijieyichan",
-        "sj",
-        "sjyc",
-        "wanlichangcheng",
-        "wlcc",
-        "yanqing",
-        "yanqingqu",
-        "yazhou",
-        "yq",
-        "yqq",
-        "yz",
-        "zg",
-        "zhongguo",
-        "万里长城",
-        "世界遗产",
-        "中国",
-        "亚洲",
-        "八达岭",
-        "八达岭长城",
-        "北京",
-        "北京市",
-        "古建筑",
-        "山景",
-        "延庆",
-        "延庆区"
-      ]
-    },
-    {
-      "schemaVersion": 1,
-      "id": "guilin",
-      "name": {
-        "zh": "桂林山水",
-        "en": "Guilin Karst Landscape",
-        "pinyin": [
-          "guilinshanshui",
-          "lijiang",
-          "yangshuo"
-        ],
-        "initials": [
-          "glss",
-          "lj",
-          "ys"
-        ]
-      },
-      "aliases": [
-        "漓江",
-        "阳朔山水",
-        "喀斯特"
-      ],
-      "type": "webgl",
-      "coords": {
-        "lat": 24.7785,
-        "lon": 110.4965,
+        "lat": 30.5449,
+        "lon": 114.3026,
         "viewZoom": 1.25
       },
       "clarityRadiusKm": 160,
       "admin": {
         "continent": "asia",
         "countryISO": "CN",
-        "province": "广西壮族自治区",
-        "city": "桂林市",
-        "county": "阳朔县"
+        "province": "湖北省",
+        "city": "武汉市",
+        "county": "武昌区"
       },
       "adminNames": {
         "zh": [
           "亚洲",
           "中国",
-          "广西壮族自治区",
-          "桂林市",
-          "阳朔县"
+          "湖北省",
+          "武汉市",
+          "武昌区"
         ],
         "en": [
           "Asia",
           "China",
-          "Guangxi",
-          "Guilin",
-          "Yangshuo"
+          "Hubei",
+          "Wuhan",
+          "Wuchang"
         ]
       },
       "entry": "index.html",
       "embed": null,
-      "thumbnail": "thumb.svg",
+      "thumbnail": "thumb.jpg",
       "desc": {
-        "zh": "漓江穿行于喀斯特峰丛之间，青绿山影与江面薄雾层层叠叠。"
+        "zh": "黄鹤楼数字孪生：蛇山地形、长江与五层主楼，可环视、漫步与飞览。"
       },
       "tags": [
-        "山水",
-        "江河",
-        "喀斯特"
+        "古建筑",
+        "名楼",
+        "长江"
       ],
       "license": {
         "code": "CC-BY-4.0",
-        "attribution": "SkyRoam Team",
+        "attribution": "chaoer",
         "sourceUrl": null
       },
       "credits": [
         {
-          "role": "author",
-          "name": "SkyRoam Team"
+          "role": "provider",
+          "name": "chaoer"
+        },
+        {
+          "role": "runtime",
+          "name": "three.js r160 (MIT)"
         }
       ],
-      "generator": {
-        "kind": "hand"
-      },
       "assets": {
         "format": "webgl",
         "bytes": 0,
         "baseUrl": null
       },
       "status": "live",
-      "folder": "scenes/asia/china/guangxi/guilin/guilin",
-      "entryPath": "scenes/asia/china/guangxi/guilin/guilin/index.html",
-      "thumbPath": "scenes/asia/china/guangxi/guilin/guilin/thumb.svg",
+      "folder": "scenes/asia/china/hubei/wuhan/yellow-crane-tower",
+      "entryPath": "scenes/asia/china/hubei/wuhan/yellow-crane-tower/index.html",
+      "thumbPath": "scenes/asia/china/hubei/wuhan/yellow-crane-tower/thumb.jpg",
       "searchKeys": [
         "asia",
+        "changjiang",
         "china",
-        "gl",
-        "gls",
-        "glss",
-        "guangxi",
-        "guangxizhuangzu",
-        "guangxizhuangzuzizhiqu",
-        "guilin",
-        "guilinkarstlandscape",
-        "guilinshanshui",
-        "guilinshi",
-        "gxzz",
-        "gxzzzzq",
-        "jh",
-        "jianghe",
-        "kasite",
-        "kst",
-        "lijiang",
-        "lj",
-        "shanshui",
+        "cj",
+        "gjz",
+        "gujianzhu",
+        "hb",
+        "hbs",
+        "hhl",
+        "huanghelou",
+        "hubei",
+        "hubeisheng",
+        "minglou",
+        "ml",
+        "sheshan",
         "ss",
-        "yangshuo",
-        "yangshuoshanshui",
-        "yangshuoxian",
+        "wc",
+        "wcq",
+        "wh",
+        "whhhl",
+        "whs",
+        "wuchang",
+        "wuchangqu",
+        "wuhan",
+        "wuhanhuanghelou",
+        "wuhanshi",
         "yazhou",
-        "ys",
-        "ysss",
-        "ysx",
+        "yellowcranetower",
         "yz",
         "zg",
         "zhongguo",
-        "中国",
-        "亚洲",
-        "喀斯特",
-        "山水",
-        "广西壮族",
-        "广西壮族自治区",
-        "桂林",
-        "桂林山水",
-        "桂林市",
-        "江河",
-        "漓江",
-        "阳朔",
-        "阳朔县",
-        "阳朔山水"
-      ]
-    },
-    {
-      "schemaVersion": 1,
-      "id": "terracotta-army",
-      "name": {
-        "zh": "兵马俑",
-        "en": "Terracotta Army",
-        "pinyin": [
-          "bingmayong"
-        ],
-        "initials": [
-          "bmy"
-        ]
-      },
-      "aliases": [
-        "秦始皇兵马俑",
-        "临潼"
-      ],
-      "type": "webgl",
-      "coords": {
-        "lat": 34.3841,
-        "lon": 109.2785,
-        "viewZoom": 1.25
-      },
-      "clarityRadiusKm": 160,
-      "admin": {
-        "continent": "asia",
-        "countryISO": "CN",
-        "province": "陕西省",
-        "city": "西安市",
-        "county": "临潼区"
-      },
-      "adminNames": {
-        "zh": [
-          "亚洲",
-          "中国",
-          "陕西省",
-          "西安市",
-          "临潼区"
-        ],
-        "en": [
-          "Asia",
-          "China",
-          "Shaanxi",
-          "Xi'an",
-          "Lintong"
-        ]
-      },
-      "entry": "index.html",
-      "embed": null,
-      "thumbnail": "thumb.svg",
-      "desc": {
-        "zh": "地下俑坑中列阵的陶俑，黄土侧光与幽暗空间构成考古现场的氛围。"
-      },
-      "tags": [
-        "考古",
-        "世界遗产",
-        "历史"
-      ],
-      "license": {
-        "code": "CC-BY-4.0",
-        "attribution": "SkyRoam Team",
-        "sourceUrl": null
-      },
-      "credits": [
-        {
-          "role": "author",
-          "name": "SkyRoam Team"
-        }
-      ],
-      "generator": {
-        "kind": "hand"
-      },
-      "assets": {
-        "format": "webgl",
-        "bytes": 0,
-        "baseUrl": null
-      },
-      "status": "live",
-      "folder": "scenes/asia/china/shaanxi/xian/terracotta-army",
-      "entryPath": "scenes/asia/china/shaanxi/xian/terracotta-army/index.html",
-      "thumbPath": "scenes/asia/china/shaanxi/xian/terracotta-army/thumb.svg",
-      "searchKeys": [
-        "asia",
-        "bingmayong",
-        "bmy",
-        "china",
-        "kaogu",
-        "kg",
-        "lintong",
-        "lintongqu",
-        "lishi",
-        "ls",
-        "lt",
-        "ltq",
-        "qinshihuangbingmayong",
-        "qshbmy",
-        "shaanxi",
-        "shanxi",
-        "shanxisheng",
-        "shijieyichan",
-        "sjyc",
-        "sx",
-        "sxs",
-        "terracottaarmy",
-        "xa",
-        "xas",
-        "xian",
-        "xianshi",
-        "yazhou",
-        "yz",
-        "zg",
-        "zhongguo",
-        "世界遗产",
-        "中国",
-        "临潼",
-        "临潼区",
-        "亚洲",
-        "兵马俑",
-        "历史",
-        "秦始皇兵马俑",
-        "考古",
-        "西安",
-        "西安市",
-        "陕西",
-        "陕西省"
-      ]
-    },
-    {
-      "schemaVersion": 1,
-      "id": "oriental-pearl",
-      "name": {
-        "zh": "东方明珠",
-        "en": "Oriental Pearl Tower",
-        "pinyin": [
-          "dongfangmingzhu"
-        ],
-        "initials": [
-          "dfmz"
-        ]
-      },
-      "aliases": [
-        "明珠塔",
-        "上海夜景"
-      ],
-      "type": "webgl",
-      "coords": {
-        "lat": 31.2397,
-        "lon": 121.4998,
-        "viewZoom": 1.24
-      },
-      "clarityRadiusKm": 160,
-      "admin": {
-        "continent": "asia",
-        "countryISO": "CN",
-        "province": "上海市",
-        "city": "上海市",
-        "county": "浦东新区"
-      },
-      "adminNames": {
-        "zh": [
-          "亚洲",
-          "中国",
-          "上海市",
-          "上海市",
-          "浦东新区"
-        ],
-        "en": [
-          "Asia",
-          "China",
-          "Shanghai",
-          "Shanghai",
-          "Pudong"
-        ]
-      },
-      "entry": "index.html",
-      "embed": null,
-      "thumbnail": "thumb.svg",
-      "desc": {
-        "zh": "三球一线的电视塔与陆家嘴夜色，黄浦江面映着城市灯火。"
-      },
-      "tags": [
-        "城市",
-        "夜景",
-        "地标"
-      ],
-      "license": {
-        "code": "CC-BY-4.0",
-        "attribution": "SkyRoam Team",
-        "sourceUrl": null
-      },
-      "credits": [
-        {
-          "role": "author",
-          "name": "SkyRoam Team"
-        }
-      ],
-      "generator": {
-        "kind": "hand"
-      },
-      "assets": {
-        "format": "webgl",
-        "bytes": 0,
-        "baseUrl": null
-      },
-      "status": "live",
-      "folder": "scenes/asia/china/shanghai/pudong/oriental-pearl",
-      "entryPath": "scenes/asia/china/shanghai/pudong/oriental-pearl/index.html",
-      "thumbPath": "scenes/asia/china/shanghai/pudong/oriental-pearl/thumb.svg",
-      "searchKeys": [
-        "asia",
-        "cheng",
-        "chengshi",
-        "china",
-        "cs",
-        "db",
-        "dfmz",
-        "dibiao",
-        "dongfangmingzhu",
-        "mingzhuta",
-        "mzt",
-        "orientalpearltower",
-        "pdx",
-        "pdxq",
-        "pudong",
-        "pudongxin",
-        "pudongxinqu",
-        "sh",
-        "shanghai",
-        "shanghaishi",
-        "shanghaiyejing",
-        "shs",
-        "shyj",
-        "yazhou",
-        "yejing",
-        "yj",
-        "yz",
-        "zg",
-        "zhongguo",
-        "上海",
-        "上海夜景",
-        "上海市",
-        "东方明珠",
-        "中国",
-        "亚洲",
-        "地标",
-        "城",
-        "城市",
-        "夜景",
-        "明珠塔",
-        "浦东新",
-        "浦东新区"
-      ]
-    },
-    {
-      "schemaVersion": 1,
-      "id": "potala-palace",
-      "name": {
-        "zh": "布达拉宫",
-        "en": "Potala Palace",
-        "pinyin": [
-          "budalagong"
-        ],
-        "initials": [
-          "bdlg"
-        ]
-      },
-      "aliases": [
-        "红山宫堡",
-        "拉萨"
-      ],
-      "type": "webgl",
-      "coords": {
-        "lat": 29.6578,
-        "lon": 91.1172,
-        "viewZoom": 1.25
-      },
-      "clarityRadiusKm": 160,
-      "admin": {
-        "continent": "asia",
-        "countryISO": "CN",
-        "province": "西藏自治区",
-        "city": "拉萨市",
-        "county": "城关区"
-      },
-      "adminNames": {
-        "zh": [
-          "亚洲",
-          "中国",
-          "西藏自治区",
-          "拉萨市",
-          "城关区"
-        ],
-        "en": [
-          "Asia",
-          "China",
-          "Tibet",
-          "Lhasa",
-          "Chengguan"
-        ]
-      },
-      "entry": "index.html",
-      "embed": null,
-      "thumbnail": "thumb.svg",
-      "desc": {
-        "zh": "依红山而建的宫堡，白宫与红宫层层收分，高原阳光下的经幡猎猎。"
-      },
-      "tags": [
-        "古建筑",
-        "世界遗产",
-        "高原"
-      ],
-      "license": {
-        "code": "CC-BY-4.0",
-        "attribution": "SkyRoam Team",
-        "sourceUrl": null
-      },
-      "credits": [
-        {
-          "role": "author",
-          "name": "SkyRoam Team"
-        }
-      ],
-      "generator": {
-        "kind": "hand"
-      },
-      "assets": {
-        "format": "webgl",
-        "bytes": 0,
-        "baseUrl": null
-      },
-      "status": "live",
-      "folder": "scenes/asia/china/tibet/lhasa/potala-palace",
-      "entryPath": "scenes/asia/china/tibet/lhasa/potala-palace/index.html",
-      "thumbPath": "scenes/asia/china/tibet/lhasa/potala-palace/thumb.svg",
-      "searchKeys": [
-        "asia",
-        "bdlg",
-        "budalagong",
-        "cg",
-        "cgq",
-        "chengguan",
-        "chengguanqu",
-        "china",
-        "gaoyuan",
-        "gjz",
-        "gujianzhu",
-        "gy",
-        "hongshangongbao",
-        "hsgb",
-        "lasa",
-        "lasashi",
-        "lhasa",
-        "ls",
-        "lss",
-        "potalapalace",
-        "shijieyichan",
-        "sjyc",
-        "tibet",
-        "xizang",
-        "xizangzizhiqu",
-        "xz",
-        "xzzzq",
-        "yazhou",
-        "yz",
-        "zg",
-        "zhongguo",
-        "世界遗产",
         "中国",
         "亚洲",
         "古建筑",
-        "城关",
-        "城关区",
-        "布达拉宫",
-        "拉萨",
-        "拉萨市",
-        "红山宫堡",
-        "西藏",
-        "西藏自治区",
-        "高原"
+        "名楼",
+        "武昌",
+        "武昌区",
+        "武汉",
+        "武汉市",
+        "武汉黄鹤楼",
+        "湖北",
+        "湖北省",
+        "蛇山",
+        "长江",
+        "黄鹤楼"
       ]
     },
     {
@@ -905,12 +139,10 @@
         "zh": "西湖",
         "en": "West Lake",
         "pinyin": [
-          "xihu",
-          "leifengta"
+          "xihu"
         ],
         "initials": [
-          "xh",
-          "lft"
+          "xh"
         ]
       },
       "aliases": [
@@ -952,7 +184,7 @@
       "embed": null,
       "thumbnail": "thumb.svg",
       "desc": {
-        "zh": "湖光山色里的雷峰塔与断桥，垂柳、夕照与一叶小舟。"
+        "zh": "西湖景区三维数字孪生：湖山、塔影、长堤与四季晨昏。"
       },
       "tags": [
         "湖泊",
@@ -961,18 +193,27 @@
       ],
       "license": {
         "code": "CC-BY-4.0",
-        "attribution": "SkyRoam Team",
+        "attribution": "chaoer",
         "sourceUrl": null
       },
       "credits": [
         {
-          "role": "author",
-          "name": "SkyRoam Team"
+          "role": "provider",
+          "name": "chaoer"
+        },
+        {
+          "role": "runtime",
+          "name": "three.js r128 (MIT)"
+        },
+        {
+          "role": "runtime",
+          "name": "Tailwind CSS (MIT)"
+        },
+        {
+          "role": "runtime",
+          "name": "Lucide (ISC)"
         }
       ],
-      "generator": {
-        "kind": "hand"
-      },
       "assets": {
         "format": "webgl",
         "bytes": 0,
@@ -1041,24 +282,18 @@
           "en": "Asia"
         },
         "centroid": {
-          "lat": 32.9285,
-          "lon": 112.8279
+          "lat": 30.4294,
+          "lon": 117.2257
         },
         "bbox": {
-          "minLat": 24.7785,
-          "maxLat": 40.3597,
-          "minLon": 91.1172,
-          "maxLon": 121.4998
+          "minLat": 30.2489,
+          "maxLat": 30.5449,
+          "minLon": 114.3026,
+          "maxLon": 120.14
         },
-        "sceneCount": 8,
+        "sceneCount": 2,
         "sceneIds": [
-          "huangshan",
-          "forbidden-city",
-          "great-wall",
-          "guilin",
-          "terracotta-army",
-          "oriental-pearl",
-          "potala-palace",
+          "yellow-crane-tower",
           "west-lake"
         ],
         "path": [
@@ -1079,24 +314,18 @@
               "en": "China"
             },
             "centroid": {
-              "lat": 32.9285,
-              "lon": 112.8279
+              "lat": 30.4294,
+              "lon": 117.2257
             },
             "bbox": {
-              "minLat": 24.7785,
-              "maxLat": 40.3597,
-              "minLon": 91.1172,
-              "maxLon": 121.4998
+              "minLat": 30.2489,
+              "maxLat": 30.5449,
+              "minLon": 114.3026,
+              "maxLon": 120.14
             },
-            "sceneCount": 8,
+            "sceneCount": 2,
             "sceneIds": [
-              "huangshan",
-              "forbidden-city",
-              "great-wall",
-              "guilin",
-              "terracotta-army",
-              "oriental-pearl",
-              "potala-palace",
+              "yellow-crane-tower",
               "west-lake"
             ],
             "path": [
@@ -1111,450 +340,74 @@
             ],
             "children": [
               {
-                "id": "an-hui-sheng",
+                "id": "hu-bei-sheng",
                 "level": "province",
                 "name": {
-                  "zh": "安徽省",
-                  "en": "Anhui"
+                  "zh": "湖北省",
+                  "en": "Hubei"
                 },
                 "centroid": {
-                  "lat": 30.134,
-                  "lon": 118.167
+                  "lat": 30.5449,
+                  "lon": 114.3026
                 },
                 "bbox": {
-                  "minLat": 30.134,
-                  "maxLat": 30.134,
-                  "minLon": 118.167,
-                  "maxLon": 118.167
+                  "minLat": 30.5449,
+                  "maxLat": 30.5449,
+                  "minLon": 114.3026,
+                  "maxLon": 114.3026
                 },
                 "sceneCount": 1,
                 "sceneIds": [
-                  "huangshan"
+                  "yellow-crane-tower"
                 ],
                 "path": [
                   "亚洲",
                   "中国",
-                  "安徽省"
+                  "湖北省"
                 ],
                 "searchKeys": [
-                  "ah",
-                  "ahs",
-                  "anhui",
-                  "anhuisheng",
-                  "安徽",
-                  "安徽省"
+                  "hb",
+                  "hbs",
+                  "hubei",
+                  "hubeisheng",
+                  "湖北",
+                  "湖北省"
                 ],
                 "children": [
                   {
-                    "id": "huang-shan-shi",
+                    "id": "wu-han-shi",
                     "level": "city",
                     "name": {
-                      "zh": "黄山市",
-                      "en": "Huangshan"
+                      "zh": "武汉市",
+                      "en": "Wuhan"
                     },
                     "centroid": {
-                      "lat": 30.134,
-                      "lon": 118.167
+                      "lat": 30.5449,
+                      "lon": 114.3026
                     },
                     "bbox": {
-                      "minLat": 30.134,
-                      "maxLat": 30.134,
-                      "minLon": 118.167,
-                      "maxLon": 118.167
+                      "minLat": 30.5449,
+                      "maxLat": 30.5449,
+                      "minLon": 114.3026,
+                      "maxLon": 114.3026
                     },
                     "sceneCount": 1,
                     "sceneIds": [
-                      "huangshan"
+                      "yellow-crane-tower"
                     ],
                     "path": [
                       "亚洲",
                       "中国",
-                      "安徽省",
-                      "黄山市"
+                      "湖北省",
+                      "武汉市"
                     ],
                     "searchKeys": [
-                      "hs",
-                      "hss",
-                      "huangshan",
-                      "huangshanshi",
-                      "黄山",
-                      "黄山市"
-                    ],
-                    "children": []
-                  }
-                ]
-              },
-              {
-                "id": "bei-jing-shi",
-                "level": "province",
-                "name": {
-                  "zh": "北京市",
-                  "en": "Beijing"
-                },
-                "centroid": {
-                  "lat": 40.1382,
-                  "lon": 116.208
-                },
-                "bbox": {
-                  "minLat": 39.9163,
-                  "maxLat": 40.3597,
-                  "minLon": 116.0175,
-                  "maxLon": 116.3972
-                },
-                "sceneCount": 2,
-                "sceneIds": [
-                  "forbidden-city",
-                  "great-wall"
-                ],
-                "path": [
-                  "亚洲",
-                  "中国",
-                  "北京市"
-                ],
-                "searchKeys": [
-                  "beijing",
-                  "beijingshi",
-                  "bj",
-                  "bjs",
-                  "北京",
-                  "北京市"
-                ],
-                "children": [
-                  {
-                    "id": "bei-jing-shi",
-                    "level": "city",
-                    "name": {
-                      "zh": "北京市",
-                      "en": "Beijing"
-                    },
-                    "centroid": {
-                      "lat": 40.1382,
-                      "lon": 116.208
-                    },
-                    "bbox": {
-                      "minLat": 39.9163,
-                      "maxLat": 40.3597,
-                      "minLon": 116.0175,
-                      "maxLon": 116.3972
-                    },
-                    "sceneCount": 2,
-                    "sceneIds": [
-                      "forbidden-city",
-                      "great-wall"
-                    ],
-                    "path": [
-                      "亚洲",
-                      "中国",
-                      "北京市",
-                      "北京市"
-                    ],
-                    "searchKeys": [
-                      "beijing",
-                      "beijingshi",
-                      "bj",
-                      "bjs",
-                      "北京",
-                      "北京市"
-                    ],
-                    "children": []
-                  }
-                ]
-              },
-              {
-                "id": "guang-xi-zhuang-zu-zi-zhi-qu",
-                "level": "province",
-                "name": {
-                  "zh": "广西壮族自治区",
-                  "en": "Guangxi"
-                },
-                "centroid": {
-                  "lat": 24.7785,
-                  "lon": 110.4965
-                },
-                "bbox": {
-                  "minLat": 24.7785,
-                  "maxLat": 24.7785,
-                  "minLon": 110.4965,
-                  "maxLon": 110.4965
-                },
-                "sceneCount": 1,
-                "sceneIds": [
-                  "guilin"
-                ],
-                "path": [
-                  "亚洲",
-                  "中国",
-                  "广西壮族自治区"
-                ],
-                "searchKeys": [
-                  "guangxi",
-                  "guangxizhuangzu",
-                  "guangxizhuangzuzizhiqu",
-                  "gxzz",
-                  "gxzzzzq",
-                  "广西壮族",
-                  "广西壮族自治区"
-                ],
-                "children": [
-                  {
-                    "id": "gui-lin-shi",
-                    "level": "city",
-                    "name": {
-                      "zh": "桂林市",
-                      "en": "Guilin"
-                    },
-                    "centroid": {
-                      "lat": 24.7785,
-                      "lon": 110.4965
-                    },
-                    "bbox": {
-                      "minLat": 24.7785,
-                      "maxLat": 24.7785,
-                      "minLon": 110.4965,
-                      "maxLon": 110.4965
-                    },
-                    "sceneCount": 1,
-                    "sceneIds": [
-                      "guilin"
-                    ],
-                    "path": [
-                      "亚洲",
-                      "中国",
-                      "广西壮族自治区",
-                      "桂林市"
-                    ],
-                    "searchKeys": [
-                      "gl",
-                      "gls",
-                      "guilin",
-                      "guilinshi",
-                      "桂林",
-                      "桂林市"
-                    ],
-                    "children": []
-                  }
-                ]
-              },
-              {
-                "id": "shan-xi-sheng",
-                "level": "province",
-                "name": {
-                  "zh": "陕西省",
-                  "en": "Shaanxi"
-                },
-                "centroid": {
-                  "lat": 34.3841,
-                  "lon": 109.2785
-                },
-                "bbox": {
-                  "minLat": 34.3841,
-                  "maxLat": 34.3841,
-                  "minLon": 109.2785,
-                  "maxLon": 109.2785
-                },
-                "sceneCount": 1,
-                "sceneIds": [
-                  "terracotta-army"
-                ],
-                "path": [
-                  "亚洲",
-                  "中国",
-                  "陕西省"
-                ],
-                "searchKeys": [
-                  "shaanxi",
-                  "shanxi",
-                  "shanxisheng",
-                  "sx",
-                  "sxs",
-                  "陕西",
-                  "陕西省"
-                ],
-                "children": [
-                  {
-                    "id": "xi-an-shi",
-                    "level": "city",
-                    "name": {
-                      "zh": "西安市",
-                      "en": "Xi'an"
-                    },
-                    "centroid": {
-                      "lat": 34.3841,
-                      "lon": 109.2785
-                    },
-                    "bbox": {
-                      "minLat": 34.3841,
-                      "maxLat": 34.3841,
-                      "minLon": 109.2785,
-                      "maxLon": 109.2785
-                    },
-                    "sceneCount": 1,
-                    "sceneIds": [
-                      "terracotta-army"
-                    ],
-                    "path": [
-                      "亚洲",
-                      "中国",
-                      "陕西省",
-                      "西安市"
-                    ],
-                    "searchKeys": [
-                      "xa",
-                      "xas",
-                      "xian",
-                      "xianshi",
-                      "西安",
-                      "西安市"
-                    ],
-                    "children": []
-                  }
-                ]
-              },
-              {
-                "id": "shang-hai-shi",
-                "level": "province",
-                "name": {
-                  "zh": "上海市",
-                  "en": "Shanghai"
-                },
-                "centroid": {
-                  "lat": 31.2397,
-                  "lon": 121.4998
-                },
-                "bbox": {
-                  "minLat": 31.2397,
-                  "maxLat": 31.2397,
-                  "minLon": 121.4998,
-                  "maxLon": 121.4998
-                },
-                "sceneCount": 1,
-                "sceneIds": [
-                  "oriental-pearl"
-                ],
-                "path": [
-                  "亚洲",
-                  "中国",
-                  "上海市"
-                ],
-                "searchKeys": [
-                  "sh",
-                  "shanghai",
-                  "shanghaishi",
-                  "shs",
-                  "上海",
-                  "上海市"
-                ],
-                "children": [
-                  {
-                    "id": "shang-hai-shi",
-                    "level": "city",
-                    "name": {
-                      "zh": "上海市",
-                      "en": "Shanghai"
-                    },
-                    "centroid": {
-                      "lat": 31.2397,
-                      "lon": 121.4998
-                    },
-                    "bbox": {
-                      "minLat": 31.2397,
-                      "maxLat": 31.2397,
-                      "minLon": 121.4998,
-                      "maxLon": 121.4998
-                    },
-                    "sceneCount": 1,
-                    "sceneIds": [
-                      "oriental-pearl"
-                    ],
-                    "path": [
-                      "亚洲",
-                      "中国",
-                      "上海市",
-                      "上海市"
-                    ],
-                    "searchKeys": [
-                      "sh",
-                      "shanghai",
-                      "shanghaishi",
-                      "shs",
-                      "上海",
-                      "上海市"
-                    ],
-                    "children": []
-                  }
-                ]
-              },
-              {
-                "id": "xi-zang-zi-zhi-qu",
-                "level": "province",
-                "name": {
-                  "zh": "西藏自治区",
-                  "en": "Tibet"
-                },
-                "centroid": {
-                  "lat": 29.6578,
-                  "lon": 91.1172
-                },
-                "bbox": {
-                  "minLat": 29.6578,
-                  "maxLat": 29.6578,
-                  "minLon": 91.1172,
-                  "maxLon": 91.1172
-                },
-                "sceneCount": 1,
-                "sceneIds": [
-                  "potala-palace"
-                ],
-                "path": [
-                  "亚洲",
-                  "中国",
-                  "西藏自治区"
-                ],
-                "searchKeys": [
-                  "tibet",
-                  "xizang",
-                  "xizangzizhiqu",
-                  "xz",
-                  "xzzzq",
-                  "西藏",
-                  "西藏自治区"
-                ],
-                "children": [
-                  {
-                    "id": "la-sa-shi",
-                    "level": "city",
-                    "name": {
-                      "zh": "拉萨市",
-                      "en": "Lhasa"
-                    },
-                    "centroid": {
-                      "lat": 29.6578,
-                      "lon": 91.1172
-                    },
-                    "bbox": {
-                      "minLat": 29.6578,
-                      "maxLat": 29.6578,
-                      "minLon": 91.1172,
-                      "maxLon": 91.1172
-                    },
-                    "sceneCount": 1,
-                    "sceneIds": [
-                      "potala-palace"
-                    ],
-                    "path": [
-                      "亚洲",
-                      "中国",
-                      "西藏自治区",
-                      "拉萨市"
-                    ],
-                    "searchKeys": [
-                      "lasa",
-                      "lasashi",
-                      "lhasa",
-                      "ls",
-                      "lss",
-                      "拉萨",
-                      "拉萨市"
+                      "wh",
+                      "whs",
+                      "wuhan",
+                      "wuhanshi",
+                      "武汉",
+                      "武汉市"
                     ],
                     "children": []
                   }
@@ -1641,15 +494,15 @@
     ],
     "countries": {
       "CN": {
-        "sceneCount": 8,
+        "sceneCount": 2,
         "nameZh": "中国"
       }
     }
   },
   "stats": {
-    "total": 8,
+    "total": 2,
     "byType": {
-      "webgl": 8
+      "webgl": 2
     }
   }
 }

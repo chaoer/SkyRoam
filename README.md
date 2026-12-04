@@ -58,31 +58,26 @@ SkyRoam/
 
 - 场景按「洲 / 国家 / 省 / 市 / 场景 slug」五级落盘，一个文件夹即一个完整资源边界，可整体搬移、替换或删除。
 - 入口固定为文件夹内的 `index.html`；主站只通过 iframe 加载入口，不解析场景内部结构。
-- 官方示例场景固定的五级深度允许使用相对路径引用 `_shared`；三方独立场景不强制目录深度。
+- 场景目录固定的五级深度允许使用相对路径引用 `_shared`；三方独立场景不强制目录深度。
 - 超过 20MB 的资源（3DGS、视频）建议放在对象存储，通过 `meta.json` 的 `assets.baseUrl` 外链，仓库内只保留元数据与承载页。
 - `public/` 内**禁止**以 `/` 开头的绝对路径（`npm run validate` 会拦截），否则子路径部署会 404。
 - `public/data/` 下的 `scenes.json`、`geo/*.bin`、`geo/land-color.png`、`geo/relief.png`、`fog/*.png`、`admin/regions.json`、`admin/region-polygons.json` 均为构建产物，由 `npm run dev/build` 自动重新生成，请勿手改。
 
 ## 支持的景点
 
-当前收录 8 个官方示例场景，全部为程序化 WebGL、零外部模型文件；覆盖 `亚洲 > 中国 > 省 > 市` 四级索引。
+当前收录 2 个接入场景：西湖与黄鹤楼，均为可交互 WebGL 数字孪生场景；覆盖 `亚洲 > 中国 > 省 > 市` 索引。
 
 | 景点 | id | 地区（洲/国/省/市） | 类型 | 入口 | 来源 / 作者 | 许可 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 故宫 · 紫禁城 | `forbidden-city` | 亚洲 / 中国 / 北京市 / 东城区 | WebGL | `scenes/asia/china/beijing/dongcheng/forbidden-city/index.html` | 程序化生成 / SkyRoam Team | CC-BY-4.0 |
-| 八达岭长城 | `great-wall` | 亚洲 / 中国 / 北京市 / 延庆区 | WebGL | `scenes/asia/china/beijing/yanqing/great-wall/index.html` | 程序化生成 / SkyRoam Team | CC-BY-4.0 |
-| 东方明珠 | `oriental-pearl` | 亚洲 / 中国 / 上海市 / 浦东新区 | WebGL | `scenes/asia/china/shanghai/pudong/oriental-pearl/index.html` | 程序化生成 / SkyRoam Team | CC-BY-4.0 |
-| 桂林山水 | `guilin` | 亚洲 / 中国 / 广西 / 桂林市 / 阳朔县 | WebGL | `scenes/asia/china/guangxi/guilin/guilin/index.html` | 程序化生成 / SkyRoam Team | CC-BY-4.0 |
-| 布达拉宫 | `potala-palace` | 亚洲 / 中国 / 西藏 / 拉萨市 / 城关区 | WebGL | `scenes/asia/china/tibet/lhasa/potala-palace/index.html` | 程序化生成 / SkyRoam Team | CC-BY-4.0 |
-| 西湖 | `west-lake` | 亚洲 / 中国 / 浙江省 / 杭州市 / 西湖区 | WebGL | `scenes/asia/china/zhejiang/hangzhou/west-lake/index.html` | 程序化生成 / SkyRoam Team | CC-BY-4.0 |
-| 黄山 | `huangshan` | 亚洲 / 中国 / 安徽省 / 黄山市 / 黄山区 | WebGL | `scenes/asia/china/anhui/huangshan/huangshan/index.html` | 程序化生成 / SkyRoam Team | CC-BY-4.0 |
-| 兵马俑 | `terracotta-army` | 亚洲 / 中国 / 陕西省 / 西安市 / 临潼区 | WebGL | `scenes/asia/china/shaanxi/xian/terracotta-army/index.html` | 程序化生成 / SkyRoam Team | CC-BY-4.0 |
+| 西湖 | `west-lake` | 亚洲 / 中国 / 浙江省 / 杭州市 / 西湖区 | WebGL | `scenes/asia/china/zhejiang/hangzhou/west-lake/index.html` | 场景提供者 / chaoer | CC-BY-4.0 |
+| 黄鹤楼 | `yellow-crane-tower` | 亚洲 / 中国 / 湖北省 / 武汉市 / 武昌区 | WebGL | `scenes/asia/china/hubei/wuhan/yellow-crane-tower/index.html` | 场景提供者 / chaoer | CC-BY-4.0 |
 
-> 所有示例场景均为风格化演绎，并非对真实景点的精确复原。
+> 两个接入场景由第三方提供，属于风格化数字孪生/演绎，并非对真实景点的精确复原。
 
 ### 场景来源与第三方数据
 
-- 示例场景：程序化几何与 Canvas 贴图，由 SkyRoam Team 在仓库内生成，无外部模型/图片依赖，许可 CC-BY-4.0。
+- 西湖：场景提供者 chaoer；单文件 HTML，three.js r128 / Tailwind / Lucide 已本地 vendor 到场景目录（各自许可见 `vendor/`），运行时无外部请求。
+- 黄鹤楼：场景提供者 chaoer；自带本地 three.js r160 与全部静态资源，运行时无外部依赖。
 - 3DGS 实景：契约已支持（`type: "3dgs"`），首版不内置 splat 渲染器；接入方在场景文件夹内自带承载页与渲染库，或外链资源（见 `docs/SCENE_GUIDE.md`）。
 - 视频 / 交互网页：同样以 `index.html` 承载，契约见接入指南。
 - 全球地理底图：Natural Earth 110m `land` 与 `admin_0_countries`，公共领域（Public Domain），用于大陆几何、世界其他国界与国家级遮罩。
@@ -94,11 +89,11 @@ SkyRoam/
 
 - **开场**：深空中地球被拉近，镜头聚焦中国，云雾退散，光点逐一亮起。
 - **浏览**：拖拽旋转、滚轮 / 双指缩放；POI 按相机高度在洲 → 国 → 省 → 市 → 点位之间自动聚合。
-- **搜索**：支持中文、英文、拼音全拼与首字母（如 `长城`、`bj`、`gugong`）；无景点国家会飞抵并提示「尚未探索」。
+- **搜索**：支持中文、英文、拼音全拼与首字母（如 `西湖`、`xihu`、`hhl`）；无景点国家会飞抵并提示「尚未探索」。
 - **穿越**：点击点位飞近后进入场景；同一位置多个景点会弹出「黑洞环」选择器。
-- **返回**：Esc 或左上角返回按钮，逆向穿越回到进入前的镜头位姿。
+- **返回**：点击左上角返回按钮，逆向穿越回到进入前的镜头位姿。Esc 交给场景自行处理（部分场景用 Esc 退出漫步/面板）。
 - **探索记录**：到访景点写入 `localStorage`（`skyroam:v1:visited`），刷新保留；HUD 可重置。
-- **深链**：`#/scene/forbidden-city` 可直接打开对应场景。
+- **深链**：`#/scene/west-lake` 可直接打开对应场景。
 - **降级**：WebGL 不可用时自动展示静态景点列表，可直接打开场景。
 
 ## 接入新场景
@@ -129,7 +124,7 @@ SkyRoam/
 
 - 3DGS 在线渲染器与视频播放器模板尚未内置（契约与目录规范已就绪）。
 - 行政区索引的深度取决于场景元数据：目前省/市节点来自已收录场景；无景点的国家可被搜索到并提示「尚未探索」。
-- 示例场景为风格化程序化场景，不追求地理与建筑精确度；地貌配色与起伏为风格化演绎。
+- 接入场景由第三方提供，视觉与交互以其自身实现为准，并非精确复原；地貌配色与起伏为风格化演绎。
 - **地图仅作旅行示意**：中国国界与省级边界采用 DataV 数据（含台湾省与南海诸岛），世界其他国界来自 Natural Earth；不作为标准地图、导航或出版用途。
 - 地图只展示到省一级；景点仍保留城市/区县层级用于索引、搜索与面包屑。
 - 中大西洋、太平洋岛屿等无场景区域的迷雾不会被点亮，这是产品设定。

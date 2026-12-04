@@ -29,7 +29,7 @@ export class Portal {
   private savedPose: THREE.Vector3 | null = null;
   private lastFocused: HTMLElement | null = null;
   private epoch = 0;
-  private loadTimer = 0;
+  private frameLoaded = false;
   private readyTimer = 0;
   private readonly reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -58,6 +58,7 @@ export class Portal {
     if (this.current) return;
     const epoch = ++this.epoch;
     this.current = scene;
+    this.frameLoaded = false;
     this.savedPose = options.restorePose
       ? options.restorePose.clone()
       : this.deps.stage.camera.position.clone();
@@ -126,56 +127,40 @@ export class Portal {
     if (!this.current) return;
     this.errorEl.classList.add('hidden');
     this.loadingEl.classList.remove('hidden');
+    this.frameLoaded = false;
     this.startTimers();
     const base = this.current.embed?.origin ? this.current.entry : assetUrl(this.current.entryPath);
     const sep = base.includes('?') ? '&' : '?';
-    this.iframe.src = `${base}${sep}retry=${Date.now()}`;
     this.bindFrameEvents();
+    this.iframe.src = `${base}${sep}retry=${Date.now()}`;
   }
 
   private bindFrameEvents(): void {
     this.iframe.onload = () => {
       if (!this.current) return;
-      this.injectKeyHandler();
-      window.clearTimeout(this.loadTimer);
-      this.loadTimer = window.setTimeout(() => {
-        if (this.current) this.hideLoading();
-      }, 900);
+      this.frameLoaded = true;
+      this.hideLoading();
     };
   }
 
   private startTimers(): void {
     this.clearTimers();
     this.readyTimer = window.setTimeout(() => {
-      if (!this.current) return;
-      const loadingVisible = !this.loadingEl.classList.contains('hidden');
-      if (loadingVisible) {
+      if (!this.current || this.frameLoaded) return;
+      if (!this.loadingEl.classList.contains('hidden')) {
         this.loadingEl.classList.add('hidden');
         this.errorEl.classList.remove('hidden');
       }
-    }, 9000);
+    }, 15000);
   }
 
   private clearTimers(): void {
     window.clearTimeout(this.readyTimer);
-    window.clearTimeout(this.loadTimer);
   }
 
   private hideLoading(): void {
     this.loadingEl.classList.add('hidden');
     this.errorEl.classList.add('hidden');
-  }
-
-  private injectKeyHandler(): void {
-    try {
-      const doc = this.iframe.contentDocument;
-      if (!doc || doc.defaultView === null) return;
-      doc.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape') this.close();
-      });
-    } catch {
-      // 跨域场景无法注入，由场景自行 postMessage 或使用宿主返回按钮
-    }
   }
 
   private focusFrame(): void {
@@ -194,7 +179,10 @@ export class Portal {
     if (!this.current || event.source !== this.iframe.contentWindow) return;
     const data = event.data as { skyroam?: string; id?: string } | null;
     if (!data || typeof data !== 'object') return;
-    if (data.skyroam === 'ready') this.hideLoading();
+    if (data.skyroam === 'ready') {
+      this.frameLoaded = true;
+      this.hideLoading();
+    }
     if (data.skyroam === 'exit') this.close();
   };
 
