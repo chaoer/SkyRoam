@@ -143,15 +143,28 @@
 <script src="js/main.js"></script>
 <script>
   (function () {
-    function ready() {
+    var id = 'yellow-crane-tower';
+    function send(type, label) {
       try {
         if (window.parent !== window) {
-          window.parent.postMessage({ skyroam: 'ready', id: 'yellow-crane-tower' }, '*');
+          window.parent.postMessage(
+            label ? { skyroam: type, id: id, label: label } : { skyroam: type, id: id },
+            '*'
+          );
         }
       } catch (e) {}
     }
-    if (document.readyState === 'complete') ready();
-    else window.addEventListener('load', ready, { once: true });
+    function announce() {
+      send('progress', '正在渲染黄鹤楼场景…');
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          send('ready');
+        });
+      });
+    }
+    send('progress', '正在加载黄鹤楼场景资源…');
+    if (document.readyState === 'complete') announce();
+    else window.addEventListener('load', announce, { once: true });
   })();
 </script>
 </body>

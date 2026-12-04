@@ -1,7 +1,292 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-04T13:58:25.763Z",
+  "generatedAt": "2026-12-04T15:47:40.398Z",
   "scenes": [
+    {
+      "schemaVersion": 1,
+      "id": "qianli-jiangshan",
+      "name": {
+        "zh": "千里江山图",
+        "en": "A Thousand Li of Rivers and Mountains",
+        "pinyin": [
+          "qianli",
+          "qianlijiangshan"
+        ],
+        "initials": [
+          "ql",
+          "qljst"
+        ]
+      },
+      "aliases": [
+        "千里江山",
+        "王希孟",
+        "青绿山水"
+      ],
+      "type": "html",
+      "coords": {
+        "lat": 39.9163,
+        "lon": 116.3972,
+        "viewZoom": 1.25
+      },
+      "admin": {
+        "continent": "asia",
+        "countryISO": "CN",
+        "province": "北京市",
+        "city": "北京市",
+        "county": "东城区"
+      },
+      "adminNames": {
+        "zh": [
+          "亚洲",
+          "中国",
+          "北京市",
+          "北京市",
+          "东城区"
+        ],
+        "en": [
+          "Asia",
+          "China",
+          "Beijing",
+          "Beijing",
+          "Dongcheng"
+        ]
+      },
+      "entry": "index.html",
+      "embed": null,
+      "thumbnail": "thumb.svg",
+      "desc": {
+        "zh": "北宋王希孟《千里江山图》的程序意临：青绿山水按矾绢、起稿、勾皴、石青石绿、赭石、云气、题跋十道工序逐层画出，自右向左展卷。原作藏于故宫博物院。"
+      },
+      "tags": [
+        "青绿山水",
+        "长卷",
+        "数字绘画",
+        "故宫"
+      ],
+      "license": {
+        "code": "MIT",
+        "attribution": "Yang Ruofeng / ALIGN",
+        "sourceUrl": "https://github.com/wanshuiyin/ALIGN-Agentic-Loop-Image-GeneratioN"
+      },
+      "credits": [
+        {
+          "role": "author",
+          "name": "Yang Ruofeng (ALIGN)"
+        },
+        {
+          "role": "source",
+          "name": "ALIGN · examples/qianli-process (MIT)"
+        },
+        {
+          "role": "runtime",
+          "name": "p5.js 1.9.4 (LGPL-2.1)"
+        }
+      ],
+      "generator": {
+        "kind": "agent"
+      },
+      "assets": {
+        "format": "html",
+        "bytes": 0,
+        "baseUrl": null
+      },
+      "status": "live",
+      "folder": "scenes/asia/china/beijing/beijing/qianli-jiangshan",
+      "entryPath": "scenes/asia/china/beijing/beijing/qianli-jiangshan/index.html",
+      "thumbPath": "scenes/asia/china/beijing/beijing/qianli-jiangshan/thumb.svg",
+      "searchKeys": [
+        "asia",
+        "athousandliofriversandmountains",
+        "beijing",
+        "beijingshi",
+        "bj",
+        "bjs",
+        "changjuan",
+        "china",
+        "cj",
+        "dc",
+        "dcq",
+        "dongcheng",
+        "dongchengqu",
+        "gg",
+        "gugong",
+        "qianli",
+        "qianlijiangshan",
+        "qianlijiangshantu",
+        "qinglüshanshui",
+        "ql",
+        "qljs",
+        "qljst",
+        "qlss",
+        "shuzihuihua",
+        "szhh",
+        "wangximeng",
+        "wxm",
+        "yazhou",
+        "yz",
+        "zg",
+        "zhongguo",
+        "东城",
+        "东城区",
+        "中国",
+        "亚洲",
+        "北京",
+        "北京市",
+        "千里江山",
+        "千里江山图",
+        "故宫",
+        "数字绘画",
+        "王希孟",
+        "长卷",
+        "青绿山水"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "qingming-wuhan",
+      "name": {
+        "zh": "清明上河图·武汉",
+        "en": "Along the River During Qingming · Wuhan",
+        "pinyin": [
+          "qingming",
+          "qingmingshanghetu",
+          "wuhan"
+        ],
+        "initials": [
+          "qm",
+          "wh"
+        ]
+      },
+      "aliases": [
+        "清明上河图",
+        "武汉长卷",
+        "两江长卷"
+      ],
+      "type": "html",
+      "coords": {
+        "lat": 30.5504,
+        "lon": 114.2934,
+        "viewZoom": 1.25
+      },
+      "admin": {
+        "continent": "asia",
+        "countryISO": "CN",
+        "province": "湖北省",
+        "city": "武汉市",
+        "county": "武昌区"
+      },
+      "adminNames": {
+        "zh": [
+          "亚洲",
+          "中国",
+          "湖北省",
+          "武汉市",
+          "武昌区"
+        ],
+        "en": [
+          "Asia",
+          "China",
+          "Hubei",
+          "Wuhan",
+          "Wuchang"
+        ]
+      },
+      "entry": "index.html",
+      "embed": null,
+      "thumbnail": "thumb.svg",
+      "desc": {
+        "zh": "以《清明上河图》的笔法与工序程序绘制的武汉两江长卷：东湖、黄鹤楼、户部巷、长江大桥、晴川阁、汉正街、江汉关，十道工序自右向左展卷成画。"
+      },
+      "tags": [
+        "长卷",
+        "界画",
+        "数字绘画",
+        "武汉"
+      ],
+      "license": {
+        "code": "MIT",
+        "attribution": "Yang Ruofeng / ALIGN",
+        "sourceUrl": "https://github.com/wanshuiyin/ALIGN-Agentic-Loop-Image-GeneratioN"
+      },
+      "credits": [
+        {
+          "role": "author",
+          "name": "Yang Ruofeng (ALIGN)"
+        },
+        {
+          "role": "source",
+          "name": "ALIGN · examples/qingming-wuhan (MIT)"
+        },
+        {
+          "role": "runtime",
+          "name": "p5.js 1.9.4 (LGPL-2.1)"
+        }
+      ],
+      "generator": {
+        "kind": "agent"
+      },
+      "assets": {
+        "format": "html",
+        "bytes": 0,
+        "baseUrl": null
+      },
+      "status": "live",
+      "folder": "scenes/asia/china/hubei/wuhan/qingming-wuhan",
+      "entryPath": "scenes/asia/china/hubei/wuhan/qingming-wuhan/index.html",
+      "thumbPath": "scenes/asia/china/hubei/wuhan/qingming-wuhan/thumb.svg",
+      "searchKeys": [
+        "alongtheriverduringqingmingwuhan",
+        "asia",
+        "changjuan",
+        "china",
+        "cj",
+        "hb",
+        "hbs",
+        "hubei",
+        "hubeisheng",
+        "jh",
+        "jiehua",
+        "liangjiangchangjuan",
+        "ljcj",
+        "qingming",
+        "qingmingshanghetu",
+        "qingmingshanghetu·wuhan",
+        "qm",
+        "qmsht",
+        "qmsht·wh",
+        "shuzihuihua",
+        "szhh",
+        "wc",
+        "wcq",
+        "wh",
+        "whcj",
+        "whs",
+        "wuchang",
+        "wuchangqu",
+        "wuhan",
+        "wuhanchangjuan",
+        "wuhanshi",
+        "yazhou",
+        "yz",
+        "zg",
+        "zhongguo",
+        "两江长卷",
+        "中国",
+        "亚洲",
+        "数字绘画",
+        "武昌",
+        "武昌区",
+        "武汉",
+        "武汉市",
+        "武汉长卷",
+        "清明上河图",
+        "清明上河图武汉",
+        "湖北",
+        "湖北省",
+        "界画",
+        "长卷"
+      ]
+    },
     {
       "schemaVersion": 1,
       "id": "yellow-crane-tower",
@@ -282,17 +567,19 @@
           "en": "Asia"
         },
         "centroid": {
-          "lat": 30.4294,
-          "lon": 117.2257
+          "lat": 32.8344,
+          "lon": 116.2826
         },
         "bbox": {
           "minLat": 30.2489,
-          "maxLat": 30.5449,
-          "minLon": 114.3026,
+          "maxLat": 39.9163,
+          "minLon": 114.2934,
           "maxLon": 120.14
         },
-        "sceneCount": 2,
+        "sceneCount": 4,
         "sceneIds": [
+          "qianli-jiangshan",
+          "qingming-wuhan",
           "yellow-crane-tower",
           "west-lake"
         ],
@@ -314,17 +601,19 @@
               "en": "China"
             },
             "centroid": {
-              "lat": 30.4294,
-              "lon": 117.2257
+              "lat": 32.8344,
+              "lon": 116.2826
             },
             "bbox": {
               "minLat": 30.2489,
-              "maxLat": 30.5449,
-              "minLon": 114.3026,
+              "maxLat": 39.9163,
+              "minLon": 114.2934,
               "maxLon": 120.14
             },
-            "sceneCount": 2,
+            "sceneCount": 4,
             "sceneIds": [
+              "qianli-jiangshan",
+              "qingming-wuhan",
               "yellow-crane-tower",
               "west-lake"
             ],
@@ -340,6 +629,80 @@
             ],
             "children": [
               {
+                "id": "bei-jing-shi",
+                "level": "province",
+                "name": {
+                  "zh": "北京市",
+                  "en": "Beijing"
+                },
+                "centroid": {
+                  "lat": 39.9163,
+                  "lon": 116.3972
+                },
+                "bbox": {
+                  "minLat": 39.9163,
+                  "maxLat": 39.9163,
+                  "minLon": 116.3972,
+                  "maxLon": 116.3972
+                },
+                "sceneCount": 1,
+                "sceneIds": [
+                  "qianli-jiangshan"
+                ],
+                "path": [
+                  "亚洲",
+                  "中国",
+                  "北京市"
+                ],
+                "searchKeys": [
+                  "beijing",
+                  "beijingshi",
+                  "bj",
+                  "bjs",
+                  "北京",
+                  "北京市"
+                ],
+                "children": [
+                  {
+                    "id": "bei-jing-shi",
+                    "level": "city",
+                    "name": {
+                      "zh": "北京市",
+                      "en": "Beijing"
+                    },
+                    "centroid": {
+                      "lat": 39.9163,
+                      "lon": 116.3972
+                    },
+                    "bbox": {
+                      "minLat": 39.9163,
+                      "maxLat": 39.9163,
+                      "minLon": 116.3972,
+                      "maxLon": 116.3972
+                    },
+                    "sceneCount": 1,
+                    "sceneIds": [
+                      "qianli-jiangshan"
+                    ],
+                    "path": [
+                      "亚洲",
+                      "中国",
+                      "北京市",
+                      "北京市"
+                    ],
+                    "searchKeys": [
+                      "beijing",
+                      "beijingshi",
+                      "bj",
+                      "bjs",
+                      "北京",
+                      "北京市"
+                    ],
+                    "children": []
+                  }
+                ]
+              },
+              {
                 "id": "hu-bei-sheng",
                 "level": "province",
                 "name": {
@@ -347,17 +710,18 @@
                   "en": "Hubei"
                 },
                 "centroid": {
-                  "lat": 30.5449,
-                  "lon": 114.3026
+                  "lat": 30.5477,
+                  "lon": 114.298
                 },
                 "bbox": {
                   "minLat": 30.5449,
-                  "maxLat": 30.5449,
-                  "minLon": 114.3026,
+                  "maxLat": 30.5504,
+                  "minLon": 114.2934,
                   "maxLon": 114.3026
                 },
-                "sceneCount": 1,
+                "sceneCount": 2,
                 "sceneIds": [
+                  "qingming-wuhan",
                   "yellow-crane-tower"
                 ],
                 "path": [
@@ -382,17 +746,18 @@
                       "en": "Wuhan"
                     },
                     "centroid": {
-                      "lat": 30.5449,
-                      "lon": 114.3026
+                      "lat": 30.5477,
+                      "lon": 114.298
                     },
                     "bbox": {
                       "minLat": 30.5449,
-                      "maxLat": 30.5449,
-                      "minLon": 114.3026,
+                      "maxLat": 30.5504,
+                      "minLon": 114.2934,
                       "maxLon": 114.3026
                     },
-                    "sceneCount": 1,
+                    "sceneCount": 2,
                     "sceneIds": [
+                      "qingming-wuhan",
                       "yellow-crane-tower"
                     ],
                     "path": [
@@ -494,14 +859,15 @@
     ],
     "countries": {
       "CN": {
-        "sceneCount": 2,
+        "sceneCount": 4,
         "nameZh": "中国"
       }
     }
   },
   "stats": {
-    "total": 2,
+    "total": 4,
     "byType": {
+      "html": 2,
       "webgl": 2
     }
   }

@@ -20,6 +20,9 @@ export class Portal {
   private readonly iframe = document.getElementById('scene-frame') as HTMLIFrameElement;
   private readonly titleEl = document.getElementById('portal-title') as HTMLDivElement;
   private readonly loadingEl = document.getElementById('portal-loading') as HTMLDivElement;
+  private readonly loadingText = document.getElementById(
+    'portal-loading-text',
+  ) as HTMLSpanElement;
   private readonly errorEl = document.getElementById('portal-error') as HTMLDivElement;
   private readonly backBtn = document.getElementById('portal-back') as HTMLButtonElement;
   private readonly backErrBtn = document.getElementById('portal-back-error') as HTMLButtonElement;
@@ -31,6 +34,7 @@ export class Portal {
   private epoch = 0;
   private frameLoaded = false;
   private readyTimer = 0;
+  private readyFallbackTimer = 0;
   private readonly reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   constructor(private deps: PortalDeps) {
@@ -69,6 +73,7 @@ export class Portal {
     this.root.classList.remove('visible');
     this.errorEl.classList.add('hidden');
     this.loadingEl.classList.remove('hidden');
+    this.loadingText.textContent = '正在穿越…';
     this.titleEl.textContent = `${scene.name.zh} · ${scene.adminNames.zh[1] ?? ''}`;
     this.iframe.title = scene.name.zh;
 
@@ -144,6 +149,7 @@ export class Portal {
     if (!this.current) return;
     this.errorEl.classList.add('hidden');
     this.loadingEl.classList.remove('hidden');
+    this.loadingText.textContent = '正在重新加载…';
     this.frameLoaded = false;
     this.startTimers();
     const base = this.current.embed?.origin ? this.current.entry : assetUrl(this.current.entryPath);
@@ -156,8 +162,16 @@ export class Portal {
     this.iframe.onload = () => {
       if (!this.current) return;
       this.frameLoaded = true;
-      this.hideLoading();
+      // 场景首帧可能仍在计算/编译，等待 ready；progress 会续期，旧场景 6 秒后回退。
+      this.scheduleReadyFallback();
     };
+  }
+
+  private scheduleReadyFallback(): void {
+    window.clearTimeout(this.readyFallbackTimer);
+    this.readyFallbackTimer = window.setTimeout(() => {
+      if (this.current) this.hideLoading();
+    }, 6000);
   }
 
   private startTimers(): void {
@@ -173,9 +187,11 @@ export class Portal {
 
   private clearTimers(): void {
     window.clearTimeout(this.readyTimer);
+    window.clearTimeout(this.readyFallbackTimer);
   }
 
   private hideLoading(): void {
+    window.clearTimeout(this.readyFallbackTimer);
     this.loadingEl.classList.add('hidden');
     this.errorEl.classList.add('hidden');
   }
@@ -194,11 +210,16 @@ export class Portal {
 
   private onMessage = (event: MessageEvent): void => {
     if (!this.current || event.source !== this.iframe.contentWindow) return;
-    const data = event.data as { skyroam?: string; id?: string } | null;
+    const data = event.data as { skyroam?: string; id?: string; label?: string } | null;
     if (!data || typeof data !== 'object') return;
     if (data.skyroam === 'ready') {
       this.frameLoaded = true;
+      window.clearTimeout(this.readyFallbackTimer);
       this.hideLoading();
+    }
+    if (data.skyroam === 'progress' && typeof data.label === 'string') {
+      this.loadingText.textContent = data.label;
+      if (!this.loadingEl.classList.contains('hidden')) this.scheduleReadyFallback();
     }
     if (data.skyroam === 'exit') this.close();
   };

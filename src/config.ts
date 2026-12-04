@@ -18,7 +18,6 @@ export const ZOOM_IN_DISTANCE = [1.95, 1.6, 1.45, 1.17] as const;
 
 export const FOG = {
   shellRadius: 1.032,
-  introSpotRadiusRad: 0.16,
 } as const;
 
 export const TIMING = {

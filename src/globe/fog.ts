@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { CAMERA, FOG } from '../config';
+import { FOG } from '../config';
 import { assetUrl } from '../data/loader';
 import { smoothstep } from '../data/geo';
 
@@ -11,10 +11,8 @@ vec3 linearToSrgb(vec3 c) {
 
 const VERTEX = /* glsl */ `
   varying vec2 vUv;
-  varying vec3 vDir;
   void main() {
     vUv = uv;
-    vDir = normalize(position);
     gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
   }
 `;
@@ -25,10 +23,7 @@ const FRAGMENT = /* glsl */ `
   uniform float uTime;
   uniform float uOpacity;
   uniform float uRegionReveal;
-  uniform float uIntroReveal;
-  uniform vec3 uIntroSpot;
   varying vec2 vUv;
-  varying vec3 vDir;
   ${LINEAR_TO_SRGB}
 
   void main() {
@@ -45,21 +40,7 @@ const FRAGMENT = /* glsl */ `
     float detail = smoothstep(0.28, 0.68, detailSample);
 
     float regionClear = texture2D(uRegionMask, vUv).r;
-
-    vec3 dir = normalize(vDir);
-    vec3 introDir = vec3(
-      cos(uIntroSpot.x) * cos(uIntroSpot.y),
-      sin(uIntroSpot.x),
-      -cos(uIntroSpot.x) * sin(uIntroSpot.y)
-    );
-    float introAng = acos(clamp(dot(dir, introDir), -1.0, 1.0));
-    float introClear = 1.0 - smoothstep(uIntroSpot.z * 0.55, uIntroSpot.z, introAng);
-
-    float clearAmount = clamp(
-      regionClear * 0.97 * uRegionReveal + introClear * 0.95 * uIntroReveal,
-      0.0,
-      0.99
-    );
+    float clearAmount = clamp(regionClear * 0.97 * uRegionReveal, 0.0, 0.99);
     float alpha =
       (0.62 + 0.26 * cloud) *
       (0.78 + 0.22 * detail) *
@@ -81,8 +62,6 @@ export class FogLayer {
     uTime: { value: number };
     uOpacity: { value: number };
     uRegionReveal: { value: number };
-    uIntroReveal: { value: number };
-    uIntroSpot: { value: THREE.Vector3 };
   };
   private enabled = true;
   private targetOpacity = 1;
@@ -94,18 +73,12 @@ export class FogLayer {
     this.fallback = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1, THREE.RGBAFormat);
     this.fallback.needsUpdate = true;
 
-    const introLat = (CAMERA.introTarget.lat * Math.PI) / 180;
-    const introLon = (CAMERA.introTarget.lon * Math.PI) / 180;
     this.uniforms = {
       uCloud: { value: this.fallback },
       uRegionMask: { value: this.fallback },
       uTime: { value: 0 },
       uOpacity: { value: 0 },
       uRegionReveal: { value: 0 },
-      uIntroReveal: { value: 0 },
-      uIntroSpot: {
-        value: new THREE.Vector3(introLat, introLon, FOG.introSpotRadiusRad),
-      },
     };
 
     const material = new THREE.ShaderMaterial({
@@ -141,15 +114,6 @@ export class FogLayer {
 
   get opacity(): number {
     return this.uniforms.uOpacity.value;
-  }
-
-  setReveal(value: number): void {
-    // 保留旧调用方的兼容入口；当前开场使用 setIntroReveal。
-    this.uniforms.uIntroReveal.value = THREE.MathUtils.clamp(value, 0, 1);
-  }
-
-  setIntroReveal(value: number): void {
-    this.uniforms.uIntroReveal.value = THREE.MathUtils.clamp(value, 0, 1);
   }
 
   /** 调试 / 首屏直出用：直接设定整体不透明度。 */

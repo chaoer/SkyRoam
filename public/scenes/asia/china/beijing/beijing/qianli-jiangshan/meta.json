@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "id": "qianli-jiangshan",
+  "name": {
+    "zh": "千里江山图",
+    "en": "A Thousand Li of Rivers and Mountains",
+    "pinyin": ["qianli", "qianlijiangshan"],
+    "initials": ["ql", "qljst"]
+  },
+  "aliases": ["千里江山", "王希孟", "青绿山水"],
+  "type": "html",
+  "coords": { "lat": 39.9163, "lon": 116.3972, "viewZoom": 1.25 },
+  "admin": {
+    "continent": "asia",
+    "countryISO": "CN",
+    "province": "北京市",
+    "city": "北京市",
+    "county": "东城区"
+  },
+  "adminNames": {
+    "zh": ["亚洲", "中国", "北京市", "北京市", "东城区"],
+    "en": ["Asia", "China", "Beijing", "Beijing", "Dongcheng"]
+  },
+  "entry": "index.html",
+  "embed": null,
+  "thumbnail": "thumb.svg",
+  "desc": {
+    "zh": "北宋王希孟《千里江山图》的程序意临：青绿山水按矾绢、起稿、勾皴、石青石绿、赭石、云气、题跋十道工序逐层画出，自右向左展卷。原作藏于故宫博物院。"
+  },
+  "tags": ["青绿山水", "长卷", "数字绘画", "故宫"],
+  "license": {
+    "code": "MIT",
+    "attribution": "Yang Ruofeng / ALIGN",
+    "sourceUrl": "https://github.com/wanshuiyin/ALIGN-Agentic-Loop-Image-GeneratioN"
+  },
+  "credits": [
+    { "role": "author", "name": "Yang Ruofeng (ALIGN)" },
+    { "role": "source", "name": "ALIGN · examples/qianli-process (MIT)" },
+    { "role": "runtime", "name": "p5.js 1.9.4 (LGPL-2.1)" }
+  ],
+  "generator": { "kind": "agent" },
+  "assets": { "format": "html", "bytes": 0, "baseUrl": null },
+  "status": "live"
+}

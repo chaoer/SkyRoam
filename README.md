@@ -65,19 +65,22 @@ SkyRoam/
 
 ## 支持的景点
 
-当前收录 2 个接入场景：西湖与黄鹤楼，均为可交互 WebGL 数字孪生场景；覆盖 `亚洲 > 中国 > 省 > 市` 索引。
+当前收录 4 个接入场景：西湖与黄鹤楼为可交互 WebGL 数字孪生场景；清明上河图·武汉与千里江山图为 p5.js 程序绘制的交互长卷，打开即自动逐道工序绘制，也可拖动进度条回看任意工序。覆盖 `亚洲 > 中国 > 省 > 市` 索引。
 
 | 景点 | id | 地区（洲/国/省/市） | 类型 | 入口 | 来源 / 作者 | 许可 |
 | --- | --- | --- | --- | --- | --- | --- |
 | 西湖 | `west-lake` | 亚洲 / 中国 / 浙江省 / 杭州市 / 西湖区 | WebGL | `scenes/asia/china/zhejiang/hangzhou/west-lake/index.html` | 场景提供者 / chaoer | CC-BY-4.0 |
 | 黄鹤楼 | `yellow-crane-tower` | 亚洲 / 中国 / 湖北省 / 武汉市 / 武昌区 | WebGL | `scenes/asia/china/hubei/wuhan/yellow-crane-tower/index.html` | 场景提供者 / chaoer | CC-BY-4.0 |
+| 清明上河图·武汉 | `qingming-wuhan` | 亚洲 / 中国 / 湖北省 / 武汉市 / 武昌区 | HTML | `scenes/asia/china/hubei/wuhan/qingming-wuhan/index.html` | ALIGN / Yang Ruofeng | MIT |
+| 千里江山图 | `qianli-jiangshan` | 亚洲 / 中国 / 北京市 / 北京市 / 东城区 | HTML | `scenes/asia/china/beijing/beijing/qianli-jiangshan/index.html` | ALIGN / Yang Ruofeng | MIT |
 
-> 两个接入场景由第三方提供，属于风格化数字孪生/演绎，并非对真实景点的精确复原。
+> 四个接入场景均为风格化数字孪生/演绎，并非对真实景点或原作的精确复原。清明上河图·武汉与千里江山图为程序生成的长卷，已移除原页的 WebM 录制功能，仅保留自动播放、镜头展卷与工序回看。
 
 ### 场景来源与第三方数据
 
 - 西湖：场景提供者 chaoer；单文件 HTML，three.js r128 / Tailwind / Lucide 已本地 vendor 到场景目录（各自许可见 `vendor/`），运行时无外部请求。
 - 黄鹤楼：场景提供者 chaoer；自带本地 three.js r160 与全部静态资源，运行时无外部依赖。
+- 清明上河图·武汉、千里江山图：取自 [ALIGN 项目](https://github.com/wanshuiyin/ALIGN-Agentic-Loop-Image-GeneratioN) 的 `examples/qingming-wuhan` 与 `examples/qianli-process`（MIT，作者 Yang Ruofeng）；p5.js 1.9.4（LGPL-2.1）已本地 vendor 到各自场景目录；Ma Shan Zheng 笔触字体已按实际用字切分为本地 woff2 子集（`scenes/_shared/vendor/msz/`，SIL OFL-1.1），运行时无外部请求；页面打开即自动播放，原页的 WebM 录制功能已删除。
 - 3DGS 实景：契约已支持（`type: "3dgs"`），首版不内置 splat 渲染器；接入方在场景文件夹内自带承载页与渲染库，或外链资源（见 `docs/SCENE_GUIDE.md`）。
 - 视频 / 交互网页：同样以 `index.html` 承载，契约见接入指南。
 - 全球地理底图：Natural Earth 110m `land` 与 `admin_0_countries`，公共领域（Public Domain），用于大陆几何、世界其他国界与国家级遮罩。
@@ -87,10 +90,10 @@ SkyRoam/
 
 ## 使用体验
 
-- **开场**：深空中地球被拉近，镜头聚焦中国；短暂揭开一片区域后雾合拢，光点逐一亮起；首次进入某省的场景时该省永久散雾。
+- **开场**：深空中地球被拉近，镜头穿过云雾聚焦中国，光点逐一亮起；首次进入某省的场景时该省永久散雾。
 - **浏览**：拖拽旋转、滚轮 / 双指缩放；POI 按相机高度在洲 → 国 → 省 → 市 → 点位之间自动聚合。
 - **搜索**：支持中文、英文、拼音全拼与首字母（如 `西湖`、`xihu`、`hhl`）；无景点国家会飞抵并提示「尚未探索」。
-- **穿越**：点击点位飞近后进入场景；同一位置多个景点会弹出「黑洞环」选择器。
+- **穿越**：点击点位飞近后进入场景；同一位置多个景点会弹出「黑洞环」选择器。宿主等待场景首帧 ready 后再揭示，重型场景可上报 progress 文案并续期，6 秒无 ready/progress 才回退。
 - **返回**：点击左上角返回按钮，逆向穿越回到进入前的镜头位姿。Esc 交给场景自行处理（部分场景用 Esc 退出漫步/面板）。
 - **探索记录**：到访景点写入 `localStorage`（`skyroam:v1:visited`），刷新保留；HUD 可重置。
 - **深链**：`#/scene/west-lake` 可直接打开对应场景。
@@ -125,8 +128,8 @@ SkyRoam/
 - [x] 三维卡通地球、地貌配色/起伏、世界国界/中国省界、星空
 - [x] POI 层级聚合、缩略图标记、黑洞环选择器
 - [x] 中文 / 英文 / 拼音 / 首字母与区域检索
-- [x] 省级矢量散雾、金色省界、开场局部揭雾
-- [x] 西湖、黄鹤楼两个场景接入；单 iframe 门户、ready 协议、返回按钮
+- [x] 省级矢量散雾、金色省界、开场穿雾运镜
+- [x] 西湖、黄鹤楼、清明上河图·武汉、千里江山图四个场景接入；单 iframe 门户、ready/progress 协议、返回按钮
 - [x] visited 持久化、深链、WebGL 降级、404 探测
 - [x] 验收：34 项单测、2 场景校验、构建、子路径构建、两场景端到端
 - [ ] 帧率与低端移动设备性能基线

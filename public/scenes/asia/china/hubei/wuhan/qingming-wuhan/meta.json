@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "id": "qingming-wuhan",
+  "name": {
+    "zh": "清明上河图·武汉",
+    "en": "Along the River During Qingming · Wuhan",
+    "pinyin": ["qingming", "qingmingshanghetu", "wuhan"],
+    "initials": ["qm", "wh"]
+  },
+  "aliases": ["清明上河图", "武汉长卷", "两江长卷"],
+  "type": "html",
+  "coords": { "lat": 30.5504, "lon": 114.2934, "viewZoom": 1.25 },
+  "admin": {
+    "continent": "asia",
+    "countryISO": "CN",
+    "province": "湖北省",
+    "city": "武汉市",
+    "county": "武昌区"
+  },
+  "adminNames": {
+    "zh": ["亚洲", "中国", "湖北省", "武汉市", "武昌区"],
+    "en": ["Asia", "China", "Hubei", "Wuhan", "Wuchang"]
+  },
+  "entry": "index.html",
+  "embed": null,
+  "thumbnail": "thumb.svg",
+  "desc": {
+    "zh": "以《清明上河图》的笔法与工序程序绘制的武汉两江长卷：东湖、黄鹤楼、户部巷、长江大桥、晴川阁、汉正街、江汉关，十道工序自右向左展卷成画。"
+  },
+  "tags": ["长卷", "界画", "数字绘画", "武汉"],
+  "license": {
+    "code": "MIT",
+    "attribution": "Yang Ruofeng / ALIGN",
+    "sourceUrl": "https://github.com/wanshuiyin/ALIGN-Agentic-Loop-Image-GeneratioN"
+  },
+  "credits": [
+    { "role": "author", "name": "Yang Ruofeng (ALIGN)" },
+    { "role": "source", "name": "ALIGN · examples/qingming-wuhan (MIT)" },
+    { "role": "runtime", "name": "p5.js 1.9.4 (LGPL-2.1)" }
+  ],
+  "generator": { "kind": "agent" },
+  "assets": { "format": "html", "bytes": 0, "baseUrl": null },
+  "status": "live"
+}

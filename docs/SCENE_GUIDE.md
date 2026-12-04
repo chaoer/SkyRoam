@@ -2,7 +2,7 @@
 
 本指南面向两类场景作者：
 
-- **官方 / 内部作者**：直接向本仓库提交程序化或第三方 WebGL 场景（当前接入：西湖、黄鹤楼）。
+- **官方 / 内部作者**：直接向本仓库提交程序化或第三方 WebGL 场景（当前接入：西湖、黄鹤楼、清明上河图·武汉、千里江山图）。
 - **三方贡献者**：通过 PR 提交自建场景（Agent 生成的网页、3DGS 承载页、视频页、交互网页）。
 
 主站只认识两样东西：`meta.json`（注册信息）与 `index.html`（入口页）。场景内部完全自治，主站不会解析或修改你的资源。
@@ -29,8 +29,10 @@ my-scene/
 ```bash
 npm run manifest   # 重新生成 public/data/scenes.json
 npm run validate   # 校验字段、入口、坐标、许可证与绝对路径
-npm run dev        # 在地球上看到你的景点
+npm run dev        # predev 自动重建清单、行政索引、迷雾多边形与静态资源
 ```
+
+> **新增到新省份时**：`npm run dev` / `npm run build` 的 prepare 阶段会自动执行 `build-region-polygons`；如果只手动跑了 `npm run manifest`，再执行一次 `node scripts/build-region-polygons.mjs`。否则该景点到访后不会散雾、也没有金色省界。`admin.province` 必须与 DataV 省名完全一致（如「浙江省」）。
 
 最后在 README「支持的景点」表中登记该场景（`npm run validate` 会检查 README 是否包含场景 id），提交 PR。
 
@@ -94,7 +96,7 @@ npm run dev        # 在地球上看到你的景点
 | `type` | 是 | `webgl` / `3dgs` / `video` / `html` |
 | `coords` | 是 | 真实经纬度，`lat ∈ [-90,90]`，`lon ∈ [-180,180]` |
 | `clarityRadiusKm` | 否 | 预留字段；当前雾按省级行政边界整块清除，**不使用半径** |
-| `admin` | 是 | 洲代码、ISO-2 国家码、省/市/县中文名；决定层级聚合与迷雾 |
+| `admin` | 是 | 洲代码、ISO-2 国家码、省/市/县中文名；决定层级聚合与迷雾；省名需与 DataV 完全一致 |
 | `adminNames` | 是 | 5 级中英文名，顺序为「洲、国、省、市、县」；决定面包屑与聚合显示 |
 | `entry` | 是 | 场景文件夹内的相对入口，官方约定 `index.html` |
 | `embed` | 否 | 外链场景：`{ "origin": "https://...", "sandbox": [...], "allow": [...] }` |
@@ -116,23 +118,33 @@ npm run dev        # 在地球上看到你的景点
 1. **纯静态、免构建**：`index.html` 直接可被浏览器打开；不要依赖打包步骤、Node 服务或环境变量。
 2. **相对路径**：`public/` 内禁止 `src="/..."`、`href="/..."`、`url(/...)`、`import("/...")`。子路径部署时绝对路径会 404；`npm run validate` 会扫描并拦截。
 3. **入口在文件夹内**：`entry` 不得包含 `..` 或绝对路径。
-4. **与宿主通信**（强烈建议）：就绪时向父页面发送 `{ skyroam: 'ready', id }`；用户触发出场景（如 Esc）时发送 `{ skyroam: 'exit', id }`。
+4. **与宿主通信**（强烈建议）：首帧渲染完成后发送 `{ skyroam: 'ready', id }`；重型加载/计算期间发送 `{ skyroam: 'progress', id, label }`；用户触发出场景（如 Esc）时发送 `{ skyroam: 'exit', id }`。
 5. **自包含**：场景不得假设主站会注入任何脚本或样式。主站只会在 iframe 上方绘制返回按钮与加载态。
 
 ### 3.2 与宿主通信
 
 ```js
-const post = (type) =>
-  window.parent !== window && window.parent.postMessage({ skyroam: type, id: 'my-scene' }, '*');
+const post = (type, label) => {
+  if (window.parent === window) return;
+  window.parent.postMessage(
+    label ? { skyroam: type, id: 'my-scene', label } : { skyroam: type, id: 'my-scene' },
+    '*',
+  );
+};
 
-post('ready');                      // 首帧就绪后
+post('progress', '正在加载场景资源…');   // 重型资源/计算期间持续上报
+// ...首帧渲染完成后
+requestAnimationFrame(() => requestAnimationFrame(() => post('ready')));
+
 window.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') post('exit');
 });
 ```
 
 - 宿主会校验 `event.source === iframe.contentWindow`。
-- 宿主**不会**向 iframe 注入 Esc，避免与场景自身快捷键（如黄鹤楼用 Esc 退出漫步）冲突；返回按钮始终可用。场景可在就绪时发送 `{ skyroam: 'ready', id }`，宿主也会以 iframe load 兜底结束加载态；`exit` 为可选项。跨域场景必须自行实现。
+- 宿主**不会**向 iframe 注入 Esc，避免与场景自身快捷键（如黄鹤楼用 Esc 退出漫步）冲突；返回按钮始终可用。
+- 场景应在**首帧渲染完成**后发送 `{ skyroam: 'ready', id }`（建议 `requestAnimationFrame` 两次）；重型加载/计算期间可发送 `{ skyroam: 'progress', id, label }` 更新宿主加载文案并续期。宿主保持加载层直到 ready，6 秒无 ready/progress 才回退结束加载态，15 秒未触发 iframe load 才报错。`exit` 为可选项；跨域场景必须自行实现。
+- `progress` 只负责更新宿主文案，不会替场景完成计算；如果初始化长时间阻塞主线程，宿主也收不到后续 `progress`。请拆到 Worker、分片执行，或先让出事件循环再上报。
 - 宿主在打开期间暂停主站渲染，返回后恢复镜头位姿；场景无需处理这些。
 
 ### 3.3 官方共享套件（可选）
@@ -198,6 +210,8 @@ my-3dgs-scene/
 - 可以是数据可视化、互动叙事、小游戏等。
 - 必须纯静态；不得请求需要密钥的接口。
 - 若页面来自其他站点，使用 `embed.origin` 声明来源，并在 `embed.sandbox` / `embed.allow` 中给出最小权限。
+- 当前「清明上河图·武汉」「千里江山图」即此类：p5.js 长卷，p5 与字体已本地 vendor；打开即自动绘制，需按 3.2 上报 progress/ready。
+- 长卷/自动播放类场景在首帧后 ready；后续绘制进度可继续上报 progress，但不要依赖宿主加载层展示场景内部进度条。
 
 ### 4.5 安全
 
@@ -232,6 +246,17 @@ my-3dgs-scene/
    - 作者与许可证（必须允许托管与展示）。
    - 资源体积与外部依赖。
    - 截图或录屏（可选但强烈建议）。
+
+### 维护者新增景点流程
+
+1. **建目录与元数据**：`public/scenes/{continent}/{country}/{province}/{city}/{scene-id}/`；`meta.json` 的 `id` 必须等于文件夹名，`admin.province` 与 DataV 省名一致。
+2. **场景页自包含**：入口 `index.html`，相对路径；第三方库、字体、贴图本地 vendor；不依赖构建、Node 服务或密钥接口。
+3. **接入宿主桥**：进入即发 `progress`；重型资源/计算持续上报；首帧后发 `ready`；可选 `exit`。重计算拆 Worker/分片，避免阻塞主线程。
+4. **刷新派生数据**：`npm run manifest`；新省份执行 `node scripts/build-region-polygons.mjs`（或 `npm run dev` / `build` 让 prepare 自动执行）。
+5. **校验**：`npm run validate`、`npm test`；确认 `public/data/scenes.json` 与 `public/data/admin/region-polygons.json` 已包含新场景/省份。
+6. **登记文档**：README 景点表补一行，写清地区、类型、入口、来源、许可证；同步「当前收录 N 个」、来源说明；必要时更新 SPEC 的场景数量/状态。
+7. **浏览器验收**：搜索命中、进入场景、加载层/进度、返回、雾散与省界、移动端；场景自身 Esc 不被宿主抢占。
+8. **提交**：连同 `public/scenes/**`、`public/data/scenes.json`、`public/data/admin/region-polygons.json`、README 与 docs 一起提交。
 
 ### 维护者验收清单
 
