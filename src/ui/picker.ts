@@ -8,7 +8,7 @@ const TYPE_LABEL: Record<string, string> = {
   html: '交互网页',
 };
 
-/** “黑洞环”多景点选择器。 */
+/** “黑洞环”多景点选择器：每张缩略图下方一枚黑洞环，点击坠入。 */
 export class Picker {
   private readonly root = document.getElementById('picker') as HTMLDivElement;
   private open = false;
@@ -25,16 +25,19 @@ export class Picker {
     backdrop.className = 'picker-backdrop';
     backdrop.addEventListener('click', () => this.close());
 
+    const origin = document.createElement('div');
+    origin.className = 'picker-origin';
+    origin.setAttribute('aria-hidden', 'true');
+
     const stage = document.createElement('div');
     stage.className = 'picker-scene';
 
-    const lens = document.createElement('div');
-    lens.className = 'picker-lens';
-    const ring = document.createElement('div');
-    ring.className = 'picker-ring';
     const title = document.createElement('div');
     title.className = 'picker-title';
-    title.textContent = `${scenes.length} 处云游目的地`;
+    title.textContent = `${scenes.length} 个相近景点`;
+
+    const cards = document.createElement('div');
+    cards.className = 'picker-cards';
 
     const closeBtn = document.createElement('button');
     closeBtn.type = 'button';
@@ -45,23 +48,18 @@ export class Picker {
 
     const hint = document.createElement('div');
     hint.className = 'picker-hint';
-    hint.textContent = '选择一处，穿越进入 · Esc 关闭';
+    hint.textContent = '点击缩略图坠入黑洞 · Esc 关闭';
 
-    stage.append(lens, ring, title);
-    this.root.append(backdrop, stage, closeBtn, hint);
+    stage.append(title, cards);
+    this.root.append(backdrop, origin, stage, closeBtn, hint);
 
     const items = scenes.slice(0, 8);
-    const radius = window.innerWidth < 760 ? 138 : 162;
-    const step = 360 / items.length;
-    const start = -90;
 
     items.forEach((scene, index) => {
       const card = document.createElement('button');
       card.type = 'button';
       card.className = 'picker-card';
-      card.style.setProperty('--a', `${start + step * index}deg`);
-      card.style.setProperty('--r', `${radius}px`);
-      card.style.animationDelay = `${index * 45}ms`;
+      card.style.animationDelay = `${index * 55}ms`;
 
       if (scene.thumbPath) {
         const img = document.createElement('img');
@@ -71,6 +69,11 @@ export class Picker {
         img.addEventListener('error', () => img.remove());
         card.appendChild(img);
       }
+
+      const hole = document.createElement('span');
+      hole.className = 'pc-hole';
+      hole.setAttribute('aria-hidden', 'true');
+      card.appendChild(hole);
 
       const body = document.createElement('span');
       body.className = 'pc-body';
@@ -82,7 +85,7 @@ export class Picker {
       meta.textContent = `${TYPE_LABEL[scene.type] ?? '场景'} · ${scene.adminNames.zh[2] ?? ''}`;
       const enter = document.createElement('span');
       enter.className = 'pc-enter';
-      enter.textContent = '穿越进入 →';
+      enter.textContent = '坠入此处 →';
       body.append(titleEl, meta, enter);
       card.appendChild(body);
 
@@ -90,13 +93,12 @@ export class Picker {
         this.close();
         this.handlers.onSelect(scene);
       });
-      stage.appendChild(card);
+      cards.appendChild(card);
     });
 
     this.root.classList.remove('hidden');
     this.open = true;
     document.addEventListener('keydown', this.onKeyDown);
-    // 让第一张卡片获得焦点，方便键盘操作
     const first = this.root.querySelector<HTMLButtonElement>('.picker-card');
     first?.focus({ preventScroll: true });
   }
