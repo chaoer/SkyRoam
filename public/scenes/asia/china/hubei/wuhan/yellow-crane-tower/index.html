@@ -141,5 +141,18 @@
 <script src="js/park.js"></script>
 <script src="js/props.js"></script>
 <script src="js/main.js"></script>
+<script>
+  (function () {
+    function ready() {
+      try {
+        if (window.parent !== window) {
+          window.parent.postMessage({ skyroam: 'ready', id: 'yellow-crane-tower' }, '*');
+        }
+      } catch (e) {}
+    }
+    if (document.readyState === 'complete') ready();
+    else window.addEventListener('load', ready, { once: true });
+  })();
+</script>
 </body>
 </html>

@@ -71,8 +71,25 @@ export class Portal {
     this.loadingEl.classList.remove('hidden');
     this.titleEl.textContent = `${scene.name.zh} · ${scene.adminNames.zh[1] ?? ''}`;
     this.iframe.title = scene.name.zh;
+
+    const frameUrl = scene.embed?.origin ? scene.entry : assetUrl(scene.entryPath);
+    if (!scene.embed?.origin) {
+      let available = false;
+      try {
+        const probe = await fetch(frameUrl, { method: 'HEAD', cache: 'no-store' });
+        available = probe.ok;
+      } catch {
+        available = false;
+      }
+      if (!available) {
+        this.loadingEl.classList.add('hidden');
+        this.errorEl.classList.remove('hidden');
+        throw new Error(`场景入口不可用：${scene.entryPath}`);
+      }
+    }
+
     this.bindFrameEvents();
-    this.iframe.src = scene.embed?.origin ? scene.entry : assetUrl(scene.entryPath);
+    this.iframe.src = frameUrl;
     this.startTimers();
 
     if (options.pushHistory) {

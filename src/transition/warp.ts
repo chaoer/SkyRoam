@@ -21,6 +21,7 @@ export class Warp {
   private streaks: Streak[] = [];
   private raf = 0;
   private settle: (() => void) | null = null;
+  private settleTimer = 0;
   private readonly reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   constructor(private canvas: HTMLCanvasElement) {
@@ -59,6 +60,7 @@ export class Warp {
       cancelAnimationFrame(this.raf);
       settle();
     }
+    window.clearTimeout(this.settleTimer);
     this.resize();
     this.ctx.clearRect(0, 0, this.width, this.height);
     if (this.reduceMotion) return this.playFade();
@@ -70,6 +72,16 @@ export class Warp {
       const cy = this.height / 2;
       const maxR = Math.hypot(this.width, this.height) / 2;
       const ctx = this.ctx;
+
+      // 低帧率/后台标签页下 rAF 可能停摆，保证过渡最终能收尾。
+      this.settleTimer = window.setTimeout(() => {
+        if (!this.settle) return;
+        cancelAnimationFrame(this.raf);
+        ctx.clearRect(0, 0, this.width, this.height);
+        const settle = this.settle;
+        this.settle = null;
+        settle();
+      }, duration + 350);
 
       const frame = (now: number): void => {
         const t = Math.min(1, (now - start) / duration);
@@ -112,6 +124,7 @@ export class Warp {
         }
 
         if (t >= 1) {
+          window.clearTimeout(this.settleTimer);
           ctx.clearRect(0, 0, this.width, this.height);
           this.settle = null;
           resolve();
@@ -126,6 +139,7 @@ export class Warp {
 
   /** 强制清空覆盖层，避免低帧率下最后一帧残留。 */
   clear(): void {
+    window.clearTimeout(this.settleTimer);
     if (this.settle) {
       const settle = this.settle;
       this.settle = null;
@@ -135,10 +149,19 @@ export class Warp {
     this.ctx.clearRect(0, 0, this.width, this.height);
   }
 
-  private playFade(): Promise<void> {    return new Promise<void>((resolve) => {
+  private playFade(): Promise<void> {
+    return new Promise<void>((resolve) => {
       this.settle = resolve;
       const start = performance.now();
       const duration = 260;
+      this.settleTimer = window.setTimeout(() => {
+        if (!this.settle) return;
+        cancelAnimationFrame(this.raf);
+        this.ctx.clearRect(0, 0, this.width, this.height);
+        const settle = this.settle;
+        this.settle = null;
+        settle();
+      }, duration + 350);
       const frame = (now: number): void => {
         const t = Math.min(1, (now - start) / duration);
         const alpha = Math.sin(t * Math.PI) * 0.55;
@@ -146,6 +169,7 @@ export class Warp {
         this.ctx.fillStyle = `rgba(240, 255, 252, ${alpha})`;
         this.ctx.fillRect(0, 0, this.width, this.height);
         if (t >= 1) {
+          window.clearTimeout(this.settleTimer);
           this.ctx.clearRect(0, 0, this.width, this.height);
           this.settle = null;
           resolve();

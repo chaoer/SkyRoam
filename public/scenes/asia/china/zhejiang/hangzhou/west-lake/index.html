@@ -2896,5 +2896,18 @@
     setAtmospherePreset('sunset');
     animate();
   </script>
+  <script>
+    (function () {
+      function ready() {
+        try {
+          if (window.parent !== window) {
+            window.parent.postMessage({ skyroam: 'ready', id: 'west-lake' }, '*');
+          }
+        } catch (e) {}
+      }
+      if (document.readyState === 'complete') ready();
+      else window.addEventListener('load', ready, { once: true });
+    })();
+  </script>
 </body>
 </html>

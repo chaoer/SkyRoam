@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { FOG } from '../config';
+import { CAMERA, FOG } from '../config';
 import { assetUrl } from '../data/loader';
 import { smoothstep } from '../data/geo';
 
@@ -11,21 +11,24 @@ vec3 linearToSrgb(vec3 c) {
 
 const VERTEX = /* glsl */ `
   varying vec2 vUv;
+  varying vec3 vDir;
   void main() {
     vUv = uv;
+    vDir = normalize(position);
     gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
   }
 `;
 
 const FRAGMENT = /* glsl */ `
-  uniform sampler2D uMask;
   uniform sampler2D uCloud;
   uniform sampler2D uRegionMask;
   uniform float uTime;
   uniform float uOpacity;
-  uniform float uReveal;
   uniform float uRegionReveal;
+  uniform float uIntroReveal;
+  uniform vec3 uIntroSpot;
   varying vec2 vUv;
+  varying vec3 vDir;
   ${LINEAR_TO_SRGB}
 
   void main() {
@@ -41,11 +44,19 @@ const FRAGMENT = /* glsl */ `
     float cloud = smoothstep(0.22, 0.58, density);
     float detail = smoothstep(0.28, 0.68, detailSample);
 
-    float discovered = texture2D(uMask, vUv).r * uReveal;
     float regionClear = texture2D(uRegionMask, vUv).r;
 
+    vec3 dir = normalize(vDir);
+    vec3 introDir = vec3(
+      cos(uIntroSpot.x) * cos(uIntroSpot.y),
+      sin(uIntroSpot.x),
+      -cos(uIntroSpot.x) * sin(uIntroSpot.y)
+    );
+    float introAng = acos(clamp(dot(dir, introDir), -1.0, 1.0));
+    float introClear = 1.0 - smoothstep(uIntroSpot.z * 0.55, uIntroSpot.z, introAng);
+
     float clearAmount = clamp(
-      discovered * 0.9 + regionClear * 0.97 * uRegionReveal,
+      regionClear * 0.97 * uRegionReveal + introClear * 0.95 * uIntroReveal,
       0.0,
       0.99
     );
@@ -65,13 +76,13 @@ export class FogLayer {
   readonly mesh: THREE.Mesh;
   private readonly fallback: THREE.DataTexture;
   private uniforms: {
-    uMask: { value: THREE.Texture | null };
     uCloud: { value: THREE.Texture | null };
     uRegionMask: { value: THREE.Texture | null };
     uTime: { value: number };
     uOpacity: { value: number };
-    uReveal: { value: number };
     uRegionReveal: { value: number };
+    uIntroReveal: { value: number };
+    uIntroSpot: { value: THREE.Vector3 };
   };
   private enabled = true;
   private targetOpacity = 1;
@@ -83,14 +94,18 @@ export class FogLayer {
     this.fallback = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1, THREE.RGBAFormat);
     this.fallback.needsUpdate = true;
 
+    const introLat = (CAMERA.introTarget.lat * Math.PI) / 180;
+    const introLon = (CAMERA.introTarget.lon * Math.PI) / 180;
     this.uniforms = {
-      uMask: { value: this.fallback },
       uCloud: { value: this.fallback },
       uRegionMask: { value: this.fallback },
       uTime: { value: 0 },
       uOpacity: { value: 0 },
-      uReveal: { value: 0 },
       uRegionReveal: { value: 0 },
+      uIntroReveal: { value: 0 },
+      uIntroSpot: {
+        value: new THREE.Vector3(introLat, introLon, FOG.introSpotRadiusRad),
+      },
     };
 
     const material = new THREE.ShaderMaterial({
@@ -107,22 +122,6 @@ export class FogLayer {
     scene.add(this.mesh);
 
     const loader = new THREE.TextureLoader();
-    loader.load(
-      assetUrl('data/fog/discovered-mask.png'),
-      (texture) => {
-        texture.colorSpace = THREE.NoColorSpace;
-        texture.wrapS = THREE.ClampToEdgeWrapping;
-        texture.wrapT = THREE.ClampToEdgeWrapping;
-        texture.minFilter = THREE.LinearFilter;
-        texture.magFilter = THREE.LinearFilter;
-        texture.generateMipmaps = false;
-        texture.anisotropy = 4;
-        this.uniforms.uMask.value = texture;
-      },
-      undefined,
-      (err) => console.warn('[fog] 遮罩纹理加载失败', err),
-    );
-
     loader.load(
       assetUrl('data/fog/clouds.png'),
       (texture) => {
@@ -145,7 +144,12 @@ export class FogLayer {
   }
 
   setReveal(value: number): void {
-    this.uniforms.uReveal.value = THREE.MathUtils.clamp(value, 0, 1);
+    // 保留旧调用方的兼容入口；当前开场使用 setIntroReveal。
+    this.uniforms.uIntroReveal.value = THREE.MathUtils.clamp(value, 0, 1);
+  }
+
+  setIntroReveal(value: number): void {
+    this.uniforms.uIntroReveal.value = THREE.MathUtils.clamp(value, 0, 1);
   }
 
   /** 调试 / 首屏直出用：直接设定整体不透明度。 */

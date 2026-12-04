@@ -132,7 +132,7 @@ window.addEventListener('keydown', (e) => {
 ```
 
 - 宿主会校验 `event.source === iframe.contentWindow`。
-- 宿主**不会**向 iframe 注入 Esc，避免与场景自身快捷键（如黄鹤楼用 Esc 退出漫步）冲突；返回按钮始终可用。场景可通过 `postMessage({ skyroam: 'exit' })` 请求退回主站；跨域场景必须自行实现。
+- 宿主**不会**向 iframe 注入 Esc，避免与场景自身快捷键（如黄鹤楼用 Esc 退出漫步）冲突；返回按钮始终可用。场景可在就绪时发送 `{ skyroam: 'ready', id }`，宿主也会以 iframe load 兜底结束加载态；`exit` 为可选项。跨域场景必须自行实现。
 - 宿主在打开期间暂停主站渲染，返回后恢复镜头位姿；场景无需处理这些。
 
 ### 3.3 官方共享套件（可选）

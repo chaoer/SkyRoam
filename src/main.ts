@@ -1,5 +1,5 @@
 import './styles.css';
-import { CAMERA, FOG, TIMING, ZOOM_IN_DISTANCE } from './config';
+import { CAMERA, TIMING, ZOOM_IN_DISTANCE } from './config';
 import { Stage } from './core/stage';
 import { VisitStore } from './core/store';
 import { CameraRig } from './globe/camera';
@@ -7,7 +7,7 @@ import { FogLayer } from './globe/fog';
 import { createGlobe } from './globe/globe';
 import { MarkerLayer } from './globe/markers';
 import { createRegionMask, createRegionOutline } from './globe/regions';
-import { latLonToVector3 } from './data/geo';
+import { latLonToVector3, smoothstep } from './data/geo';
 import { loadAdminRegions, loadManifest, loadRegionPolygons } from './data/loader';
 import { SearchIndex } from './data/search';
 import type { SearchHit } from './data/search';
@@ -250,13 +250,25 @@ async function boot(): Promise<void> {
     search: index,
   };
 
-  let revealStart = 0;
+  let introFogStart = 0;
+  const INTRO_FOG = { start: 0.6, full: 1.6, hold: 3.6, end: 5.4 };
+  const introFogValue = (now: number): number => {
+    if (introFogStart <= 0) return 0;
+    const t = (now - introFogStart) / 1000;
+    if (t < INTRO_FOG.start) return 0;
+    if (t < INTRO_FOG.full) return smoothstep(INTRO_FOG.start, INTRO_FOG.full, t);
+    if (t < INTRO_FOG.hold) return 1;
+    return 1 - smoothstep(INTRO_FOG.hold, INTRO_FOG.end, t);
+  };
 
   stage.onFrame((_dt, elapsed, now) => {
     rig.update(now);
-    if (revealStart > 0) {
-      const t = Math.min(1, (now - revealStart) / FOG.revealDurationMs);
-      fog.setReveal(1 - Math.pow(1 - t, 3));
+    if (introFogStart > 0) {
+      fog.setIntroReveal(introFogValue(now));
+      if (now - introFogStart > (INTRO_FOG.end + 0.2) * 1000) {
+        introFogStart = 0;
+        fog.setIntroReveal(0);
+      }
     }
     fog.update(elapsed, rig.distance);
     markers.update(stage.camera, now);
@@ -273,13 +285,12 @@ async function boot(): Promise<void> {
         CAMERA.introTarget.distance,
       ),
     );
-    fog.setReveal(1);
+    fog.setIntroReveal(0);
     fog.setOpacity(1);
-    revealStart = performance.now() - FOG.revealDurationMs;
   } else {
-    // 开场：从深空拉近到中国上空，同时让云雾退散。
+    // 开场：从深空拉近到中国上空，短暂揭开一片区域，再让雾合拢。
     const introDuration = reduceMotion ? TIMING.introReduced : TIMING.intro;
-    revealStart = performance.now();
+    introFogStart = performance.now();
     const flight = rig.flyTo(
       CAMERA.introTarget.lat,
       CAMERA.introTarget.lon,
@@ -301,7 +312,8 @@ async function boot(): Promise<void> {
       rig.skipFlight();
       intro.classList.add('done');
       markersRoot.style.opacity = '1';
-      revealStart = performance.now() - FOG.revealDurationMs;
+      introFogStart = 0;
+      fog.setIntroReveal(0);
     };
     window.addEventListener('pointerdown', skipIntro, { once: true, passive: true });
     window.addEventListener(
