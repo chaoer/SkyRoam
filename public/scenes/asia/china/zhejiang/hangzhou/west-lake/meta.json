@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "id": "west-lake",
+  "name": {
+    "zh": "西湖",
+    "en": "West Lake",
+    "pinyin": [
+      "xihu",
+      "leifengta"
+    ],
+    "initials": [
+      "xh",
+      "lft"
+    ]
+  },
+  "aliases": [
+    "杭州西湖",
+    "雷峰塔",
+    "断桥"
+  ],
+  "type": "webgl",
+  "coords": {
+    "lat": 30.2489,
+    "lon": 120.14,
+    "viewZoom": 1.25
+  },
+  "clarityRadiusKm": 160,
+  "admin": {
+    "continent": "asia",
+    "countryISO": "CN",
+    "province": "浙江省",
+    "city": "杭州市",
+    "county": "西湖区"
+  },
+  "adminNames": {
+    "zh": [
+      "亚洲",
+      "中国",
+      "浙江省",
+      "杭州市",
+      "西湖区"
+    ],
+    "en": [
+      "Asia",
+      "China",
+      "Zhejiang",
+      "Hangzhou",
+      "Xihu"
+    ]
+  },
+  "entry": "index.html",
+  "embed": null,
+  "thumbnail": "thumb.svg",
+  "desc": {
+    "zh": "湖光山色里的雷峰塔与断桥，垂柳、夕照与一叶小舟。"
+  },
+  "tags": [
+    "湖泊",
+    "园林",
+    "世界遗产"
+  ],
+  "license": {
+    "code": "CC-BY-4.0",
+    "attribution": "SkyRoam Team",
+    "sourceUrl": null
+  },
+  "credits": [
+    {
+      "role": "author",
+      "name": "SkyRoam Team"
+    }
+  ],
+  "generator": {
+    "kind": "hand"
+  },
+  "assets": {
+    "format": "webgl",
+    "bytes": 0,
+    "baseUrl": null
+  },
+  "status": "live"
+}

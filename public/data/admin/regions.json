@@ -1,0 +1,5440 @@
+{
+  "version": 1,
+  "countries": [
+    {
+      "iso2": "AL",
+      "iso3": "ALB",
+      "name": {
+        "zh": "阿尔巴尼亚",
+        "en": "Albania"
+      },
+      "continent": {
+        "code": "europe",
+        "zh": "欧洲",
+        "en": "Europe"
+      },
+      "label": {
+        "lat": 40.655,
+        "lon": 20.114
+      },
+      "bbox": {
+        "minLat": 39.625,
+        "maxLat": 42.688,
+        "minLon": 19.304,
+        "maxLon": 21.02
+      },
+      "searchKeys": [
+        "aebny",
+        "aerbaniya",
+        "al",
+        "alb",
+        "albania",
+        "阿尔巴尼亚"
+      ]
+    },
+    {
+      "iso2": "DZ",
+      "iso3": "DZA",
+      "name": {
+        "zh": "阿尔及利亚",
+        "en": "Algeria"
+      },
+      "continent": {
+        "code": "africa",
+        "zh": "非洲",
+        "en": "Africa"
+      },
+      "label": {
+        "lat": 27.397,
+        "lon": 2.808
+      },
+      "bbox": {
+        "minLat": 19.057,
+        "maxLat": 37.118,
+        "minLon": -8.684,
+        "maxLon": 12
+      },
+      "searchKeys": [
+        "aejly",
+        "aerjiliya",
+        "algeria",
+        "dz",
+        "dza",
+        "阿尔及利亚"
+      ]
+    },
+    {
+      "iso2": "AF",
+      "iso3": "AFG",
+      "name": {
+        "zh": "阿富汗",
+        "en": "Afghanistan"
+      },
+      "continent": {
+        "code": "asia",
+        "zh": "亚洲",
+        "en": "Asia"
+      },
+      "label": {
+        "lat": 34.164,
+        "lon": 66.497
+      },
+      "bbox": {
+        "minLat": 29.319,
+        "maxLat": 38.486,
+        "minLon": 60.528,
+        "maxLon": 75.158
+      },
+      "searchKeys": [
+        "af",
+        "afg",
+        "afghanistan",
+        "afh",
+        "afuhan",
+        "阿富汗"
+      ]
+    },
+    {
+      "iso2": "AR",
+      "iso3": "ARG",
+      "name": {
+        "zh": "阿根廷",
+        "en": "Argentina"
+      },
+      "continent": {
+        "code": "south-america",
+        "zh": "南美洲",
+        "en": "South America"
+      },
+      "label": {
+        "lat": -33.501,
+        "lon": -64.173
+      },
+      "bbox": {
+        "minLat": -55.25,
+        "maxLat": -21.832,
+        "minLon": -73.415,
+        "maxLon": -53.628
+      },
+      "searchKeys": [
+        "agenting",
+        "agt",
+        "ar",
+        "arg",
+        "argentina",
+        "阿根廷"
+      ]
+    },
+    {
+      "iso2": "AE",
+      "iso3": "ARE",
+      "name": {
+        "zh": "阿拉伯联合酋长国",
+        "en": "United Arab Emirates"
+      },
+      "continent": {
+        "code": "asia",
+        "zh": "亚洲",
+        "en": "Asia"
+      },
+      "label": {
+        "lat": 23.466,
+        "lon": 54.547
+      },
+      "bbox": {
+        "minLat": 22.497,
+        "maxLat": 26.055,
+        "minLon": 51.58,
+        "maxLon": 56.397
+      },
+      "searchKeys": [
+        "ae",
+        "alabolianheqiuzhangguo",
+        "alblhqzg",
+        "are",
+        "unitedarabemirates",
+        "阿拉伯联合酋长国"
+      ]
+    },
+    {
+      "iso2": "OM",
+      "iso3": "OMN",
+      "name": {
+        "zh": "阿曼",
+        "en": "Oman"
+      },
+      "continent": {
+        "code": "asia",
+        "zh": "亚洲",
+        "en": "Asia"
+      },
+      "label": {
+        "lat": 22.12,
+        "lon": 57.337
+      },
+      "bbox": {
+        "minLat": 16.651,
+        "maxLat": 26.396,
+        "minLon": 52,
+        "maxLon": 59.808
+      },
+      "searchKeys": [
+        "am",
+        "aman",
+        "om",
+        "oman",
+        "omn",
+        "阿曼"
+      ]
+    },
+    {
+      "iso2": "AZ",
+      "iso3": "AZE",
+      "name": {
+        "zh": "阿塞拜疆",
+        "en": "Azerbaijan"
+      },
+      "continent": {
+        "code": "asia",
+        "zh": "亚洲",
+        "en": "Asia"
+      },
+      "label": {
+        "lat": 40.402,
+        "lon": 47.211
+      },
+      "bbox": {
+        "minLat": 38.27,
+        "maxLat": 41.861,
+        "minLon": 44.794,
+        "maxLon": 50.393
+      },
+      "searchKeys": [
+        "asaibaijiang",
+        "asbj",
+        "az",
+        "aze",
+        "azerbaijan",
+        "阿塞拜疆"
+      ]
+    },
+    {
+      "iso2": "EG",
+      "iso3": "EGY",
+      "name": {
+        "zh": "埃及",
+        "en": "Egypt"
+      },
+      "continent": {
+        "code": "africa",
+        "zh": "非洲",
+        "en": "Africa"
+      },
+      "label": {
+        "lat": 26.186,
+        "lon": 29.446
+      },
+      "bbox": {
+        "minLat": 22,
+        "maxLat": 31.586,
+        "minLon": 24.7,
+        "maxLon": 36.866
+      },
+      "searchKeys": [
+        "aiji",
+        "aj",
+        "eg",
+        "egy",
+        "egypt",
+        "埃及"
+      ]
+    },
+    {
+      "iso2": "ET",
+      "iso3": "ETH",
+      "name": {
+        "zh": "埃塞俄比亚",
+        "en": "Ethiopia"
+      },
+      "continent": {
+        "code": "africa",
+        "zh": "非洲",
+        "en": "Africa"
+      },
+      "label": {
+        "lat": 8.033,
+        "lon": 39.089
+      },
+      "bbox": {
+        "minLat": 3.422,
+        "maxLat": 14.959,
+        "minLon": 32.954,
+        "maxLon": 47.789
+      },
+      "searchKeys": [
+        "aisaiebiya",
+        "aseby",
+        "et",
+        "eth",
+        "ethiopia",
+        "埃塞俄比亚"
+      ]
+    },
+    {
+      "iso2": "IE",
+      "iso3": "IRL",
+      "name": {
+        "zh": "爱尔兰",
+        "en": "Ireland"
+      },
+      "continent": {
+        "code": "europe",
+        "zh": "欧洲",
+        "en": "Europe"
+      },
+      "label": {
+        "lat": 53.079,
+        "lon": -7.799
+      },
+      "bbox": {
+        "minLat": 51.669,
+        "maxLat": 55.132,
+        "minLon": -9.977,
+        "maxLon": -6.033
+      },
+      "searchKeys": [
+        "ael",
+        "aierlan",
+        "ie",
+        "ireland",
+        "irl",
+        "爱尔兰"
+      ]
+    },
+    {
+      "iso2": "EE",
+      "iso3": "EST",
+      "name": {
+        "zh": "爱沙尼亚",
+        "en": "Estonia"
+      },
+      "continent": {
+        "code": "europe",
+        "zh": "欧洲",
+        "en": "Europe"
+      },
+      "label": {
+        "lat": 58.725,
+        "lon": 25.867
+      },
+      "bbox": {
+        "minLat": 57.475,
+        "maxLat": 59.611,
+        "minLon": 23.34,
+        "maxLon": 28.132
+      },
+      "searchKeys": [
+        "aishaniya",
+        "asny",
+        "ee",
+        "est",
+        "estonia",
+        "爱沙尼亚"
+      ]
+    },
+    {
+      "iso2": "AO",
+      "iso3": "AGO",
+      "name": {
+        "zh": "安哥拉",
+        "en": "Angola"
+      },
+      "continent": {
+        "code": "africa",
+        "zh": "非洲",
+        "en": "Africa"
+      },
+      "label": {
+        "lat": -12.183,
+        "lon": 17.984
+      },
+      "bbox": {
+        "minLat": -17.931,
+        "maxLat": -4.438,
+        "minLon": 11.64,
+        "maxLon": 24.08
+      },
+      "searchKeys": [
+        "agl",
+        "ago",
+        "angela",
+        "angola",
+        "ao",
+        "安哥拉"
+      ]
+    },
+    {
+      "iso2": "AT",
+      "iso3": "AUT",
+      "name": {
+        "zh": "奥地利",
+        "en": "Austria"
+      },
+      "continent": {
+        "code": "europe",
+        "zh": "欧洲",
+        "en": "Europe"
+      },
+      "label": {
+        "lat": 47.519,
+        "lon": 14.131
+      },
+      "bbox": {
+        "minLat": 46.432,
+        "maxLat": 49.039,
+        "minLon": 9.48,
+        "maxLon": 16.98
+      },
+      "searchKeys": [
+        "adl",
+        "aodili",
+        "at",
+        "austria",
+        "aut",
+        "奥地利"
+      ]
+    },
+    {
+      "iso2": "AU",
+      "iso3": "AUS",
+      "name": {
+        "zh": "澳大利亚",
+        "en": "Australia"
+      },
+      "continent": {
+        "code": "oceania",
+        "zh": "大洋洲",
+        "en": "Oceania"
+      },
+      "label": {
+        "lat": -24.13,
+        "lon": 134.05
+      },
+      "bbox": {
+        "minLat": -43.635,
+        "maxLat": -10.668,
+        "minLon": 113.339,
+        "maxLon": 153.569
+      },
+      "searchKeys": [
+        "adly",
+        "aodaliya",
+        "au",
+        "aus",
+        "australia",
+        "澳大利亚"
+      ]
+    },
+    {
+      "iso2": "PG",
+      "iso3": "PNG",
+      "name": {
+        "zh": "巴布亚新几内亚",
+        "en": "Papua New Guinea"
+      },
+      "continent": {
+        "code": "oceania",
+        "zh": "大洋洲",
+        "en": "Oceania"
+      },
+      "label": {
+        "lat": -5.695,
+        "lon": 143.91
+      },
+      "bbox": {
+        "minLat": -10.652,
+        "maxLat": -2.5,
+        "minLon": 141,
+        "maxLon": 156.02
+      },
+      "searchKeys": [
+        "babuyaxinjineiya",
+        "bbyxjny",
+        "papuanewguinea",
+        "pg",
+        "png",
+        "巴布亚新几内亚"
+      ]
+    },
+    {
+      "iso2": "BS",
+      "iso3": "BHS",
+      "name": {
+        "zh": "巴哈马",
+        "en": "The Bahamas"
+      },
+      "continent": {
+        "code": "north-america",
+        "zh": "北美洲",
+        "en": "North America"
+      },
+      "label": {
+        "lat": 26.402,
+        "lon": -77.147
+      },
+      "bbox": {
+        "minLat": 23.71,
+        "maxLat": 27.04,
+        "minLon": -78.98,
+        "maxLon": -77
+      },
+      "searchKeys": [
+        "bahama",
+        "bhm",
+        "bhs",
+        "bs",
+        "thebahamas",
+        "巴哈马"
+      ]
+    },
+    {
+      "iso2": "PK",
+      "iso3": "PAK",
+      "name": {
+        "zh": "巴基斯坦",
+        "en": "Pakistan"
+      },
+      "continent": {
+        "code": "asia",
+        "zh": "亚洲",
+        "en": "Asia"
+      },
+      "label": {
+        "lat": 29.328,
+        "lon": 68.546
+      },
+      "bbox": {
+        "minLat": 23.692,
+        "maxLat": 37.133,
+        "minLon": 60.874,
+        "maxLon": 77.837
+      },
+      "searchKeys": [
+        "bajisitan",
+        "bjst",
+        "pak",
+        "pakistan",
+        "pk",
+        "巴基斯坦"
+      ]
+    },
+    {
+      "iso2": "PY",
+      "iso3": "PRY",
+      "name": {
+        "zh": "巴拉圭",
+        "en": "Paraguay"
+      },
+      "continent": {
+        "code": "south-america",
+        "zh": "南美洲",
+        "en": "South America"
+      },
+      "label": {
+        "lat": -21.675,
+        "lon": -60.146
+      },
+      "bbox": {
+        "minLat": -27.548,
+        "maxLat": -19.343,
+        "minLon": -62.685,
+        "maxLon": -54.293
+      },
+      "searchKeys": [
+        "balagui",
+        "blg",
+        "paraguay",
+        "pry",
+        "py",
+        "巴拉圭"
+      ]
+    },
+    {
+      "iso2": "PS",
+      "iso3": "PSE",
+      "name": {
+        "zh": "巴勒斯坦",
+        "en": "Palestine"
+      },
+      "continent": {
+        "code": "asia",
+        "zh": "亚洲",
+        "en": "Asia"
+      },
+      "label": {
+        "lat": 32.047,
+        "lon": 35.291
+      },
+      "bbox": {
+        "minLat": 31.353,
+        "maxLat": 32.533,
+        "minLon": 34.927,
+        "maxLon": 35.546
+      },
+      "searchKeys": [
+        "balesitan",
+        "blst",
+        "palestine",
+        "ps",
+        "pse",
+        "巴勒斯坦"
+      ]
+    },
+    {
+      "iso2": "PA",
+      "iso3": "PAN",
+      "name": {
+        "zh": "巴拿马",
+        "en": "Panama"
+      },
+      "continent": {
+        "code": "north-america",
+        "zh": "北美洲",
+        "en": "North America"
+      },
+      "label": {
+        "lat": 8.722,
+        "lon": -80.352
+      },
+      "bbox": {
+        "minLat": 7.221,
+        "maxLat": 9.612,
+        "minLon": -82.966,
+        "maxLon": -77.243
+      },
+      "searchKeys": [
+        "banama",
+        "bnm",
+        "pa",
+        "pan",
+        "panama",
+        "巴拿马"
+      ]
+    },
+    {
+      "iso2": "BR",
+      "iso3": "BRA",
+      "name": {
+        "zh": "巴西",
+        "en": "Brazil"
+      },
+      "continent": {
+        "code": "south-america",
+        "zh": "南美洲",
+        "en": "South America"
+      },
+      "label": {
+        "lat": -12.099,
+        "lon": -49.559
+      },
+      "bbox": {
+        "minLat": -33.768,
+        "maxLat": 5.244,
+        "minLon": -73.987,
+        "maxLon": -34.73
+      },
+      "searchKeys": [
+        "baxi",
+        "br",
+        "bra",
+        "brazil",
+        "bx",
+        "巴西"
+      ]
+    },
+    {
+      "iso2": "BY",
+      "iso3": "BLR",
+      "name": {
+        "zh": "白俄罗斯",
+        "en": "Belarus"
+      },
+      "continent": {
+        "code": "europe",
+        "zh": "欧洲",
+        "en": "Europe"
+      },
+      "label": {
+        "lat": 53.822,
+        "lon": 28.418
+      },
+      "bbox": {
+        "minLat": 51.32,
+        "maxLat": 56.169,
+        "minLon": 23.199,
+        "maxLon": 32.694
+      },
+      "searchKeys": [
+        "baieluosi",
+        "belarus",
+        "bels",
+        "blr",
+        "by",
+        "白俄罗斯"
+      ]
+    },
+    {
+      "iso2": "BG",
+      "iso3": "BGR",
+      "name": {
+        "zh": "保加利亚",
+        "en": "Bulgaria"
+      },
+      "continent": {
+        "code": "europe",
+        "zh": "欧洲",
+        "en": "Europe"
+      },
+      "label": {
+        "lat": 42.509,
+        "lon": 25.157
+      },
+      "bbox": {
+        "minLat": 41.234,
+        "maxLat": 44.235,
+        "minLon": 22.381,
+        "maxLon": 28.558
+      },
+      "searchKeys": [
+        "baojialiya",
+        "bg",
+        "bgr",
+        "bjly",
+        "bulgaria",
+        "保加利亚"
+      ]
+    },
+    {
+      "iso2": "MK",
+      "iso3": "MKD",
+      "name": {
+        "zh": "北马其顿",
+        "en": "North Macedonia"
+      },
+      "continent": {
+        "code": "europe",
+        "zh": "欧洲",
+        "en": "Europe"
+      },
+      "label": {
+        "lat": 41.558,
+        "lon": 21.556
+      },
+      "bbox": {
+        "minLat": 40.843,
+        "maxLat": 42.32,
+        "minLon": 20.463,
+        "maxLon": 22.952
+      },
+      "searchKeys": [
+        "beimaqidun",
+        "bmqd",
+        "mk",
+        "mkd",
+        "northmacedonia",
+        "北马其顿"
+      ]
+    },
+    {
+      "iso2": null,
+      "iso3": null,
+      "name": {
+        "zh": "北塞浦路斯土耳其共和国",
+        "en": "Turkish Republic of Northern Cyprus"
+      },
+      "continent": {
+        "code": "asia",
+        "zh": "亚洲",
+        "en": "Asia"
+      },
+      "label": {
+        "lat": 35.216,
+        "lon": 33.692
+      },
+      "bbox": {
+        "minLat": 35,
+        "maxLat": 35.672,
+        "minLon": 32.732,
+        "maxLon": 34.576
+      },
+      "searchKeys": [
+        "beisaipulusituerqigongheguo",
+        "bsplsteqghg",
+        "turkishrepublicofnortherncyprus",
+        "北塞浦路斯土耳其共和国"
+      ]
+    },
+    {
+      "iso2": "BJ",
+      "iso3": "BEN",
+      "name": {
+        "zh": "贝宁",
+        "en": "Benin"
+      },
+      "continent": {
+        "code": "africa",
+        "zh": "非洲",
+        "en": "Africa"
+      },
+      "label": {
+        "lat": 10.325,
+        "lon": 2.352
+      },
+      "bbox": {
+        "minLat": 6.142,
+        "maxLat": 12.236,
+        "minLon": 0.772,
+        "maxLon": 3.797
+      },
+      "searchKeys": [
+        "beining",
+        "ben",
+        "benin",
+        "bj",
+        "bn",
+        "贝宁"
+      ]
+    },
+    {
+      "iso2": "BE",
+      "iso3": "BEL",
+      "name": {
+        "zh": "比利时",
+        "en": "Belgium"
+      },
+      "continent": {
+        "code": "europe",
+        "zh": "欧洲",
+        "en": "Europe"
+      },
+      "label": {
+        "lat": 50.785,
+        "lon": 4.8
+      },
+      "bbox": {
+        "minLat": 49.529,
+        "maxLat": 51.475,
+        "minLon": 2.514,
+        "maxLon": 6.157
+      },
+      "searchKeys": [
+        "be",
+        "bel",
+        "belgium",
+        "bilishi",
+        "bls",
+        "比利时"
+      ]
+    },
+    {
+      "iso2": "IS",
+      "iso3": "ISL",
+      "name": {
+        "zh": "冰岛",
+        "en": "Iceland"
+      },
+      "continent": {
+        "code": "europe",
+        "zh": "欧洲",
+        "en": "Europe"
+      },
+      "label": {
+        "lat": 64.779,
+        "lon": -18.674
+      },
+      "bbox": {
+        "minLat": 63.496,
+        "maxLat": 66.527,
+        "minLon": -24.326,
+        "maxLon": -13.61
+      },
+      "searchKeys": [
+        "bd",
+        "bingdao",
+        "iceland",
+        "is",
+        "isl",
+        "冰岛"
+      ]
+    },
+    {
+      "iso2": "PR",
+      "iso3": "PRI",
+      "name": {
+        "zh": "波多黎各",
+        "en": "Puerto Rico"
+      },
+      "continent": {
+        "code": "north-america",
+        "zh": "北美洲",
+        "en": "North America"
+      },
+      "label": {
+        "lat": 18.235,
+        "lon": -66.481
+      },
+      "bbox": {
+        "minLat": 17.947,
+        "maxLat": 18.521,
+        "minLon": -67.242,
+        "maxLon": -65.591
+      },
+      "searchKeys": [
+        "bdlg",
+        "boduolige",
+        "pr",
+        "pri",
+        "puertorico",
+        "波多黎各"
+      ]
+    },
+    {
+      "iso2": "PL",
+      "iso3": "POL",
+      "name": {
+        "zh": "波兰",
+        "en": "Poland"
+      },
+      "continent": {
+        "code": "europe",
+        "zh": "欧洲",
+        "en": "Europe"
+      },
+      "label": {
+        "lat": 51.99,
+        "lon": 19.49
+      },
+      "bbox": {
+        "minLat": 49.027,
+        "maxLat": 54.852,
+        "minLon": 14.075,
+        "maxLon": 24.03
+      },
+      "searchKeys": [
+        "bl",
+        "bolan",
+        "pl",
+        "pol",
+        "poland",
+        "波兰"
+      ]
+    },
+    {
+      "iso2": "BA",
+      "iso3": "BIH",
+      "name": {
+        "zh": "波斯尼亚和黑塞哥维那",
+        "en": "Bosnia and Herzegovina"
+      },
+      "continent": {
+        "code": "europe",
+        "zh": "欧洲",
+        "en": "Europe"
+      },
+      "label": {
+        "lat": 44.091,
+        "lon": 18.068
+      },
+      "bbox": {
+        "minLat": 42.65,
+        "maxLat": 45.234,
+        "minLon": 15.75,
+        "maxLon": 19.6
+      },
+      "searchKeys": [
+        "ba",
+        "bih",
+        "bosiniyaheheisaigeweina",
+        "bosniaandherzegovina",
+        "bsnyhhsgwn",
+        "波斯尼亚和黑塞哥维那"
+      ]
+    },
+    {
+      "iso2": "BO",
+      "iso3": "BOL",
+      "name": {
+        "zh": "玻利维亚",
+        "en": "Bolivia"
+      },
+      "continent": {
+        "code": "south-america",
+        "zh": "南美洲",
+        "en": "South America"
+      },
+      "label": {
+        "lat": -16.666,
+        "lon": -64.593
+      },
+      "bbox": {
+        "minLat": -22.873,
+        "maxLat": -9.762,
+        "minLon": -69.59,
+        "maxLon": -57.498
+      },
+      "searchKeys": [
+        "blwy",
+        "bo",
+        "bol",
+        "bolivia",
+        "boliweiya",
+        "玻利维亚"
+      ]
+    },
+    {
+      "iso2": "BZ",
+      "iso3": "BLZ",
+      "name": {
+        "zh": "伯利兹",
+        "en": "Belize"
+      },
+      "continent": {
+        "code": "north-america",
+        "zh": "北美洲",
+        "en": "North America"
+      },
+      "label": {
+        "lat": 17.202,
+        "lon": -88.713
+      },
+      "bbox": {
+        "minLat": 15.887,
+        "maxLat": 18.5,
+        "minLon": -89.229,
+        "maxLon": -88.107
+      },
+      "searchKeys": [
+        "belize",
+        "blz",
+        "bolizi",
+        "bz",
+        "伯利兹"
+      ]
+    },
+    {
+      "iso2": "BW",
+      "iso3": "BWA",
+      "name": {
+        "zh": "博茨瓦纳",
+        "en": "Botswana"
+      },
+      "continent": {
+        "code": "africa",
+        "zh": "非洲",
+        "en": "Africa"
+      },
+      "label": {
+        "lat": -22.103,
+        "lon": 24.179
+      },
+      "bbox": {
+        "minLat": -26.829,
+        "maxLat": -17.662,
+        "minLon": 19.895,
+        "maxLon": 29.432
+      },
+      "searchKeys": [
+        "bcwn",
+        "bociwana",
+        "botswana",
+        "bw",
+        "bwa",
+        "博茨瓦纳"
+      ]
+    },
+    {
+      "iso2": "BT",
+      "iso3": "BTN",
+      "name": {
+        "zh": "不丹",
+        "en": "Bhutan"
+      },
+      "continent": {
+        "code": "asia",
+        "zh": "亚洲",
+        "en": "Asia"
+      },
+      "label": {
+        "lat": 27.537,
+        "lon": 90.04
+      },
+      "bbox": {
+        "minLat": 26.719,
+        "maxLat": 28.296,
+        "minLon": 88.814,
+        "maxLon": 92.104
+      },
+      "searchKeys": [
+        "bd",
+        "bhutan",
+        "bt",
+        "btn",
+        "budan",
+        "不丹"
+      ]
+    },
+    {
+      "iso2": "BF",
+      "iso3": "BFA",
+      "name": {
+        "zh": "布基纳法索",
+        "en": "Burkina Faso"
+      },
+      "continent": {
+        "code": "africa",
+        "zh": "非洲",
+        "en": "Africa"
+      },
+      "label": {
+        "lat": 12.673,
+        "lon": -1.364
+      },
+      "bbox": {
+        "minLat": 9.611,
+        "maxLat": 15.116,
+        "minLon": -5.471,
+        "maxLon": 2.177
+      },
+      "searchKeys": [
+        "bf",
+        "bfa",
+        "bjnfs",
+        "bujinafasuo",
+        "burkinafaso",
+        "布基纳法索"
+      ]
+    },
+    {
+      "iso2": "BI",
+      "iso3": "BDI",
+      "name": {
+        "zh": "布隆迪",
+        "en": "Burundi"
+      },
+      "continent": {
+        "code": "africa",
+        "zh": "非洲",
+        "en": "Africa"
+      },
+      "label": {
+        "lat": -3.333,
+        "lon": 29.917
+      },
+      "bbox": {
+        "minLat": -4.5,
+        "maxLat": -2.348,
+        "minLon": 29.025,
+        "maxLon": 30.752
+      },
+      "searchKeys": [
+        "bdi",
+        "bi",
+        "bld",
+        "bulongdi",
+        "burundi",
+        "布隆迪"
+      ]
+    },
+    {
+      "iso2": "KP",
+      "iso3": "PRK",
+      "name": {
+        "zh": "朝鲜民主主义人民共和国",
+        "en": "North Korea"
+      },
+      "continent": {
+        "code": "asia",
+        "zh": "亚洲",
+        "en": "Asia"
+      },
+      "label": {
+        "lat": 39.885,
+        "lon": 126.445
+      },
+      "bbox": {
+        "minLat": 37.669,
+        "maxLat": 42.985,
+        "minLon": 124.266,
+        "maxLon": 130.78
+      },
+      "searchKeys": [
+        "chaoxianminzhuzhuyirenmingongheguo",
+        "cxmzzyrmghg",
+        "kp",
+        "northkorea",
+        "prk",
+        "朝鲜民主主义人民共和国"
+      ]
+    },
+    {
+      "iso2": "GQ",
+      "iso3": "GNQ",
+      "name": {
+        "zh": "赤道几内亚",
+        "en": "Equatorial Guinea"
+      },
+      "continent": {
+        "code": "africa",
+        "zh": "非洲",
+        "en": "Africa"
+      },
+      "label": {
+        "lat": 2.333,
+        "lon": 8.99
+      },
+      "bbox": {
+        "minLat": 1.01,
+        "maxLat": 2.284,
+        "minLon": 9.306,
+        "maxLon": 11.285
+      },
+      "searchKeys": [
+        "cdjny",
+        "chidaojineiya",
+        "equatorialguinea",
+        "gnq",
+        "gq",
+        "赤道几内亚"
+      ]
+    },
+    {
+      "iso2": "KR",
+      "iso3": "KOR",
+      "name": {
+        "zh": "大韩民国",
+        "en": "South Korea"
+      },
+      "continent": {
+        "code": "asia",
+        "zh": "亚洲",
+        "en": "Asia"
+      },
+      "label": {
+        "lat": 36.385,
+        "lon": 128.13
+      },
+      "bbox": {
+        "minLat": 34.39,
+        "maxLat": 38.612,
+        "minLon": 126.117,
+        "maxLon": 129.468
+      },
+      "searchKeys": [
+        "dahanminguo",
+        "dhmg",
+        "kor",
+        "kr",
+        "southkorea",
+        "大韩民国"
+      ]
+    },
+    {
+      "iso2": "DK",
+      "iso3": "DNK",
+      "name": {
+        "zh": "丹麦",
+        "en": "Denmark"
+      },
+      "continent": {
+        "code": "europe",
+        "zh": "欧洲",
+        "en": "Europe"
+      },
+      "label": {
+        "lat": 55.967,
+        "lon": 9.018
+      },
+      "bbox": {
+        "minLat": 54.8,
+        "maxLat": 57.73,
+        "minLon": 8.09,
+        "maxLon": 12.69
+      },
+      "searchKeys": [
+        "danmai",
+        "denmark",
+        "dk",
+        "dm",
+        "dnk",
+        "丹麦"
+      ]
+    },
+    {
+      "iso2": "DE",
+      "iso3": "DEU",
+      "name": {
+        "zh": "德国",
+        "en": "Germany"
+      },
+      "continent": {
+        "code": "europe",
+        "zh": "欧洲",
+        "en": "Europe"
+      },
+      "label": {
+        "lat": 50.962,
+        "lon": 9.678
+      },
+      "bbox": {
+        "minLat": 47.302,
+        "maxLat": 54.983,
+        "minLon": 5.989,
+        "maxLon": 15.017
+      },
+      "searchKeys": [
+        "de",
+        "deguo",
+        "deu",
+        "dg",
+        "germany",
+        "德国"
+      ]
+    },
+    {
+      "iso2": "TL",
+      "iso3": "TLS",
+      "name": {
+        "zh": "东帝汶",
+        "en": "East Timor"
+      },
+      "continent": {
+        "code": "asia",
+        "zh": "亚洲",
+        "en": "Asia"
+      },
+      "label": {
+        "lat": -8.804,
+        "lon": 125.855
+      },
+      "bbox": {
+        "minLat": -9.393,
+        "maxLat": -8.273,
+        "minLon": 124.969,
+        "maxLon": 127.336
+      },
+      "searchKeys": [
+        "ddw",
+        "dongdiwen",
+        "easttimor",
+        "tl",
+        "tls",
+        "东帝汶"
+      ]
+    },
+    {
+      "iso2": "TG",
+      "iso3": "TGO",
+      "name": {
+        "zh": "多哥",
+        "en": "Togo"
+      },
+      "continent": {
+        "code": "africa",
+        "zh": "非洲",
+        "en": "Africa"
+      },
+      "label": {
+        "lat": 8.807,
+        "lon": 1.058
+      },
+      "bbox": {
+        "minLat": 5.929,
+        "maxLat": 11.019,
+        "minLon": -0.05,
+        "maxLon": 1.865
+      },
+      "searchKeys": [
+        "dg",
+        "duoge",
+        "tg",
+        "tgo",
+        "togo",
+        "多哥"
+      ]
+    },
+    {
+      "iso2": "DO",
+      "iso3": "DOM",
+      "name": {
+        "zh": "多米尼加",
+        "en": "Dominican Republic"
+      },
+      "continent": {
+        "code": "north-america",
+        "zh": "北美洲",
+        "en": "North America"
+      },
+      "label": {
+        "lat": 19.104,
+        "lon": -70.654
+      },
+      "bbox": {
+        "minLat": 17.599,
+        "maxLat": 19.885,
+        "minLon": -71.945,
+        "maxLon": -68.318
+      },
+      "searchKeys": [
+        "dmnj",
+        "do",
+        "dom",
+        "dominicanrepublic",
+        "duominijia",
+        "多米尼加"
+      ]
+    },
+    {
+      "iso2": "RU",
+      "iso3": "RUS",
+      "name": {
+        "zh": "俄罗斯",
+        "en": "Russia"
+      },
+      "continent": {
+        "code": "europe",
+        "zh": "欧洲",
+        "en": "Europe"
+      },
+      "label": {
+        "lat": 58.249,
+        "lon": 44.686
+      },
+      "bbox": {
+        "minLat": 41.151,
+        "maxLat": 81.25,
+        "minLon": -180,
+        "maxLon": 180
+      },
+      "searchKeys": [
+        "els",
+        "eluosi",
+        "ru",
+        "rus",
+        "russia",
+        "俄罗斯"
+      ]
+    },
+    {
+      "iso2": "EC",
+      "iso3": "ECU",
+      "name": {
+        "zh": "厄瓜多尔",
+        "en": "Ecuador"
+      },
+      "continent": {
+        "code": "south-america",
+        "zh": "南美洲",
+        "en": "South America"
+      },
+      "label": {
+        "lat": -1.259,
+        "lon": -78.188
+      },
+      "bbox": {
+        "minLat": -4.959,
+        "maxLat": 1.381,
+        "minLon": -80.968,
+        "maxLon": -75.234
+      },
+      "searchKeys": [
+        "ec",
+        "ecu",
+        "ecuador",
+        "egde",
+        "eguaduoer",
+        "厄瓜多尔"
+      ]
+    },
+    {
+      "iso2": "ER",
+      "iso3": "ERI",
+      "name": {
+        "zh": "厄立特里亚",
+        "en": "Eritrea"
+      },
+      "continent": {
+        "code": "africa",
+        "zh": "非洲",
+        "en": "Africa"
+      },
+      "label": {
+        "lat": 15.787,
+        "lon": 38.286
+      },
+      "bbox": {
+        "minLat": 12.455,
+        "maxLat": 17.998,
+        "minLon": 36.323,
+        "maxLon": 43.081
+      },
+      "searchKeys": [
+        "eliteliya",
+        "eltly",
+        "er",
+        "eri",
+        "eritrea",
+        "厄立特里亚"
+      ]
+    },
+    {
+      "iso2": null,
+      "iso3": null,
+      "name": {
+        "zh": "法国",
+        "en": "France"
+      },
+      "continent": {
+        "code": "europe",
+        "zh": "欧洲",
+        "en": "Europe"
+      },
+      "label": {
+        "lat": 46.696,
+        "lon": 2.552
+      },
+      "bbox": {
+        "minLat": 2.053,
+        "maxLat": 51.149,
+        "minLon": -54.525,
+        "maxLon": 9.56
+      },
+      "searchKeys": [
+        "faguo",
+        "fg",
+        "france",
+        "法国"
+      ]
+    },
+    {
+      "iso2": "PH",
+      "iso3": "PHL",
+      "name": {
+        "zh": "菲律宾",
+        "en": "Philippines"
+      },
+      "continent": {
+        "code": "asia",
+        "zh": "亚洲",
+        "en": "Asia"
+      },
+      "label": {
+        "lat": 11.198,
+        "lon": 122.465
+      },
+      "bbox": {
+        "minLat": 5.581,
+        "maxLat": 18.505,
+        "minLon": 117.174,
+        "maxLon": 126.537
+      },
+      "searchKeys": [
+        "feilübin",
+        "flb",
+        "ph",
+        "philippines",
+        "phl",
+        "菲律宾"
+      ]
+    },
+    {
+      "iso2": "FJ",
+      "iso3": "FJI",
+      "name": {
+        "zh": "斐济",
+        "en": "Fiji"
+      },
+      "continent": {
+        "code": "oceania",
+        "zh": "大洋洲",
+        "en": "Oceania"
+      },
+      "label": {
+        "lat": -17.826,
+        "lon": 177.975
+      },
+      "bbox": {
+        "minLat": -18.288,
+        "maxLat": -16.021,
+        "minLon": -180,
+        "maxLon": 180
+      },
+      "searchKeys": [
+        "feiji",
+        "fiji",
+        "fj",
+        "fji",
+        "斐济"
+      ]
+    },
+    {
+      "iso2": "FI",
+      "iso3": "FIN",
+      "name": {
+        "zh": "芬兰",
+        "en": "Finland"
+      },
+      "continent": {
+        "code": "europe",
+        "zh": "欧洲",
+        "en": "Europe"
+      },
+      "label": {
+        "lat": 63.252,
+        "lon": 27.276
+      },
+      "bbox": {
+        "minLat": 59.846,
+        "maxLat": 70.164,
+        "minLon": 20.646,
+        "maxLon": 31.516
+      },
+      "searchKeys": [
+        "fenlan",
+        "fi",
+        "fin",
+        "finland",
+        "fl",
+        "芬兰"
+      ]
+    },
+    {
+      "iso2": "FK",
+      "iso3": "FLK",
+      "name": {
+        "zh": "福克兰群岛",
+        "en": "Falkland Islands"
+      },
+      "continent": {
+        "code": "south-america",
+        "zh": "南美洲",
+        "en": "South America"
+      },
+      "label": {
+        "lat": -51.609,
+        "lon": -58.739
+      },
+      "bbox": {
+        "minLat": -52.3,
+        "maxLat": -51.1,
+        "minLon": -61.2,
+        "maxLon": -57.75
+      },
+      "searchKeys": [
+        "falklandislands",
+        "fk",
+        "fklqd",
+        "flk",
+        "fukelanqundao",
+        "福克兰群岛"
+      ]
+    },
+    {
+      "iso2": "GM",
+      "iso3": "GMB",
+      "name": {
+        "zh": "冈比亚",
+        "en": "The Gambia"
+      },
+      "continent": {
+        "code": "africa",
+        "zh": "非洲",
+        "en": "Africa"
+      },
+      "label": {
+        "lat": 13.642,
+        "lon": -14.998
+      },
+      "bbox": {
+        "minLat": 13.13,
+        "maxLat": 13.876,
+        "minLon": -16.842,
+        "maxLon": -13.845
+      },
+      "searchKeys": [
+        "gangbiya",
+        "gby",
+        "gm",
+        "gmb",
+        "thegambia",
+        "冈比亚"
+      ]
+    },
+    {
+      "iso2": "CG",
+      "iso3": "COG",
+      "name": {
+        "zh": "刚果共和国",
+        "en": "Republic of the Congo"
+      },
+      "continent": {
+        "code": "africa",
+        "zh": "非洲",
+        "en": "Africa"
+      },
+      "label": {
+        "lat": 0.142,
+        "lon": 15.9
+      },
+      "bbox": {
+        "minLat": -5.038,
+        "maxLat": 3.728,
+        "minLon": 11.094,
+        "maxLon": 18.453
+      },
+      "searchKeys": [
+        "cg",
+        "cog",
+        "gangguogongheguo",
+        "ggghg",
+        "republicofthecongo",
+        "刚果共和国"
+      ]
+    },
+    {
+      "iso2": "CD",
+      "iso3": "COD",
+      "name": {
+        "zh": "刚果民主共和国",
+        "en": "Democratic Republic of the Congo"
+      },
+      "continent": {
+        "code": "africa",
+        "zh": "非洲",
+        "en": "Africa"
+      },
+      "label": {
+        "lat": -1.858,
+        "lon": 23.459
+      },
+      "bbox": {
+        "minLat": -13.257,
+        "maxLat": 5.256,
+        "minLon": 12.182,
+        "maxLon": 31.174
+      },
+      "searchKeys": [
+        "cd",
+        "cod",
+        "democraticrepublicofthecongo",
+        "gangguominzhugongheguo",
+        "ggmzghg",
+        "刚果民主共和国"
+      ]
+    },
+    {
+      "iso2": "CO",
+      "iso3": "COL",
+      "name": {
+        "zh": "哥伦比亚",
+        "en": "Colombia"
+      },
+      "continent": {
+        "code": "south-america",
+        "zh": "南美洲",
+        "en": "South America"
+      },
+      "label": {
+        "lat": 3.373,
+        "lon": -73.174
+      },
+      "bbox": {
+        "minLat": -4.298,
+        "maxLat": 12.437,
+        "minLon": -78.991,
+        "maxLon": -66.876
+      },
+      "searchKeys": [
+        "co",
+        "col",
+        "colombia",
+        "gelunbiya",
+        "glby",
+        "哥伦比亚"
+      ]
+    },
+    {
+      "iso2": "CR",
+      "iso3": "CRI",
+      "name": {
+        "zh": "哥斯达黎加",
+        "en": "Costa Rica"
+      },
+      "continent": {
+        "code": "north-america",
+        "zh": "北美洲",
+        "en": "North America"
+      },
+      "label": {
+        "lat": 10.065,
+        "lon": -84.078
+      },
+      "bbox": {
+        "minLat": 8.225,
+        "maxLat": 11.217,
+        "minLon": -85.942,
+        "maxLon": -82.546
+      },
+      "searchKeys": [
+        "costarica",
+        "cr",
+        "cri",
+        "gesidalijia",
+        "gsdlj",
+        "哥斯达黎加"
+      ]
+    },
+    {
+      "iso2": "GL",
+      "iso3": "GRL",
+      "name": {
+        "zh": "格陵兰",
+        "en": "Greenland"
+      },
+      "continent": {
+        "code": "north-america",
+        "zh": "北美洲",
+        "en": "North America"
+      },
+      "label": {
+        "lat": 74.319,
+        "lon": -39.335
+      },
+      "bbox": {
+        "minLat": 60.037,
+        "maxLat": 83.645,
+        "minLon": -73.297,
+        "maxLon": -12.209
+      },
+      "searchKeys": [
+        "gelinglan",
+        "gl",
+        "gll",
+        "greenland",
+        "grl",
+        "格陵兰"
+      ]
+    },
+    {
+      "iso2": "GE",
+      "iso3": "GEO",
+      "name": {
+        "zh": "格鲁吉亚",
+        "en": "Georgia"
+      },
+      "continent": {
+        "code": "asia",
+        "zh": "亚洲",
+        "en": "Asia"
+      },
+      "label": {
+        "lat": 41.87,
+        "lon": 43.736
+      },
+      "bbox": {
+        "minLat": 41.064,
+        "maxLat": 43.553,
+        "minLon": 39.955,
+        "maxLon": 46.638
+      },
+      "searchKeys": [
+        "ge",
+        "gelujiya",
+        "geo",
+        "georgia",
+        "gljy",
+        "格鲁吉亚"
+      ]
+    },
+    {
+      "iso2": "CU",
+      "iso3": "CUB",
+      "name": {
+        "zh": "古巴",
+        "en": "Cuba"
+      },
+      "continent": {
+        "code": "north-america",
+        "zh": "北美洲",
+        "en": "North America"
+      },
+      "label": {
+        "lat": 21.334,
+        "lon": -77.976
+      },
+      "bbox": {
+        "minLat": 19.855,
+        "maxLat": 23.189,
+        "minLon": -84.975,
+        "maxLon": -74.178
+      },
+      "searchKeys": [
+        "cu",
+        "cub",
+        "cuba",
+        "gb",
+        "guba",
+        "古巴"
+      ]
+    },
+    {
+      "iso2": "GY",
+      "iso3": "GUY",
+      "name": {
+        "zh": "圭亚那",
+        "en": "Guyana"
+      },
+      "continent": {
+        "code": "south-america",
+        "zh": "南美洲",
+        "en": "South America"
+      },
+      "label": {
+        "lat": 5.124,
+        "lon": -58.943
+      },
+      "bbox": {
+        "minLat": 1.268,
+        "maxLat": 8.367,
+        "minLon": -61.41,
+        "maxLon": -56.539
+      },
+      "searchKeys": [
+        "guiyana",
+        "guy",
+        "guyana",
+        "gy",
+        "gyn",
+        "圭亚那"
+      ]
+    },
+    {
+      "iso2": "KZ",
+      "iso3": "KAZ",
+      "name": {
+        "zh": "哈萨克斯坦",
+        "en": "Kazakhstan"
+      },
+      "continent": {
+        "code": "asia",
+        "zh": "亚洲",
+        "en": "Asia"
+      },
+      "label": {
+        "lat": 49.054,
+        "lon": 68.686
+      },
+      "bbox": {
+        "minLat": 40.662,
+        "maxLat": 55.385,
+        "minLon": 46.466,
+        "maxLon": 87.36
+      },
+      "searchKeys": [
+        "hasakesitan",
+        "hskst",
+        "kaz",
+        "kazakhstan",
+        "kz",
+        "哈萨克斯坦"
+      ]
+    },
+    {
+      "iso2": "HT",
+      "iso3": "HTI",
+      "name": {
+        "zh": "海地",
+        "en": "Haiti"
+      },
+      "continent": {
+        "code": "north-america",
+        "zh": "北美洲",
+        "en": "North America"
+      },
+      "label": {
+        "lat": 19.264,
+        "lon": -72.224
+      },
+      "bbox": {
+        "minLat": 18.031,
+        "maxLat": 19.916,
+        "minLon": -74.458,
+        "maxLon": -71.625
+      },
+      "searchKeys": [
+        "haidi",
+        "haiti",
+        "hd",
+        "ht",
+        "hti",
+        "海地"
+      ]
+    },
+    {
+      "iso2": "NL",
+      "iso3": "NLD",
+      "name": {
+        "zh": "荷兰",
+        "en": "Netherlands"
+      },
+      "continent": {
+        "code": "europe",
+        "zh": "欧洲",
+        "en": "Europe"
+      },
+      "label": {
+        "lat": 52.422,
+        "lon": 5.611
+      },
+      "bbox": {
+        "minLat": 50.804,
+        "maxLat": 53.51,
+        "minLon": 3.315,
+        "maxLon": 7.092
+      },
+      "searchKeys": [
+        "helan",
+        "hl",
+        "netherlands",
+        "nl",
+        "nld",
+        "荷兰"
+      ]
+    },
+    {
+      "iso2": "ME",
+      "iso3": "MNE",
+      "name": {
+        "zh": "黑山",
+        "en": "Montenegro"
+      },
+      "continent": {
+        "code": "europe",
+        "zh": "欧洲",
+        "en": "Europe"
+      },
+      "label": {
+        "lat": 42.803,
+        "lon": 19.144
+      },
+      "bbox": {
+        "minLat": 41.878,
+        "maxLat": 43.524,
+        "minLon": 18.45,
+        "maxLon": 20.34
+      },
+      "searchKeys": [
+        "heishan",
+        "hs",
+        "me",
+        "mne",
+        "montenegro",
+        "黑山"
+      ]
+    },
+    {
+      "iso2": "HN",
+      "iso3": "HND",
+      "name": {
+        "zh": "洪都拉斯",
+        "en": "Honduras"
+      },
+      "continent": {
+        "code": "north-america",
+        "zh": "北美洲",
+        "en": "North America"
+      },
+      "label": {
+        "lat": 14.795,
+        "lon": -86.888
+      },
+      "bbox": {
+        "minLat": 12.985,
+        "maxLat": 16.005,
+        "minLon": -89.353,
+        "maxLon": -83.147
+      },
+      "searchKeys": [
+        "hdls",
+        "hn",
+        "hnd",
+        "honduras",
+        "hongdoulasi",
+        "洪都拉斯"
+      ]
+    },
+    {
+      "iso2": "DJ",
+      "iso3": "DJI",
+      "name": {
+        "zh": "吉布提",
+        "en": "Djibouti"
+      },
+      "continent": {
+        "code": "africa",
+        "zh": "非洲",
+        "en": "Africa"
+      },
+      "label": {
+        "lat": 11.976,
+        "lon": 42.499
+      },
+      "bbox": {
+        "minLat": 10.927,
+        "maxLat": 12.7,
+        "minLon": 41.662,
+        "maxLon": 43.318
+      },
+      "searchKeys": [
+        "dj",
+        "dji",
+        "djibouti",
+        "jbt",
+        "jibuti",
+        "吉布提"
+      ]
+    },
+    {
+      "iso2": "KG",
+      "iso3": "KGZ",
+      "name": {
+        "zh": "吉尔吉斯斯坦",
+        "en": "Kyrgyzstan"
+      },
+      "continent": {
+        "code": "asia",
+        "zh": "亚洲",
+        "en": "Asia"
+      },
+      "label": {
+        "lat": 41.669,
+        "lon": 74.533
+      },
+      "bbox": {
+        "minLat": 39.279,
+        "maxLat": 43.298,
+        "minLon": 69.465,
+        "maxLon": 80.26
+      },
+      "searchKeys": [
+        "jejsst",
+        "jierjisisitan",
+        "kg",
+        "kgz",
+        "kyrgyzstan",
+        "吉尔吉斯斯坦"
+      ]
+    },
+    {
+      "iso2": "GN",
+      "iso3": "GIN",
+      "name": {
+        "zh": "几内亚",
+        "en": "Guinea"
+      },
+      "continent": {
+        "code": "africa",
+        "zh": "非洲",
+        "en": "Africa"
+      },
+      "label": {
+        "lat": 10.619,
+        "lon": -10.016
+      },
+      "bbox": {
+        "minLat": 7.309,
+        "maxLat": 12.586,
+        "minLon": -15.13,
+        "maxLon": -7.832
+      },
+      "searchKeys": [
+        "gin",
+        "gn",
+        "guinea",
+        "jineiya",
+        "jny",
+        "几内亚"
+      ]
+    },
+    {
+      "iso2": "GW",
+      "iso3": "GNB",
+      "name": {
+        "zh": "几内亚比绍",
+        "en": "Guinea-Bissau"
+      },
+      "continent": {
+        "code": "africa",
+        "zh": "非洲",
+        "en": "Africa"
+      },
+      "label": {
+        "lat": 12.164,
+        "lon": -14.524
+      },
+      "bbox": {
+        "minLat": 11.04,
+        "maxLat": 12.628,
+        "minLon": -16.677,
+        "maxLon": -13.7
+      },
+      "searchKeys": [
+        "gnb",
+        "guineabissau",
+        "gw",
+        "jineiyabishao",
+        "jnybs",
+        "几内亚比绍"
+      ]
+    },
+    {
+      "iso2": "CA",
+      "iso3": "CAN",
+      "name": {
+        "zh": "加拿大",
+        "en": "Canada"
+      },
+      "continent": {
+        "code": "north-america",
+        "zh": "北美洲",
+        "en": "North America"
+      },
+      "label": {
+        "lat": 60.324,
+        "lon": -101.911
+      },
+      "bbox": {
+        "minLat": 41.675,
+        "maxLat": 83.233,
+        "minLon": -140.998,
+        "maxLon": -52.648
+      },
+      "searchKeys": [
+        "ca",
+        "can",
+        "canada",
+        "jianada",
+        "jnd",
+        "加拿大"
+      ]
+    },
+    {
+      "iso2": "GH",
+      "iso3": "GHA",
+      "name": {
+        "zh": "加纳",
+        "en": "Ghana"
+      },
+      "continent": {
+        "code": "africa",
+        "zh": "非洲",
+        "en": "Africa"
+      },
+      "label": {
+        "lat": 7.718,
+        "lon": -1.037
+      },
+      "bbox": {
+        "minLat": 4.71,
+        "maxLat": 11.098,
+        "minLon": -3.244,
+        "maxLon": 1.06
+      },
+      "searchKeys": [
+        "gh",
+        "gha",
+        "ghana",
+        "jiana",
+        "jn",
+        "加纳"
+      ]
+    },
+    {
+      "iso2": "GA",
+      "iso3": "GAB",
+      "name": {
+        "zh": "加蓬",
+        "en": "Gabon"
+      },
+      "continent": {
+        "code": "africa",
+        "zh": "非洲",
+        "en": "Africa"
+      },
+      "label": {
+        "lat": -0.438,
+        "lon": 11.836
+      },
+      "bbox": {
+        "minLat": -3.979,
+        "maxLat": 2.327,
+        "minLon": 8.798,
+        "maxLon": 14.425
+      },
+      "searchKeys": [
+        "ga",
+        "gab",
+        "gabon",
+        "jiapeng",
+        "jp",
+        "加蓬"
+      ]
+    },
+    {
+      "iso2": "KH",
+      "iso3": "KHM",
+      "name": {
+        "zh": "柬埔寨",
+        "en": "Cambodia"
+      },
+      "continent": {
+        "code": "asia",
+        "zh": "亚洲",
+        "en": "Asia"
+      },
+      "label": {
+        "lat": 12.648,
+        "lon": 104.505
+      },
+      "bbox": {
+        "minLat": 10.487,
+        "maxLat": 14.571,
+        "minLon": 102.348,
+        "maxLon": 107.615
+      },
+      "searchKeys": [
+        "cambodia",
+        "jianpuzhai",
+        "jpz",
+        "kh",
+        "khm",
+        "柬埔寨"
+      ]
+    },
+    {
+      "iso2": "CZ",
+      "iso3": "CZE",
+      "name": {
+        "zh": "捷克",
+        "en": "Czech Republic"
+      },
+      "continent": {
+        "code": "europe",
+        "zh": "欧洲",
+        "en": "Europe"
+      },
+      "label": {
+        "lat": 49.882,
+        "lon": 15.378
+      },
+      "bbox": {
+        "minLat": 48.555,
+        "maxLat": 51.117,
+        "minLon": 12.24,
+        "maxLon": 18.853
+      },
+      "searchKeys": [
+        "cz",
+        "cze",
+        "czechrepublic",
+        "jieke",
+        "jk",
+        "捷克"
+      ]
+    },
+    {
+      "iso2": "ZW",
+      "iso3": "ZWE",
+      "name": {
+        "zh": "津巴布韦",
+        "en": "Zimbabwe"
+      },
+      "continent": {
+        "code": "africa",
+        "zh": "非洲",
+        "en": "Africa"
+      },
+      "label": {
+        "lat": -18.912,
+        "lon": 29.925
+      },
+      "bbox": {
+        "minLat": -22.272,
+        "maxLat": -15.508,
+        "minLon": 25.264,
+        "maxLon": 32.85
+      },
+      "searchKeys": [
+        "jbbw",
+        "jinbabuwei",
+        "zimbabwe",
+        "zw",
+        "zwe",
+        "津巴布韦"
+      ]
+    },
+    {
+      "iso2": "CM",
+      "iso3": "CMR",
+      "name": {
+        "zh": "喀麦隆",
+        "en": "Cameroon"
+      },
+      "continent": {
+        "code": "africa",
+        "zh": "非洲",
+        "en": "Africa"
+      },
+      "label": {
+        "lat": 4.585,
+        "lon": 12.473
+      },
+      "bbox": {
+        "minLat": 1.728,
+        "maxLat": 12.859,
+        "minLon": 8.489,
+        "maxLon": 16.013
+      },
+      "searchKeys": [
+        "cameroon",
+        "cm",
+        "cmr",
+        "kamailong",
+        "kml",
+        "喀麦隆"
+      ]
+    },
+    {
+      "iso2": "QA",
+      "iso3": "QAT",
+      "name": {
+        "zh": "卡塔尔",
+        "en": "Qatar"
+      },
+      "continent": {
+        "code": "asia",
+        "zh": "亚洲",
+        "en": "Asia"
+      },
+      "label": {
+        "lat": 25.237,
+        "lon": 51.144
+      },
+      "bbox": {
+        "minLat": 24.556,
+        "maxLat": 26.115,
+        "minLon": 50.744,
+        "maxLon": 51.607
+      },
+      "searchKeys": [
+        "kataer",
+        "kte",
+        "qa",
+        "qat",
+        "qatar",
+        "卡塔尔"
+      ]
+    },
+    {
+      "iso2": null,
+      "iso3": null,
+      "name": {
+        "zh": "科索沃",
+        "en": "Kosovo"
+      },
+      "continent": {
+        "code": "europe",
+        "zh": "欧洲",
+        "en": "Europe"
+      },
+      "label": {
+        "lat": 42.594,
+        "lon": 20.861
+      },
+      "bbox": {
+        "minLat": 41.847,
+        "maxLat": 43.272,
+        "minLon": 20.071,
+        "maxLon": 21.775
+      },
+      "searchKeys": [
+        "kesuowo",
+        "kosovo",
+        "ksw",
+        "科索沃"
+      ]
+    },
+    {
+      "iso2": "CI",
+      "iso3": "CIV",
+      "name": {
+        "zh": "科特迪瓦",
+        "en": "Ivory Coast"
+      },
+      "continent": {
+        "code": "africa",
+        "zh": "非洲",
+        "en": "Africa"
+      },
+      "label": {
+        "lat": 7.491,
+        "lon": -5.569
+      },
+      "bbox": {
+        "minLat": 4.338,
+        "maxLat": 10.524,
+        "minLon": -8.603,
+        "maxLon": -2.562
+      },
+      "searchKeys": [
+        "ci",
+        "civ",
+        "ivorycoast",
+        "ketediwa",
+        "ktdw",
+        "科特迪瓦"
+      ]
+    },
+    {
+      "iso2": "KW",
+      "iso3": "KWT",
+      "name": {
+        "zh": "科威特",
+        "en": "Kuwait"
+      },
+      "continent": {
+        "code": "asia",
+        "zh": "亚洲",
+        "en": "Asia"
+      },
+      "label": {
+        "lat": 29.414,
+        "lon": 47.314
+      },
+      "bbox": {
+        "minLat": 28.526,
+        "maxLat": 30.059,
+        "minLon": 46.569,
+        "maxLon": 48.416
+      },
+      "searchKeys": [
+        "keweite",
+        "kuwait",
+        "kw",
+        "kwt",
+        "科威特"
+      ]
+    },
+    {
+      "iso2": "HR",
+      "iso3": "HRV",
+      "name": {
+        "zh": "克罗地亚",
+        "en": "Croatia"
+      },
+      "continent": {
+        "code": "europe",
+        "zh": "欧洲",
+        "en": "Europe"
+      },
+      "label": {
+        "lat": 45.806,
+        "lon": 16.372
+      },
+      "bbox": {
+        "minLat": 42.48,
+        "maxLat": 46.504,
+        "minLon": 13.657,
+        "maxLon": 19.39
+      },
+      "searchKeys": [
+        "croatia",
+        "hr",
+        "hrv",
+        "keluodiya",
+        "kldy",
+        "克罗地亚"
+      ]
+    },
+    {
+      "iso2": "KE",
+      "iso3": "KEN",
+      "name": {
+        "zh": "肯尼亚",
+        "en": "Kenya"
+      },
+      "continent": {
+        "code": "africa",
+        "zh": "非洲",
+        "en": "Africa"
+      },
+      "label": {
+        "lat": 0.549,
+        "lon": 37.908
+      },
+      "bbox": {
+        "minLat": -4.677,
+        "maxLat": 5.506,
+        "minLon": 33.894,
+        "maxLon": 41.855
+      },
+      "searchKeys": [
+        "ke",
+        "ken",
+        "kenniya",
+        "kenya",
+        "kny",
+        "肯尼亚"
+      ]
+    },
+    {
+      "iso2": "LV",
+      "iso3": "LVA",
+      "name": {
+        "zh": "拉脱维亚",
+        "en": "Latvia"
+      },
+      "continent": {
+        "code": "europe",
+        "zh": "欧洲",
+        "en": "Europe"
+      },
+      "label": {
+        "lat": 57.067,
+        "lon": 25.459
+      },
+      "bbox": {
+        "minLat": 55.615,
+        "maxLat": 57.97,
+        "minLon": 21.056,
+        "maxLon": 28.177
+      },
+      "searchKeys": [
+        "latuoweiya",
+        "latvia",
+        "ltwy",
+        "lv",
+        "lva",
+        "拉脱维亚"
+      ]
+    },
+    {
+      "iso2": "LS",
+      "iso3": "LSO",
+      "name": {
+        "zh": "莱索托",
+        "en": "Lesotho"
+      },
+      "continent": {
+        "code": "africa",
+        "zh": "非洲",
+        "en": "Africa"
+      },
+      "label": {
+        "lat": -29.48,
+        "lon": 28.247
+      },
+      "bbox": {
+        "minLat": -30.645,
+        "maxLat": -28.648,
+        "minLon": 26.999,
+        "maxLon": 29.325
+      },
+      "searchKeys": [
+        "laisuotuo",
+        "lesotho",
+        "ls",
+        "lso",
+        "lst",
+        "莱索托"
+      ]
+    },
+    {
+      "iso2": "LA",
+      "iso3": "LAO",
+      "name": {
+        "zh": "老挝",
+        "en": "Laos"
+      },
+      "continent": {
+        "code": "asia",
+        "zh": "亚洲",
+        "en": "Asia"
+      },
+      "label": {
+        "lat": 19.432,
+        "lon": 102.534
+      },
+      "bbox": {
+        "minLat": 13.881,
+        "maxLat": 22.465,
+        "minLon": 100.116,
+        "maxLon": 107.565
+      },
+      "searchKeys": [
+        "la",
+        "lao",
+        "laos",
+        "laowo",
+        "lw",
+        "老挝"
+      ]
+    },
+    {
+      "iso2": "LB",
+      "iso3": "LBN",
+      "name": {
+        "zh": "黎巴嫩",
+        "en": "Lebanon"
+      },
+      "continent": {
+        "code": "asia",
+        "zh": "亚洲",
+        "en": "Asia"
+      },
+      "label": {
+        "lat": 34.133,
+        "lon": 35.993
+      },
+      "bbox": {
+        "minLat": 33.089,
+        "maxLat": 34.645,
+        "minLon": 35.126,
+        "maxLon": 36.612
+      },
+      "searchKeys": [
+        "lb",
+        "lbn",
+        "lebanon",
+        "libanen",
+        "黎巴嫩"
+      ]
+    },
+    {
+      "iso2": "LT",
+      "iso3": "LTU",
+      "name": {
+        "zh": "立陶宛",
+        "en": "Lithuania"
+      },
+      "continent": {
+        "code": "europe",
+        "zh": "欧洲",
+        "en": "Europe"
+      },
+      "label": {
+        "lat": 55.104,
+        "lon": 24.09
+      },
+      "bbox": {
+        "minLat": 53.906,
+        "maxLat": 56.373,
+        "minLon": 21.056,
+        "maxLon": 26.588
+      },
+      "searchKeys": [
+        "litaowan",
+        "lithuania",
+        "lt",
+        "ltu",
+        "ltw",
+        "立陶宛"
+      ]
+    },
+    {
+      "iso2": "LR",
+      "iso3": "LBR",
+      "name": {
+        "zh": "利比里亚",
+        "en": "Liberia"
+      },
+      "continent": {
+        "code": "africa",
+        "zh": "非洲",
+        "en": "Africa"
+      },
+      "label": {
+        "lat": 6.447,
+        "lon": -9.46
+      },
+      "bbox": {
+        "minLat": 4.356,
+        "maxLat": 8.541,
+        "minLon": -11.439,
+        "maxLon": -7.54
+      },
+      "searchKeys": [
+        "lbly",
+        "lbr",
+        "liberia",
+        "libiliya",
+        "lr",
+        "利比里亚"
+      ]
+    },
+    {
+      "iso2": "LY",
+      "iso3": "LBY",
+      "name": {
+        "zh": "利比亚",
+        "en": "Libya"
+      },
+      "continent": {
+        "code": "africa",
+        "zh": "非洲",
+        "en": "Africa"
+      },
+      "label": {
+        "lat": 26.639,
+        "lon": 18.011
+      },
+      "bbox": {
+        "minLat": 19.58,
+        "maxLat": 33.137,
+        "minLon": 9.319,
+        "maxLon": 25.165
+      },
+      "searchKeys": [
+        "lby",
+        "libiya",
+        "libya",
+        "ly",
+        "利比亚"
+      ]
+    },
+    {
+      "iso2": "LU",
+      "iso3": "LUX",
+      "name": {
+        "zh": "卢森堡",
+        "en": "Luxembourg"
+      },
+      "continent": {
+        "code": "europe",
+        "zh": "欧洲",
+        "en": "Europe"
+      },
+      "label": {
+        "lat": 49.734,
+        "lon": 6.078
+      },
+      "bbox": {
+        "minLat": 49.443,
+        "maxLat": 50.128,
+        "minLon": 5.674,
+        "maxLon": 6.243
+      },
+      "searchKeys": [
+        "lsb",
+        "lu",
+        "lusenbao",
+        "lux",
+        "luxembourg",
+        "卢森堡"
+      ]
+    },
+    {
+      "iso2": "RW",
+      "iso3": "RWA",
+      "name": {
+        "zh": "卢旺达",
+        "en": "Rwanda"
+      },
+      "continent": {
+        "code": "africa",
+        "zh": "非洲",
+        "en": "Africa"
+      },
+      "label": {
+        "lat": -1.897,
+        "lon": 30.104
+      },
+      "bbox": {
+        "minLat": -2.918,
+        "maxLat": -1.135,
+        "minLon": 29.025,
+        "maxLon": 30.816
+      },
+      "searchKeys": [
+        "luwangda",
+        "lwd",
+        "rw",
+        "rwa",
+        "rwanda",
+        "卢旺达"
+      ]
+    },
+    {
+      "iso2": "RO",
+      "iso3": "ROU",
+      "name": {
+        "zh": "罗马尼亚",
+        "en": "Romania"
+      },
+      "continent": {
+        "code": "europe",
+        "zh": "欧洲",
+        "en": "Europe"
+      },
+      "label": {
+        "lat": 45.733,
+        "lon": 24.973
+      },
+      "bbox": {
+        "minLat": 43.688,
+        "maxLat": 48.221,
+        "minLon": 20.22,
+        "maxLon": 29.627
+      },
+      "searchKeys": [
+        "lmny",
+        "luomaniya",
+        "ro",
+        "romania",
+        "rou",
+        "罗马尼亚"
+      ]
+    },
+    {
+      "iso2": "MG",
+      "iso3": "MDG",
+      "name": {
+        "zh": "马达加斯加",
+        "en": "Madagascar"
+      },
+      "continent": {
+        "code": "africa",
+        "zh": "非洲",
+        "en": "Africa"
+      },
+      "label": {
+        "lat": -18.628,
+        "lon": 46.704
+      },
+      "bbox": {
+        "minLat": -25.601,
+        "maxLat": -12.041,
+        "minLon": 43.254,
+        "maxLon": 50.477
+      },
+      "searchKeys": [
+        "madagascar",
+        "madajiasijia",
+        "mdg",
+        "mdjsj",
+        "mg",
+        "马达加斯加"
+      ]
+    },
+    {
+      "iso2": "MW",
+      "iso3": "MWI",
+      "name": {
+        "zh": "马拉维",
+        "en": "Malawi"
+      },
+      "continent": {
+        "code": "africa",
+        "zh": "非洲",
+        "en": "Africa"
+      },
+      "label": {
+        "lat": -13.387,
+        "lon": 33.608
+      },
+      "bbox": {
+        "minLat": -16.801,
+        "maxLat": -9.231,
+        "minLon": 32.688,
+        "maxLon": 35.772
+      },
+      "searchKeys": [
+        "malawei",
+        "malawi",
+        "mlw",
+        "mw",
+        "mwi",
+        "马拉维"
+      ]
+    },
+    {
+      "iso2": "MY",
+      "iso3": "MYS",
+      "name": {
+        "zh": "马来西亚",
+        "en": "Malaysia"
+      },
+      "continent": {
+        "code": "asia",
+        "zh": "亚洲",
+        "en": "Asia"
+      },
+      "label": {
+        "lat": 2.529,
+        "lon": 113.837
+      },
+      "bbox": {
+        "minLat": 0.773,
+        "maxLat": 6.928,
+        "minLon": 100.086,
+        "maxLon": 119.182
+      },
+      "searchKeys": [
+        "malaixiya",
+        "malaysia",
+        "mlxy",
+        "my",
+        "mys",
+        "马来西亚"
+      ]
+    },
+    {
+      "iso2": "ML",
+      "iso3": "MLI",
+      "name": {
+        "zh": "马里",
+        "en": "Mali"
+      },
+      "continent": {
+        "code": "africa",
+        "zh": "非洲",
+        "en": "Africa"
+      },
+      "label": {
+        "lat": 18.693,
+        "lon": -2.038
+      },
+      "bbox": {
+        "minLat": 10.096,
+        "maxLat": 24.975,
+        "minLon": -12.171,
+        "maxLon": 4.27
+      },
+      "searchKeys": [
+        "mali",
+        "ml",
+        "mli",
+        "马里"
+      ]
+    },
+    {
+      "iso2": "MR",
+      "iso3": "MRT",
+      "name": {
+        "zh": "毛里塔尼亚",
+        "en": "Mauritania"
+      },
+      "continent": {
+        "code": "africa",
+        "zh": "非洲",
+        "en": "Africa"
+      },
+      "label": {
+        "lat": 19.587,
+        "lon": -9.74
+      },
+      "bbox": {
+        "minLat": 14.617,
+        "maxLat": 27.396,
+        "minLon": -17.063,
+        "maxLon": -4.923
+      },
+      "searchKeys": [
+        "maolitaniya",
+        "mauritania",
+        "mltny",
+        "mr",
+        "mrt",
+        "毛里塔尼亚"
+      ]
+    },
+    {
+      "iso2": "US",
+      "iso3": "USA",
+      "name": {
+        "zh": "美国",
+        "en": "United States of America"
+      },
+      "continent": {
+        "code": "north-america",
+        "zh": "北美洲",
+        "en": "North America"
+      },
+      "label": {
+        "lat": 39.538,
+        "lon": -97.483
+      },
+      "bbox": {
+        "minLat": 18.916,
+        "maxLat": 71.358,
+        "minLon": -171.791,
+        "maxLon": -66.965
+      },
+      "searchKeys": [
+        "meiguo",
+        "mg",
+        "unitedstatesofamerica",
+        "us",
+        "usa",
+        "美国"
+      ]
+    },
+    {
+      "iso2": "MN",
+      "iso3": "MNG",
+      "name": {
+        "zh": "蒙古国",
+        "en": "Mongolia"
+      },
+      "continent": {
+        "code": "asia",
+        "zh": "亚洲",
+        "en": "Asia"
+      },
+      "label": {
+        "lat": 45.997,
+        "lon": 104.15
+      },
+      "bbox": {
+        "minLat": 41.597,
+        "maxLat": 52.047,
+        "minLon": 87.751,
+        "maxLon": 119.773
+      },
+      "searchKeys": [
+        "mengguguo",
+        "mgg",
+        "mn",
+        "mng",
+        "mongolia",
+        "蒙古国"
+      ]
+    },
+    {
+      "iso2": "BD",
+      "iso3": "BGD",
+      "name": {
+        "zh": "孟加拉国",
+        "en": "Bangladesh"
+      },
+      "continent": {
+        "code": "asia",
+        "zh": "亚洲",
+        "en": "Asia"
+      },
+      "label": {
+        "lat": 24.215,
+        "lon": 89.685
+      },
+      "bbox": {
+        "minLat": 20.671,
+        "maxLat": 26.447,
+        "minLon": 88.084,
+        "maxLon": 92.673
+      },
+      "searchKeys": [
+        "bangladesh",
+        "bd",
+        "bgd",
+        "mengjialaguo",
+        "mjlg",
+        "孟加拉国"
+      ]
+    },
+    {
+      "iso2": "PE",
+      "iso3": "PER",
+      "name": {
+        "zh": "秘鲁",
+        "en": "Peru"
+      },
+      "continent": {
+        "code": "south-america",
+        "zh": "南美洲",
+        "en": "South America"
+      },
+      "label": {
+        "lat": -12.977,
+        "lon": -72.9
+      },
+      "bbox": {
+        "minLat": -18.348,
+        "maxLat": -0.057,
+        "minLon": -81.411,
+        "maxLon": -68.665
+      },
+      "searchKeys": [
+        "bilu",
+        "bl",
+        "pe",
+        "per",
+        "peru",
+        "秘鲁"
+      ]
+    },
+    {
+      "iso2": "MM",
+      "iso3": "MMR",
+      "name": {
+        "zh": "缅甸",
+        "en": "Myanmar"
+      },
+      "continent": {
+        "code": "asia",
+        "zh": "亚洲",
+        "en": "Asia"
+      },
+      "label": {
+        "lat": 21.574,
+        "lon": 95.804
+      },
+      "bbox": {
+        "minLat": 9.933,
+        "maxLat": 28.336,
+        "minLon": 92.303,
+        "maxLon": 101.18
+      },
+      "searchKeys": [
+        "md",
+        "miandian",
+        "mm",
+        "mmr",
+        "myanmar",
+        "缅甸"
+      ]
+    },
+    {
+      "iso2": "MD",
+      "iso3": "MDA",
+      "name": {
+        "zh": "摩尔多瓦",
+        "en": "Moldova"
+      },
+      "continent": {
+        "code": "europe",
+        "zh": "欧洲",
+        "en": "Europe"
+      },
+      "label": {
+        "lat": 47.435,
+        "lon": 28.488
+      },
+      "bbox": {
+        "minLat": 45.488,
+        "maxLat": 48.467,
+        "minLon": 26.619,
+        "maxLon": 30.025
+      },
+      "searchKeys": [
+        "md",
+        "mda",
+        "medw",
+        "moerduowa",
+        "moldova",
+        "摩尔多瓦"
+      ]
+    },
+    {
+      "iso2": "MA",
+      "iso3": "MAR",
+      "name": {
+        "zh": "摩洛哥",
+        "en": "Morocco"
+      },
+      "continent": {
+        "code": "africa",
+        "zh": "非洲",
+        "en": "Africa"
+      },
+      "label": {
+        "lat": 31.651,
+        "lon": -7.187
+      },
+      "bbox": {
+        "minLat": 21.421,
+        "maxLat": 35.76,
+        "minLon": -17.02,
+        "maxLon": -1.125
+      },
+      "searchKeys": [
+        "ma",
+        "mar",
+        "mlg",
+        "moluoge",
+        "morocco",
+        "摩洛哥"
+      ]
+    },
+    {
+      "iso2": "MZ",
+      "iso3": "MOZ",
+      "name": {
+        "zh": "莫桑比克",
+        "en": "Mozambique"
+      },
+      "continent": {
+        "code": "africa",
+        "zh": "非洲",
+        "en": "Africa"
+      },
+      "label": {
+        "lat": -13.943,
+        "lon": 37.838
+      },
+      "bbox": {
+        "minLat": -26.742,
+        "maxLat": -10.317,
+        "minLon": 30.179,
+        "maxLon": 40.775
+      },
+      "searchKeys": [
+        "mosangbike",
+        "moz",
+        "mozambique",
+        "msbk",
+        "mz",
+        "莫桑比克"
+      ]
+    },
+    {
+      "iso2": "MX",
+      "iso3": "MEX",
+      "name": {
+        "zh": "墨西哥",
+        "en": "Mexico"
+      },
+      "continent": {
+        "code": "north-america",
+        "zh": "北美洲",
+        "en": "North America"
+      },
+      "label": {
+        "lat": 23.92,
+        "lon": -102.289
+      },
+      "bbox": {
+        "minLat": 14.539,
+        "maxLat": 32.721,
+        "minLon": -117.128,
+        "maxLon": -86.812
+      },
+      "searchKeys": [
+        "mex",
+        "mexico",
+        "moxige",
+        "mx",
+        "mxg",
+        "墨西哥"
+      ]
+    },
+    {
+      "iso2": "NA",
+      "iso3": "NAM",
+      "name": {
+        "zh": "纳米比亚",
+        "en": "Namibia"
+      },
+      "continent": {
+        "code": "africa",
+        "zh": "非洲",
+        "en": "Africa"
+      },
+      "label": {
+        "lat": -20.575,
+        "lon": 17.108
+      },
+      "bbox": {
+        "minLat": -29.045,
+        "maxLat": -16.941,
+        "minLon": 11.734,
+        "maxLon": 25.084
+      },
+      "searchKeys": [
+        "na",
+        "nam",
+        "namibia",
+        "namibiya",
+        "nmby",
+        "纳米比亚"
+      ]
+    },
+    {
+      "iso2": "ZA",
+      "iso3": "ZAF",
+      "name": {
+        "zh": "南非",
+        "en": "South Africa"
+      },
+      "continent": {
+        "code": "africa",
+        "zh": "非洲",
+        "en": "Africa"
+      },
+      "label": {
+        "lat": -29.709,
+        "lon": 23.666
+      },
+      "bbox": {
+        "minLat": -34.819,
+        "maxLat": -22.091,
+        "minLon": 16.345,
+        "maxLon": 32.83
+      },
+      "searchKeys": [
+        "nanfei",
+        "nf",
+        "southafrica",
+        "za",
+        "zaf",
+        "南非"
+      ]
+    },
+    {
+      "iso2": "AQ",
+      "iso3": "ATA",
+      "name": {
+        "zh": "南极洲",
+        "en": "Antarctica"
+      },
+      "continent": {
+        "code": "antarctica",
+        "zh": "南极洲",
+        "en": "Antarctica"
+      },
+      "label": {
+        "lat": -79.843,
+        "lon": 35.885
+      },
+      "bbox": {
+        "minLat": -90,
+        "maxLat": -63.271,
+        "minLon": -180,
+        "maxLon": 180
+      },
+      "searchKeys": [
+        "antarctica",
+        "aq",
+        "ata",
+        "nanjizhou",
+        "njz",
+        "南极洲"
+      ]
+    },
+    {
+      "iso2": "SS",
+      "iso3": "SSD",
+      "name": {
+        "zh": "南苏丹",
+        "en": "South Sudan"
+      },
+      "continent": {
+        "code": "africa",
+        "zh": "非洲",
+        "en": "Africa"
+      },
+      "label": {
+        "lat": 7.23,
+        "lon": 30.39
+      },
+      "bbox": {
+        "minLat": 3.509,
+        "maxLat": 12.248,
+        "minLon": 23.887,
+        "maxLon": 35.298
+      },
+      "searchKeys": [
+        "nansudan",
+        "nsd",
+        "southsudan",
+        "ss",
+        "ssd",
+        "南苏丹"
+      ]
+    },
+    {
+      "iso2": "NI",
+      "iso3": "NIC",
+      "name": {
+        "zh": "尼加拉瓜",
+        "en": "Nicaragua"
+      },
+      "continent": {
+        "code": "north-america",
+        "zh": "北美洲",
+        "en": "North America"
+      },
+      "label": {
+        "lat": 12.671,
+        "lon": -85.069
+      },
+      "bbox": {
+        "minLat": 10.727,
+        "maxLat": 15.016,
+        "minLon": -87.668,
+        "maxLon": -83.147
+      },
+      "searchKeys": [
+        "ni",
+        "nic",
+        "nicaragua",
+        "nijialagua",
+        "njlg",
+        "尼加拉瓜"
+      ]
+    },
+    {
+      "iso2": "NP",
+      "iso3": "NPL",
+      "name": {
+        "zh": "尼泊尔",
+        "en": "Nepal"
+      },
+      "continent": {
+        "code": "asia",
+        "zh": "亚洲",
+        "en": "Asia"
+      },
+      "label": {
+        "lat": 28.298,
+        "lon": 83.64
+      },
+      "bbox": {
+        "minLat": 26.398,
+        "maxLat": 30.423,
+        "minLon": 80.088,
+        "maxLon": 88.175
+      },
+      "searchKeys": [
+        "nbe",
+        "nepal",
+        "niboer",
+        "np",
+        "npl",
+        "尼泊尔"
+      ]
+    },
+    {
+      "iso2": "NE",
+      "iso3": "NER",
+      "name": {
+        "zh": "尼日尔",
+        "en": "Niger"
+      },
+      "continent": {
+        "code": "africa",
+        "zh": "非洲",
+        "en": "Africa"
+      },
+      "label": {
+        "lat": 17.446,
+        "lon": 9.504
+      },
+      "bbox": {
+        "minLat": 11.66,
+        "maxLat": 23.472,
+        "minLon": 0.296,
+        "maxLon": 15.903
+      },
+      "searchKeys": [
+        "ne",
+        "ner",
+        "niger",
+        "nirier",
+        "nre",
+        "尼日尔"
+      ]
+    },
+    {
+      "iso2": "NG",
+      "iso3": "NGA",
+      "name": {
+        "zh": "尼日利亚",
+        "en": "Nigeria"
+      },
+      "continent": {
+        "code": "africa",
+        "zh": "非洲",
+        "en": "Africa"
+      },
+      "label": {
+        "lat": 9.44,
+        "lon": 7.503
+      },
+      "bbox": {
+        "minLat": 4.241,
+        "maxLat": 13.866,
+        "minLon": 2.692,
+        "maxLon": 14.577
+      },
+      "searchKeys": [
+        "ng",
+        "nga",
+        "nigeria",
+        "niriliya",
+        "nrly",
+        "尼日利亚"
+      ]
+    },
+    {
+      "iso2": null,
+      "iso3": null,
+      "name": {
+        "zh": "挪威",
+        "en": "Norway"
+      },
+      "continent": {
+        "code": "europe",
+        "zh": "欧洲",
+        "en": "Europe"
+      },
+      "label": {
+        "lat": 61.357,
+        "lon": 9.68
+      },
+      "bbox": {
+        "minLat": 58.079,
+        "maxLat": 80.657,
+        "minLon": 4.992,
+        "maxLon": 31.293
+      },
+      "searchKeys": [
+        "norway",
+        "nuowei",
+        "nw",
+        "挪威"
+      ]
+    },
+    {
+      "iso2": "PT",
+      "iso3": "PRT",
+      "name": {
+        "zh": "葡萄牙",
+        "en": "Portugal"
+      },
+      "continent": {
+        "code": "europe",
+        "zh": "欧洲",
+        "en": "Europe"
+      },
+      "label": {
+        "lat": 39.607,
+        "lon": -8.272
+      },
+      "bbox": {
+        "minLat": 36.838,
+        "maxLat": 42.28,
+        "minLon": -9.527,
+        "maxLon": -6.389
+      },
+      "searchKeys": [
+        "portugal",
+        "prt",
+        "pt",
+        "pty",
+        "putaoya",
+        "葡萄牙"
+      ]
+    },
+    {
+      "iso2": "JP",
+      "iso3": "JPN",
+      "name": {
+        "zh": "日本",
+        "en": "Japan"
+      },
+      "continent": {
+        "code": "asia",
+        "zh": "亚洲",
+        "en": "Asia"
+      },
+      "label": {
+        "lat": 36.143,
+        "lon": 138.442
+      },
+      "bbox": {
+        "minLat": 31.03,
+        "maxLat": 45.551,
+        "minLon": 129.408,
+        "maxLon": 145.543
+      },
+      "searchKeys": [
+        "japan",
+        "jp",
+        "jpn",
+        "rb",
+        "riben",
+        "日本"
+      ]
+    },
+    {
+      "iso2": "SE",
+      "iso3": "SWE",
+      "name": {
+        "zh": "瑞典",
+        "en": "Sweden"
+      },
+      "continent": {
+        "code": "europe",
+        "zh": "欧洲",
+        "en": "Europe"
+      },
+      "label": {
+        "lat": 65.859,
+        "lon": 19.017
+      },
+      "bbox": {
+        "minLat": 55.362,
+        "maxLat": 69.106,
+        "minLon": 11.027,
+        "maxLon": 23.903
+      },
+      "searchKeys": [
+        "rd",
+        "ruidian",
+        "se",
+        "swe",
+        "sweden",
+        "瑞典"
+      ]
+    },
+    {
+      "iso2": "CH",
+      "iso3": "CHE",
+      "name": {
+        "zh": "瑞士",
+        "en": "Switzerland"
+      },
+      "continent": {
+        "code": "europe",
+        "zh": "欧洲",
+        "en": "Europe"
+      },
+      "label": {
+        "lat": 46.719,
+        "lon": 7.464
+      },
+      "bbox": {
+        "minLat": 45.777,
+        "maxLat": 47.831,
+        "minLon": 6.023,
+        "maxLon": 10.443
+      },
+      "searchKeys": [
+        "ch",
+        "che",
+        "rs",
+        "ruishi",
+        "switzerland",
+        "瑞士"
+      ]
+    },
+    {
+      "iso2": "SV",
+      "iso3": "SLV",
+      "name": {
+        "zh": "萨尔瓦多",
+        "en": "El Salvador"
+      },
+      "continent": {
+        "code": "north-america",
+        "zh": "北美洲",
+        "en": "North America"
+      },
+      "label": {
+        "lat": 13.685,
+        "lon": -88.89
+      },
+      "bbox": {
+        "minLat": 13.149,
+        "maxLat": 14.424,
+        "minLon": -90.096,
+        "maxLon": -87.724
+      },
+      "searchKeys": [
+        "elsalvador",
+        "saerwaduo",
+        "sewd",
+        "slv",
+        "sv",
+        "萨尔瓦多"
+      ]
+    },
+    {
+      "iso2": "RS",
+      "iso3": "SRB",
+      "name": {
+        "zh": "塞尔维亚",
+        "en": "Serbia"
+      },
+      "continent": {
+        "code": "europe",
+        "zh": "欧洲",
+        "en": "Europe"
+      },
+      "label": {
+        "lat": 44.19,
+        "lon": 20.788
+      },
+      "bbox": {
+        "minLat": 42.245,
+        "maxLat": 46.172,
+        "minLon": 18.83,
+        "maxLon": 22.986
+      },
+      "searchKeys": [
+        "rs",
+        "saierweiya",
+        "serbia",
+        "sewy",
+        "srb",
+        "塞尔维亚"
+      ]
+    },
+    {
+      "iso2": "SL",
+      "iso3": "SLE",
+      "name": {
+        "zh": "塞拉利昂",
+        "en": "Sierra Leone"
+      },
+      "continent": {
+        "code": "africa",
+        "zh": "非洲",
+        "en": "Africa"
+      },
+      "label": {
+        "lat": 8.617,
+        "lon": -11.764
+      },
+      "bbox": {
+        "minLat": 6.786,
+        "maxLat": 10.047,
+        "minLon": -13.247,
+        "maxLon": -10.23
+      },
+      "searchKeys": [
+        "sailaliang",
+        "sierraleone",
+        "sl",
+        "sle",
+        "slla",
+        "塞拉利昂"
+      ]
+    },
+    {
+      "iso2": "SN",
+      "iso3": "SEN",
+      "name": {
+        "zh": "塞内加尔",
+        "en": "Senegal"
+      },
+      "continent": {
+        "code": "africa",
+        "zh": "非洲",
+        "en": "Africa"
+      },
+      "label": {
+        "lat": 15.138,
+        "lon": -14.779
+      },
+      "bbox": {
+        "minLat": 12.332,
+        "maxLat": 16.598,
+        "minLon": -17.625,
+        "maxLon": -11.468
+      },
+      "searchKeys": [
+        "saineijiaer",
+        "sen",
+        "senegal",
+        "sn",
+        "snje",
+        "塞内加尔"
+      ]
+    },
+    {
+      "iso2": "CY",
+      "iso3": "CYP",
+      "name": {
+        "zh": "塞浦路斯",
+        "en": "Cyprus"
+      },
+      "continent": {
+        "code": "asia",
+        "zh": "亚洲",
+        "en": "Asia"
+      },
+      "label": {
+        "lat": 34.913,
+        "lon": 33.084
+      },
+      "bbox": {
+        "minLat": 34.572,
+        "maxLat": 35.173,
+        "minLon": 32.257,
+        "maxLon": 34.005
+      },
+      "searchKeys": [
+        "cy",
+        "cyp",
+        "cyprus",
+        "saipulusi",
+        "spls",
+        "塞浦路斯"
+      ]
+    },
+    {
+      "iso2": "SA",
+      "iso3": "SAU",
+      "name": {
+        "zh": "沙特阿拉伯",
+        "en": "Saudi Arabia"
+      },
+      "continent": {
+        "code": "asia",
+        "zh": "亚洲",
+        "en": "Asia"
+      },
+      "label": {
+        "lat": 23.807,
+        "lon": 44.7
+      },
+      "bbox": {
+        "minLat": 16.348,
+        "maxLat": 32.161,
+        "minLon": 34.632,
+        "maxLon": 55.667
+      },
+      "searchKeys": [
+        "sa",
+        "sau",
+        "saudiarabia",
+        "shatealabo",
+        "stalb",
+        "沙特阿拉伯"
+      ]
+    },
+    {
+      "iso2": "LK",
+      "iso3": "LKA",
+      "name": {
+        "zh": "斯里兰卡",
+        "en": "Sri Lanka"
+      },
+      "continent": {
+        "code": "asia",
+        "zh": "亚洲",
+        "en": "Asia"
+      },
+      "label": {
+        "lat": 7.581,
+        "lon": 80.705
+      },
+      "bbox": {
+        "minLat": 5.968,
+        "maxLat": 9.824,
+        "minLon": 79.695,
+        "maxLon": 81.788
+      },
+      "searchKeys": [
+        "lk",
+        "lka",
+        "sililanka",
+        "sllk",
+        "srilanka",
+        "斯里兰卡"
+      ]
+    },
+    {
+      "iso2": "SK",
+      "iso3": "SVK",
+      "name": {
+        "zh": "斯洛伐克",
+        "en": "Slovakia"
+      },
+      "continent": {
+        "code": "europe",
+        "zh": "欧洲",
+        "en": "Europe"
+      },
+      "label": {
+        "lat": 48.734,
+        "lon": 19.05
+      },
+      "bbox": {
+        "minLat": 47.758,
+        "maxLat": 49.572,
+        "minLon": 16.88,
+        "maxLon": 22.558
+      },
+      "searchKeys": [
+        "siluofake",
+        "sk",
+        "slfk",
+        "slovakia",
+        "svk",
+        "斯洛伐克"
+      ]
+    },
+    {
+      "iso2": "SI",
+      "iso3": "SVN",
+      "name": {
+        "zh": "斯洛文尼亚",
+        "en": "Slovenia"
+      },
+      "continent": {
+        "code": "europe",
+        "zh": "欧洲",
+        "en": "Europe"
+      },
+      "label": {
+        "lat": 46.061,
+        "lon": 14.915
+      },
+      "bbox": {
+        "minLat": 45.452,
+        "maxLat": 46.852,
+        "minLon": 13.698,
+        "maxLon": 16.565
+      },
+      "searchKeys": [
+        "si",
+        "siluowenniya",
+        "slovenia",
+        "slwny",
+        "svn",
+        "斯洛文尼亚"
+      ]
+    },
+    {
+      "iso2": "SZ",
+      "iso3": "SWZ",
+      "name": {
+        "zh": "斯威士兰",
+        "en": "Eswatini"
+      },
+      "continent": {
+        "code": "africa",
+        "zh": "非洲",
+        "en": "Africa"
+      },
+      "label": {
+        "lat": -26.534,
+        "lon": 31.467
+      },
+      "bbox": {
+        "minLat": -27.286,
+        "maxLat": -25.66,
+        "minLon": 30.677,
+        "maxLon": 32.072
+      },
+      "searchKeys": [
+        "eswatini",
+        "siweishilan",
+        "swsl",
+        "swz",
+        "sz",
+        "斯威士兰"
+      ]
+    },
+    {
+      "iso2": "SD",
+      "iso3": "SDN",
+      "name": {
+        "zh": "苏丹",
+        "en": "Sudan"
+      },
+      "continent": {
+        "code": "africa",
+        "zh": "非洲",
+        "en": "Africa"
+      },
+      "label": {
+        "lat": 16.331,
+        "lon": 29.261
+      },
+      "bbox": {
+        "minLat": 8.229,
+        "maxLat": 22,
+        "minLon": 21.937,
+        "maxLon": 38.41
+      },
+      "searchKeys": [
+        "sd",
+        "sdn",
+        "sudan",
+        "苏丹"
+      ]
+    },
+    {
+      "iso2": "SR",
+      "iso3": "SUR",
+      "name": {
+        "zh": "苏里南",
+        "en": "Suriname"
+      },
+      "continent": {
+        "code": "south-america",
+        "zh": "南美洲",
+        "en": "South America"
+      },
+      "label": {
+        "lat": 4.144,
+        "lon": -55.911
+      },
+      "bbox": {
+        "minLat": 1.818,
+        "maxLat": 6.025,
+        "minLon": -58.045,
+        "maxLon": -53.958
+      },
+      "searchKeys": [
+        "sln",
+        "sr",
+        "sulinan",
+        "sur",
+        "suriname",
+        "苏里南"
+      ]
+    },
+    {
+      "iso2": "SB",
+      "iso3": "SLB",
+      "name": {
+        "zh": "所罗门群岛",
+        "en": "Solomon Islands"
+      },
+      "continent": {
+        "code": "oceania",
+        "zh": "大洋洲",
+        "en": "Oceania"
+      },
+      "label": {
+        "lat": -8.03,
+        "lon": 159.17
+      },
+      "bbox": {
+        "minLat": -10.826,
+        "maxLat": -6.599,
+        "minLon": 156.491,
+        "maxLon": 162.399
+      },
+      "searchKeys": [
+        "sb",
+        "slb",
+        "slmqd",
+        "solomonislands",
+        "suoluomenqundao",
+        "所罗门群岛"
+      ]
+    },
+    {
+      "iso2": "SO",
+      "iso3": "SOM",
+      "name": {
+        "zh": "索马里",
+        "en": "Somalia"
+      },
+      "continent": {
+        "code": "africa",
+        "zh": "非洲",
+        "en": "Africa"
+      },
+      "label": {
+        "lat": 3.569,
+        "lon": 45.192
+      },
+      "bbox": {
+        "minLat": -1.683,
+        "maxLat": 12.025,
+        "minLon": 40.981,
+        "maxLon": 51.134
+      },
+      "searchKeys": [
+        "sml",
+        "so",
+        "som",
+        "somalia",
+        "suomali",
+        "索马里"
+      ]
+    },
+    {
+      "iso2": null,
+      "iso3": null,
+      "name": {
+        "zh": "索马里兰",
+        "en": "Somaliland"
+      },
+      "continent": {
+        "code": "africa",
+        "zh": "非洲",
+        "en": "Africa"
+      },
+      "label": {
+        "lat": 9.444,
+        "lon": 46.732
+      },
+      "bbox": {
+        "minLat": 7.997,
+        "maxLat": 11.462,
+        "minLon": 42.559,
+        "maxLon": 48.948
+      },
+      "searchKeys": [
+        "smll",
+        "somaliland",
+        "suomalilan",
+        "索马里兰"
+      ]
+    },
+    {
+      "iso2": "TJ",
+      "iso3": "TJK",
+      "name": {
+        "zh": "塔吉克斯坦",
+        "en": "Tajikistan"
+      },
+      "continent": {
+        "code": "asia",
+        "zh": "亚洲",
+        "en": "Asia"
+      },
+      "label": {
+        "lat": 38.2,
+        "lon": 72.587
+      },
+      "bbox": {
+        "minLat": 36.738,
+        "maxLat": 40.96,
+        "minLon": 67.442,
+        "maxLon": 74.98
+      },
+      "searchKeys": [
+        "tajikesitan",
+        "tajikistan",
+        "tj",
+        "tjk",
+        "tjkst",
+        "塔吉克斯坦"
+      ]
+    },
+    {
+      "iso2": "TH",
+      "iso3": "THA",
+      "name": {
+        "zh": "泰国",
+        "en": "Thailand"
+      },
+      "continent": {
+        "code": "asia",
+        "zh": "亚洲",
+        "en": "Asia"
+      },
+      "label": {
+        "lat": 15.46,
+        "lon": 101.073
+      },
+      "bbox": {
+        "minLat": 5.691,
+        "maxLat": 20.418,
+        "minLon": 97.376,
+        "maxLon": 105.589
+      },
+      "searchKeys": [
+        "taiguo",
+        "tg",
+        "th",
+        "tha",
+        "thailand",
+        "泰国"
+      ]
+    },
+    {
+      "iso2": "TZ",
+      "iso3": "TZA",
+      "name": {
+        "zh": "坦桑尼亚",
+        "en": "Tanzania"
+      },
+      "continent": {
+        "code": "africa",
+        "zh": "非洲",
+        "en": "Africa"
+      },
+      "label": {
+        "lat": -6.052,
+        "lon": 34.959
+      },
+      "bbox": {
+        "minLat": -11.721,
+        "maxLat": -0.95,
+        "minLon": 29.34,
+        "maxLon": 40.317
+      },
+      "searchKeys": [
+        "tansangniya",
+        "tanzania",
+        "tsny",
+        "tz",
+        "tza",
+        "坦桑尼亚"
+      ]
+    },
+    {
+      "iso2": "TT",
+      "iso3": "TTO",
+      "name": {
+        "zh": "特立尼达和多巴哥",
+        "en": "Trinidad and Tobago"
+      },
+      "continent": {
+        "code": "north-america",
+        "zh": "北美洲",
+        "en": "North America"
+      },
+      "label": {
+        "lat": 10.999,
+        "lon": -60.918
+      },
+      "bbox": {
+        "minLat": 10,
+        "maxLat": 10.89,
+        "minLon": -61.95,
+        "maxLon": -60.895
+      },
+      "searchKeys": [
+        "telinidaheduobage",
+        "tlndhdbg",
+        "trinidadandtobago",
+        "tt",
+        "tto",
+        "特立尼达和多巴哥"
+      ]
+    },
+    {
+      "iso2": "TN",
+      "iso3": "TUN",
+      "name": {
+        "zh": "突尼斯",
+        "en": "Tunisia"
+      },
+      "continent": {
+        "code": "africa",
+        "zh": "非洲",
+        "en": "Africa"
+      },
+      "label": {
+        "lat": 33.687,
+        "lon": 9.008
+      },
+      "bbox": {
+        "minLat": 30.308,
+        "maxLat": 37.35,
+        "minLon": 7.524,
+        "maxLon": 11.489
+      },
+      "searchKeys": [
+        "tn",
+        "tns",
+        "tun",
+        "tunisi",
+        "tunisia",
+        "突尼斯"
+      ]
+    },
+    {
+      "iso2": "TR",
+      "iso3": "TUR",
+      "name": {
+        "zh": "土耳其",
+        "en": "Turkey"
+      },
+      "continent": {
+        "code": "asia",
+        "zh": "亚洲",
+        "en": "Asia"
+      },
+      "label": {
+        "lat": 39.345,
+        "lon": 34.508
+      },
+      "bbox": {
+        "minLat": 35.822,
+        "maxLat": 42.141,
+        "minLon": 26.043,
+        "maxLon": 44.794
+      },
+      "searchKeys": [
+        "teq",
+        "tr",
+        "tuerqi",
+        "tur",
+        "turkey",
+        "土耳其"
+      ]
+    },
+    {
+      "iso2": "TM",
+      "iso3": "TKM",
+      "name": {
+        "zh": "土库曼斯坦",
+        "en": "Turkmenistan"
+      },
+      "continent": {
+        "code": "asia",
+        "zh": "亚洲",
+        "en": "Asia"
+      },
+      "label": {
+        "lat": 39.855,
+        "lon": 58.677
+      },
+      "bbox": {
+        "minLat": 35.271,
+        "maxLat": 42.752,
+        "minLon": 52.502,
+        "maxLon": 66.546
+      },
+      "searchKeys": [
+        "tkm",
+        "tkmst",
+        "tm",
+        "tukumansitan",
+        "turkmenistan",
+        "土库曼斯坦"
+      ]
+    },
+    {
+      "iso2": "VU",
+      "iso3": "VUT",
+      "name": {
+        "zh": "瓦努阿图",
+        "en": "Vanuatu"
+      },
+      "continent": {
+        "code": "oceania",
+        "zh": "大洋洲",
+        "en": "Oceania"
+      },
+      "label": {
+        "lat": -15.372,
+        "lon": 166.909
+      },
+      "bbox": {
+        "minLat": -16.598,
+        "maxLat": -14.626,
+        "minLon": 166.629,
+        "maxLon": 167.845
+      },
+      "searchKeys": [
+        "vanuatu",
+        "vu",
+        "vut",
+        "wanuatu",
+        "wnat",
+        "瓦努阿图"
+      ]
+    },
+    {
+      "iso2": "GT",
+      "iso3": "GTM",
+      "name": {
+        "zh": "危地马拉",
+        "en": "Guatemala"
+      },
+      "continent": {
+        "code": "north-america",
+        "zh": "北美洲",
+        "en": "North America"
+      },
+      "label": {
+        "lat": 14.982,
+        "lon": -90.497
+      },
+      "bbox": {
+        "minLat": 13.735,
+        "maxLat": 17.819,
+        "minLon": -92.229,
+        "maxLon": -88.225
+      },
+      "searchKeys": [
+        "gt",
+        "gtm",
+        "guatemala",
+        "wdml",
+        "weidimala",
+        "危地马拉"
+      ]
+    },
+    {
+      "iso2": "VE",
+      "iso3": "VEN",
+      "name": {
+        "zh": "委内瑞拉",
+        "en": "Venezuela"
+      },
+      "continent": {
+        "code": "south-america",
+        "zh": "南美洲",
+        "en": "South America"
+      },
+      "label": {
+        "lat": 7.182,
+        "lon": -64.599
+      },
+      "bbox": {
+        "minLat": 0.724,
+        "maxLat": 12.162,
+        "minLon": -73.305,
+        "maxLon": -59.758
+      },
+      "searchKeys": [
+        "ve",
+        "ven",
+        "venezuela",
+        "weineiruila",
+        "wnrl",
+        "委内瑞拉"
+      ]
+    },
+    {
+      "iso2": "BN",
+      "iso3": "BRN",
+      "name": {
+        "zh": "文莱",
+        "en": "Brunei"
+      },
+      "continent": {
+        "code": "asia",
+        "zh": "亚洲",
+        "en": "Asia"
+      },
+      "label": {
+        "lat": 4.448,
+        "lon": 114.552
+      },
+      "bbox": {
+        "minLat": 4.008,
+        "maxLat": 5.448,
+        "minLon": 114.204,
+        "maxLon": 115.451
+      },
+      "searchKeys": [
+        "bn",
+        "brn",
+        "brunei",
+        "wenlai",
+        "wl",
+        "文莱"
+      ]
+    },
+    {
+      "iso2": "UG",
+      "iso3": "UGA",
+      "name": {
+        "zh": "乌干达",
+        "en": "Uganda"
+      },
+      "continent": {
+        "code": "africa",
+        "zh": "非洲",
+        "en": "Africa"
+      },
+      "label": {
+        "lat": 1.973,
+        "lon": 32.949
+      },
+      "bbox": {
+        "minLat": -1.443,
+        "maxLat": 4.25,
+        "minLon": 29.579,
+        "maxLon": 35.036
+      },
+      "searchKeys": [
+        "ug",
+        "uga",
+        "uganda",
+        "wgd",
+        "wuganda",
+        "乌干达"
+      ]
+    },
+    {
+      "iso2": "UA",
+      "iso3": "UKR",
+      "name": {
+        "zh": "乌克兰",
+        "en": "Ukraine"
+      },
+      "continent": {
+        "code": "europe",
+        "zh": "欧洲",
+        "en": "Europe"
+      },
+      "label": {
+        "lat": 49.725,
+        "lon": 32.141
+      },
+      "bbox": {
+        "minLat": 45.293,
+        "maxLat": 52.335,
+        "minLon": 22.086,
+        "maxLon": 40.081
+      },
+      "searchKeys": [
+        "ua",
+        "ukr",
+        "ukraine",
+        "wkl",
+        "wukelan",
+        "乌克兰"
+      ]
+    },
+    {
+      "iso2": "UY",
+      "iso3": "URY",
+      "name": {
+        "zh": "乌拉圭",
+        "en": "Uruguay"
+      },
+      "continent": {
+        "code": "south-america",
+        "zh": "南美洲",
+        "en": "South America"
+      },
+      "label": {
+        "lat": -32.961,
+        "lon": -55.967
+      },
+      "bbox": {
+        "minLat": -34.953,
+        "maxLat": -30.11,
+        "minLon": -58.427,
+        "maxLon": -53.21
+      },
+      "searchKeys": [
+        "uruguay",
+        "ury",
+        "uy",
+        "wlg",
+        "wulagui",
+        "乌拉圭"
+      ]
+    },
+    {
+      "iso2": "UZ",
+      "iso3": "UZB",
+      "name": {
+        "zh": "乌兹别克斯坦",
+        "en": "Uzbekistan"
+      },
+      "continent": {
+        "code": "asia",
+        "zh": "亚洲",
+        "en": "Asia"
+      },
+      "label": {
+        "lat": 41.694,
+        "lon": 64.005
+      },
+      "bbox": {
+        "minLat": 37.145,
+        "maxLat": 45.587,
+        "minLon": 55.929,
+        "maxLon": 73.055
+      },
+      "searchKeys": [
+        "uz",
+        "uzb",
+        "uzbekistan",
+        "wuzibiekesitan",
+        "wzbkst",
+        "乌兹别克斯坦"
+      ]
+    },
+    {
+      "iso2": "ES",
+      "iso3": "ESP",
+      "name": {
+        "zh": "西班牙",
+        "en": "Spain"
+      },
+      "continent": {
+        "code": "europe",
+        "zh": "欧洲",
+        "en": "Europe"
+      },
+      "label": {
+        "lat": 40.091,
+        "lon": -3.465
+      },
+      "bbox": {
+        "minLat": 35.947,
+        "maxLat": 43.748,
+        "minLon": -9.393,
+        "maxLon": 3.039
+      },
+      "searchKeys": [
+        "es",
+        "esp",
+        "spain",
+        "xby",
+        "xibanya",
+        "西班牙"
+      ]
+    },
+    {
+      "iso2": "EH",
+      "iso3": "ESH",
+      "name": {
+        "zh": "西撒哈拉",
+        "en": "Western Sahara"
+      },
+      "continent": {
+        "code": "africa",
+        "zh": "非洲",
+        "en": "Africa"
+      },
+      "label": {
+        "lat": 23.968,
+        "lon": -12.63
+      },
+      "bbox": {
+        "minLat": 21,
+        "maxLat": 27.656,
+        "minLon": -17.063,
+        "maxLon": -8.665
+      },
+      "searchKeys": [
+        "eh",
+        "esh",
+        "westernsahara",
+        "xisahala",
+        "xshl",
+        "西撒哈拉"
+      ]
+    },
+    {
+      "iso2": "GR",
+      "iso3": "GRC",
+      "name": {
+        "zh": "希腊",
+        "en": "Greece"
+      },
+      "continent": {
+        "code": "europe",
+        "zh": "欧洲",
+        "en": "Europe"
+      },
+      "label": {
+        "lat": 39.493,
+        "lon": 21.726
+      },
+      "bbox": {
+        "minLat": 34.92,
+        "maxLat": 41.827,
+        "minLon": 20.15,
+        "maxLon": 26.604
+      },
+      "searchKeys": [
+        "gr",
+        "grc",
+        "greece",
+        "xila",
+        "xl",
+        "希腊"
+      ]
+    },
+    {
+      "iso2": "NC",
+      "iso3": "NCL",
+      "name": {
+        "zh": "新喀里多尼亚",
+        "en": "New Caledonia"
+      },
+      "continent": {
+        "code": "oceania",
+        "zh": "大洋洲",
+        "en": "Oceania"
+      },
+      "label": {
+        "lat": -21.065,
+        "lon": 165.084
+      },
+      "bbox": {
+        "minLat": -22.4,
+        "maxLat": -20.106,
+        "minLon": 164.03,
+        "maxLon": 167.12
+      },
+      "searchKeys": [
+        "nc",
+        "ncl",
+        "newcaledonia",
+        "xinkaliduoniya",
+        "xkldny",
+        "新喀里多尼亚"
+      ]
+    },
+    {
+      "iso2": "NZ",
+      "iso3": "NZL",
+      "name": {
+        "zh": "新西兰",
+        "en": "New Zealand"
+      },
+      "continent": {
+        "code": "oceania",
+        "zh": "大洋洲",
+        "en": "Oceania"
+      },
+      "label": {
+        "lat": -39.759,
+        "lon": 172.787
+      },
+      "bbox": {
+        "minLat": -46.641,
+        "maxLat": -34.451,
+        "minLon": 166.509,
+        "maxLon": 178.517
+      },
+      "searchKeys": [
+        "newzealand",
+        "nz",
+        "nzl",
+        "xinxilan",
+        "xxl",
+        "新西兰"
+      ]
+    },
+    {
+      "iso2": "HU",
+      "iso3": "HUN",
+      "name": {
+        "zh": "匈牙利",
+        "en": "Hungary"
+      },
+      "continent": {
+        "code": "europe",
+        "zh": "欧洲",
+        "en": "Europe"
+      },
+      "label": {
+        "lat": 47.087,
+        "lon": 19.448
+      },
+      "bbox": {
+        "minLat": 45.759,
+        "maxLat": 48.624,
+        "minLon": 16.202,
+        "maxLon": 22.711
+      },
+      "searchKeys": [
+        "hu",
+        "hun",
+        "hungary",
+        "xiongyali",
+        "xyl",
+        "匈牙利"
+      ]
+    },
+    {
+      "iso2": "SY",
+      "iso3": "SYR",
+      "name": {
+        "zh": "叙利亚",
+        "en": "Syria"
+      },
+      "continent": {
+        "code": "asia",
+        "zh": "亚洲",
+        "en": "Asia"
+      },
+      "label": {
+        "lat": 35.007,
+        "lon": 38.278
+      },
+      "bbox": {
+        "minLat": 32.313,
+        "maxLat": 37.23,
+        "minLon": 35.701,
+        "maxLon": 42.35
+      },
+      "searchKeys": [
+        "sy",
+        "syr",
+        "syria",
+        "xly",
+        "xuliya",
+        "叙利亚"
+      ]
+    },
+    {
+      "iso2": "JM",
+      "iso3": "JAM",
+      "name": {
+        "zh": "牙买加",
+        "en": "Jamaica"
+      },
+      "continent": {
+        "code": "north-america",
+        "zh": "北美洲",
+        "en": "North America"
+      },
+      "label": {
+        "lat": 18.137,
+        "lon": -77.319
+      },
+      "bbox": {
+        "minLat": 17.701,
+        "maxLat": 18.524,
+        "minLon": -78.338,
+        "maxLon": -76.2
+      },
+      "searchKeys": [
+        "jam",
+        "jamaica",
+        "jm",
+        "yamaijia",
+        "ymj",
+        "牙买加"
+      ]
+    },
+    {
+      "iso2": "AM",
+      "iso3": "ARM",
+      "name": {
+        "zh": "亚美尼亚",
+        "en": "Armenia"
+      },
+      "continent": {
+        "code": "asia",
+        "zh": "亚洲",
+        "en": "Asia"
+      },
+      "label": {
+        "lat": 40.459,
+        "lon": 44.801
+      },
+      "bbox": {
+        "minLat": 38.741,
+        "maxLat": 41.248,
+        "minLon": 43.583,
+        "maxLon": 46.506
+      },
+      "searchKeys": [
+        "am",
+        "arm",
+        "armenia",
+        "yameiniya",
+        "ymny",
+        "亚美尼亚"
+      ]
+    },
+    {
+      "iso2": "YE",
+      "iso3": "YEM",
+      "name": {
+        "zh": "也门",
+        "en": "Yemen"
+      },
+      "continent": {
+        "code": "asia",
+        "zh": "亚洲",
+        "en": "Asia"
+      },
+      "label": {
+        "lat": 15.328,
+        "lon": 45.874
+      },
+      "bbox": {
+        "minLat": 12.586,
+        "maxLat": 19,
+        "minLon": 42.605,
+        "maxLon": 53.109
+      },
+      "searchKeys": [
+        "ye",
+        "yem",
+        "yemen",
+        "ym",
+        "也门"
+      ]
+    },
+    {
+      "iso2": "IQ",
+      "iso3": "IRQ",
+      "name": {
+        "zh": "伊拉克",
+        "en": "Iraq"
+      },
+      "continent": {
+        "code": "asia",
+        "zh": "亚洲",
+        "en": "Asia"
+      },
+      "label": {
+        "lat": 33.094,
+        "lon": 43.262
+      },
+      "bbox": {
+        "minLat": 29.099,
+        "maxLat": 37.385,
+        "minLon": 38.792,
+        "maxLon": 48.568
+      },
+      "searchKeys": [
+        "iq",
+        "iraq",
+        "irq",
+        "yilake",
+        "ylk",
+        "伊拉克"
+      ]
+    },
+    {
+      "iso2": "IR",
+      "iso3": "IRN",
+      "name": {
+        "zh": "伊朗",
+        "en": "Iran"
+      },
+      "continent": {
+        "code": "asia",
+        "zh": "亚洲",
+        "en": "Asia"
+      },
+      "label": {
+        "lat": 32.166,
+        "lon": 54.931
+      },
+      "bbox": {
+        "minLat": 25.078,
+        "maxLat": 39.713,
+        "minLon": 44.109,
+        "maxLon": 63.317
+      },
+      "searchKeys": [
+        "ir",
+        "iran",
+        "irn",
+        "yilang",
+        "yl",
+        "伊朗"
+      ]
+    },
+    {
+      "iso2": "IL",
+      "iso3": "ISR",
+      "name": {
+        "zh": "以色列",
+        "en": "Israel"
+      },
+      "continent": {
+        "code": "asia",
+        "zh": "亚洲",
+        "en": "Asia"
+      },
+      "label": {
+        "lat": 30.911,
+        "lon": 34.848
+      },
+      "bbox": {
+        "minLat": 29.501,
+        "maxLat": 33.277,
+        "minLon": 34.265,
+        "maxLon": 35.836
+      },
+      "searchKeys": [
+        "il",
+        "isr",
+        "israel",
+        "yiselie",
+        "ysl",
+        "以色列"
+      ]
+    },
+    {
+      "iso2": "IT",
+      "iso3": "ITA",
+      "name": {
+        "zh": "意大利",
+        "en": "Italy"
+      },
+      "continent": {
+        "code": "europe",
+        "zh": "欧洲",
+        "en": "Europe"
+      },
+      "label": {
+        "lat": 44.732,
+        "lon": 11.077
+      },
+      "bbox": {
+        "minLat": 36.62,
+        "maxLat": 47.115,
+        "minLon": 6.75,
+        "maxLon": 18.48
+      },
+      "searchKeys": [
+        "it",
+        "ita",
+        "italy",
+        "ydl",
+        "yidali",
+        "意大利"
+      ]
+    },
+    {
+      "iso2": "IN",
+      "iso3": "IND",
+      "name": {
+        "zh": "印度",
+        "en": "India"
+      },
+      "continent": {
+        "code": "asia",
+        "zh": "亚洲",
+        "en": "Asia"
+      },
+      "label": {
+        "lat": 22.687,
+        "lon": 79.358
+      },
+      "bbox": {
+        "minLat": 7.966,
+        "maxLat": 35.494,
+        "minLon": 68.177,
+        "maxLon": 97.403
+      },
+      "searchKeys": [
+        "in",
+        "ind",
+        "india",
+        "yd",
+        "yindu",
+        "印度"
+      ]
+    },
+    {
+      "iso2": "ID",
+      "iso3": "IDN",
+      "name": {
+        "zh": "印度尼西亚",
+        "en": "Indonesia"
+      },
+      "continent": {
+        "code": "asia",
+        "zh": "亚洲",
+        "en": "Asia"
+      },
+      "label": {
+        "lat": -0.954,
+        "lon": 101.893
+      },
+      "bbox": {
+        "minLat": -10.36,
+        "maxLat": 5.48,
+        "minLon": 95.293,
+        "maxLon": 141.034
+      },
+      "searchKeys": [
+        "id",
+        "idn",
+        "indonesia",
+        "ydnxy",
+        "yindunixiya",
+        "印度尼西亚"
+      ]
+    },
+    {
+      "iso2": "GB",
+      "iso3": "GBR",
+      "name": {
+        "zh": "英国",
+        "en": "United Kingdom"
+      },
+      "continent": {
+        "code": "europe",
+        "zh": "欧洲",
+        "en": "Europe"
+      },
+      "label": {
+        "lat": 54.403,
+        "lon": -2.116
+      },
+      "bbox": {
+        "minLat": 49.96,
+        "maxLat": 58.635,
+        "minLon": -7.572,
+        "maxLon": 1.682
+      },
+      "searchKeys": [
+        "gb",
+        "gbr",
+        "unitedkingdom",
+        "yg",
+        "yingguo",
+        "英国"
+      ]
+    },
+    {
+      "iso2": "JO",
+      "iso3": "JOR",
+      "name": {
+        "zh": "约旦",
+        "en": "Jordan"
+      },
+      "continent": {
+        "code": "asia",
+        "zh": "亚洲",
+        "en": "Asia"
+      },
+      "label": {
+        "lat": 30.805,
+        "lon": 36.376
+      },
+      "bbox": {
+        "minLat": 29.197,
+        "maxLat": 33.379,
+        "minLon": 34.923,
+        "maxLon": 39.195
+      },
+      "searchKeys": [
+        "jo",
+        "jor",
+        "jordan",
+        "yd",
+        "yuedan",
+        "约旦"
+      ]
+    },
+    {
+      "iso2": "VN",
+      "iso3": "VNM",
+      "name": {
+        "zh": "越南",
+        "en": "Vietnam"
+      },
+      "continent": {
+        "code": "asia",
+        "zh": "亚洲",
+        "en": "Asia"
+      },
+      "label": {
+        "lat": 21.715,
+        "lon": 105.387
+      },
+      "bbox": {
+        "minLat": 8.6,
+        "maxLat": 23.352,
+        "minLon": 102.17,
+        "maxLon": 109.335
+      },
+      "searchKeys": [
+        "vietnam",
+        "vn",
+        "vnm",
+        "yn",
+        "yuenan",
+        "越南"
+      ]
+    },
+    {
+      "iso2": "ZM",
+      "iso3": "ZMB",
+      "name": {
+        "zh": "赞比亚",
+        "en": "Zambia"
+      },
+      "continent": {
+        "code": "africa",
+        "zh": "非洲",
+        "en": "Africa"
+      },
+      "label": {
+        "lat": -14.661,
+        "lon": 26.395
+      },
+      "bbox": {
+        "minLat": -17.961,
+        "maxLat": -8.238,
+        "minLon": 21.888,
+        "maxLon": 33.486
+      },
+      "searchKeys": [
+        "zambia",
+        "zanbiya",
+        "zby",
+        "zm",
+        "zmb",
+        "赞比亚"
+      ]
+    },
+    {
+      "iso2": "TD",
+      "iso3": "TCD",
+      "name": {
+        "zh": "乍得",
+        "en": "Chad"
+      },
+      "continent": {
+        "code": "africa",
+        "zh": "非洲",
+        "en": "Africa"
+      },
+      "label": {
+        "lat": 15.143,
+        "lon": 18.645
+      },
+      "bbox": {
+        "minLat": 7.422,
+        "maxLat": 23.41,
+        "minLon": 13.54,
+        "maxLon": 23.887
+      },
+      "searchKeys": [
+        "chad",
+        "tcd",
+        "td",
+        "zd",
+        "zhade",
+        "乍得"
+      ]
+    },
+    {
+      "iso2": "CL",
+      "iso3": "CHL",
+      "name": {
+        "zh": "智利",
+        "en": "Chile"
+      },
+      "continent": {
+        "code": "south-america",
+        "zh": "南美洲",
+        "en": "South America"
+      },
+      "label": {
+        "lat": -38.152,
+        "lon": -72.319
+      },
+      "bbox": {
+        "minLat": -55.612,
+        "maxLat": -17.58,
+        "minLon": -75.644,
+        "maxLon": -66.96
+      },
+      "searchKeys": [
+        "chile",
+        "chl",
+        "cl",
+        "zhili",
+        "zl",
+        "智利"
+      ]
+    },
+    {
+      "iso2": "CF",
+      "iso3": "CAF",
+      "name": {
+        "zh": "中非共和国",
+        "en": "Central African Republic"
+      },
+      "continent": {
+        "code": "africa",
+        "zh": "非洲",
+        "en": "Africa"
+      },
+      "label": {
+        "lat": 6.99,
+        "lon": 20.907
+      },
+      "bbox": {
+        "minLat": 2.268,
+        "maxLat": 11.142,
+        "minLon": 14.459,
+        "maxLon": 27.374
+      },
+      "searchKeys": [
+        "caf",
+        "centralafricanrepublic",
+        "cf",
+        "zfghg",
+        "zhongfeigongheguo",
+        "中非共和国"
+      ]
+    },
+    {
+      "iso2": null,
+      "iso3": "TWN",
+      "name": {
+        "zh": "中华民国",
+        "en": "Taiwan"
+      },
+      "continent": {
+        "code": "asia",
+        "zh": "亚洲",
+        "en": "Asia"
+      },
+      "label": {
+        "lat": 23.652,
+        "lon": 120.868
+      },
+      "bbox": {
+        "minLat": 21.971,
+        "maxLat": 25.295,
+        "minLon": 120.106,
+        "maxLon": 121.951
+      },
+      "searchKeys": [
+        "taiwan",
+        "twn",
+        "zhmg",
+        "zhonghuaminguo",
+        "中华民国"
+      ]
+    },
+    {
+      "iso2": "CN",
+      "iso3": "CHN",
+      "name": {
+        "zh": "中华人民共和国",
+        "en": "People's Republic of China"
+      },
+      "continent": {
+        "code": "asia",
+        "zh": "亚洲",
+        "en": "Asia"
+      },
+      "label": {
+        "lat": 32.498,
+        "lon": 106.337
+      },
+      "bbox": {
+        "minLat": 18.198,
+        "maxLat": 53.459,
+        "minLon": 73.675,
+        "maxLon": 135.026
+      },
+      "searchKeys": [
+        "chn",
+        "cn",
+        "peoplesrepublicofchina",
+        "zhonghuarenmingongheguo",
+        "zhrmghg",
+        "中华人民共和国"
+      ]
+    }
+  ]
+}

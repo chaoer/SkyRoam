@@ -1,0 +1,254 @@
+# 场景制作与三方接入指南
+
+本指南面向两类场景作者：
+
+- **官方 / 内部作者**：直接向本仓库提交程序化 WebGL 场景（示例：8 个内置景点）。
+- **三方贡献者**：通过 PR 提交自建场景（Agent 生成的网页、3DGS 承载页、视频页、交互网页）。
+
+主站只认识两样东西：`meta.json`（注册信息）与 `index.html`（入口页）。场景内部完全自治，主站不会解析或修改你的资源。
+
+---
+
+## 1. 快速开始
+
+```bash
+mkdir -p public/scenes/asia/china/zhejiang/hangzhou/my-scene
+```
+
+在文件夹内创建：
+
+```
+my-scene/
+├─ meta.json      # 必填：注册信息与坐标
+├─ index.html     # 必填：场景入口（纯静态）
+└─ thumb.svg      # 强烈建议：统一风格缩略图（也支持 jpg/png/webp）
+```
+
+然后：
+
+```bash
+npm run manifest   # 重新生成 public/data/scenes.json
+npm run validate   # 校验字段、入口、坐标、许可证与绝对路径
+npm run dev        # 在地球上看到你的景点
+```
+
+最后在 README「支持的景点」表中登记该场景（`npm run validate` 会检查 README 是否包含场景 id），提交 PR。
+
+官方场景固定五级目录 `{continent}/{country}/{province}/{city}/{scene-id}`，便于相对路径引用 `_shared`。三方独立场景不强制该深度，但**入口必须在场景文件夹内**，且 `meta.json` 与 `index.html` 同级。
+
+---
+
+## 2. `meta.json` 契约
+
+```json
+{
+  "schemaVersion": 1,
+  "id": "my-scene",
+  "name": {
+    "zh": "我的景点",
+    "en": "My Scenic Spot",
+    "pinyin": ["wodejingdian"],
+    "initials": ["wdjd"]
+  },
+  "aliases": ["别名一", "别名二"],
+  "type": "webgl",
+  "coords": { "lat": 30.2489, "lon": 120.14, "viewZoom": 1.25 },
+  "admin": {
+    "continent": "asia",
+    "countryISO": "CN",
+    "province": "浙江省",
+    "city": "杭州市",
+    "county": "西湖区"
+  },
+  "adminNames": {
+    "zh": ["亚洲", "中国", "浙江省", "杭州市", "西湖区"],
+    "en": ["Asia", "China", "Zhejiang", "Hangzhou", "Xihu"]
+  },
+  "entry": "index.html",
+  "embed": null,
+  "thumbnail": "thumb.svg",
+  "desc": { "zh": "一句话描述。" },
+  "tags": ["关键词"],
+  "license": {
+    "code": "CC-BY-4.0",
+    "attribution": "作者名",
+    "sourceUrl": null
+  },
+  "credits": [{ "role": "author", "name": "作者名" }],
+  "generator": { "kind": "hand" },
+  "assets": { "format": "webgl", "bytes": 0, "baseUrl": null },
+  "status": "live"
+}
+```
+
+### 字段说明
+
+| 字段 | 必填 | 说明 |
+| --- | --- | --- |
+| `schemaVersion` | 是 | 固定 `1` |
+| `id` | 是 | 小写字母 / 数字 / 连字符，**必须等于文件夹名**，全局唯一 |
+| `name.zh` | 是 | 主标题；搜索与标记使用 |
+| `name.en` | 建议 | 英文名，参与搜索 |
+| `name.pinyin` / `initials` | 建议 | 全拼与首字母；不填时构建脚本也会从中文自动生成 |
+| `aliases` | 否 | 别名，参与搜索 |
+| `type` | 是 | `webgl` / `3dgs` / `video` / `html` |
+| `coords` | 是 | 真实经纬度，`lat ∈ [-90,90]`，`lon ∈ [-180,180]` |
+| `clarityRadiusKm` | 否 | 预留字段；当前雾按省级行政边界整块清除，**不使用半径** |
+| `admin` | 是 | 洲代码、ISO-2 国家码、省/市/县中文名；决定层级聚合与迷雾 |
+| `adminNames` | 是 | 5 级中英文名，顺序为「洲、国、省、市、县」；决定面包屑与聚合显示 |
+| `entry` | 是 | 场景文件夹内的相对入口，官方约定 `index.html` |
+| `embed` | 否 | 外链场景：`{ "origin": "https://...", "sandbox": [...], "allow": [...] }` |
+| `thumbnail` | 建议 | 相对路径；推荐 16:10 的 SVG |
+| `desc` / `tags` | 否 | 展示与搜索辅助 |
+| `license` | 是 | `code` + `attribution`；缺失会被校验拦截 |
+| `credits` / `generator` | 否 | 来源标注；Agent 生成的场景建议 `generator.kind = "agent"` |
+| `assets` | 否 | `{}` 或 `{ format, bytes, baseUrl }`；大资源外链时填 `baseUrl` |
+| `status` | 否 | `live`（默认）/ `preview` / `draft`（draft 不进入清单） |
+
+> **迷雾的驱散粒度**：主站用 `admin.province` 匹配 DataV 省级边界；同一省内任意景点访问后整省散雾，并在边界叠加金色描边。场景元数据无需额外字段。构建期把省级矢量多边形抽取到 `region-polygons.json`，运行时绘制高分辨率羽化遮罩。
+
+---
+
+## 3. 场景页面约定
+
+### 3.1 必须遵守
+
+1. **纯静态、免构建**：`index.html` 直接可被浏览器打开；不要依赖打包步骤、Node 服务或环境变量。
+2. **相对路径**：`public/` 内禁止 `src="/..."`、`href="/..."`、`url(/...)`、`import("/...")`。子路径部署时绝对路径会 404；`npm run validate` 会扫描并拦截。
+3. **入口在文件夹内**：`entry` 不得包含 `..` 或绝对路径。
+4. **与宿主通信**（强烈建议）：就绪时向父页面发送 `{ skyroam: 'ready', id }`；用户触发出场景（如 Esc）时发送 `{ skyroam: 'exit', id }`。
+5. **自包含**：场景不得假设主站会注入任何脚本或样式。主站只会在 iframe 上方绘制返回按钮与加载态。
+
+### 3.2 与宿主通信
+
+```js
+const post = (type) =>
+  window.parent !== window && window.parent.postMessage({ skyroam: type, id: 'my-scene' }, '*');
+
+post('ready');                      // 首帧就绪后
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') post('exit');
+});
+```
+
+- 宿主会校验 `event.source === iframe.contentWindow`。
+- 同源场景即使忘记实现，主站也会在 iframe 加载后注入 Esc 监听作为兜底；跨域场景必须自行实现。
+- 宿主在打开期间暂停主站渲染，返回后恢复镜头位姿；场景无需处理这些。
+
+### 3.3 官方共享套件（可选）
+
+示例场景使用 `public/scenes/_shared/scene-kit.js`：
+
+```html
+<script type="importmap">
+  { "imports": { "three": "../../../../../_shared/vendor/three.module.js" } }
+</script>
+<script type="module">
+  import * as THREE from 'three';
+  import { createWorld, addGround, addMist, attachSkyRoam } from '../../../../../_shared/scene-kit.js';
+
+  const world = createWorld({ cameraPosition: [0, 16, 58], target: [0, 4, 0] });
+  // ... 添加几何 ...
+  world.start();
+  attachSkyRoam('my-scene');   // 自动发送 ready / 监听 Esc
+</script>
+```
+
+> 相对路径取决于目录深度。官方场景固定五级，`../../../../../_shared/` 指向 `public/scenes/_shared/`；三方场景位于其他深度时请自行调整。
+
+套件提供：渲染器与自适应、天空渐变、半球光/方向光、雾、鼠标/触摸环绕与滚轮缩放、`onFrame`、`addGround`、`addMist`、`addDust`、`noise2/fbm2`、`canvasTexture`、`attachSkyRoam`。
+
+---
+
+## 4. 场景类型与规范
+
+### 4.1 `webgl`：程序化 / Agent 生成的实时三维网页
+
+- 推荐单文件 `index.html` + 同目录资源；也可拆分 ES Module。
+- 使用 importmap 引用共享 three 运行时，避免每个场景重复携带库文件；如需固定版本，也可自带依赖，但目录体积会增大。
+- 建议首帧 < 1.5s、移动端 ≥ 30fps；避免每帧新建材质/几何。
+- 主站已限制 DPR ≤ 2；场景侧也请自行限制。
+
+### 4.2 `3dgs`：高斯泼溅实景（契约支持，首版不内置渲染器）
+
+目录示例：
+
+```
+my-3dgs-scene/
+├─ meta.json                 # "type": "3dgs"
+├─ index.html                # 承载页：加载 .ply/.splat 并渲染
+├─ scene.ply                 # 或 .splat / .ksplat（建议 < 20MB 入库）
+├─ cameras.json              # 可选：初始相机与漫游轨迹
+└─ thumb.svg
+```
+
+- 承载页自行引入 splat 渲染库（本地 vendor 或 importmap），负责加载、渲染、响应窗口尺寸。
+- 大文件（>20MB）请放到对象存储，在 `meta.json` 中设置 `assets.baseUrl`，页面用完整 URL 加载；仓库只保留元数据与页面。
+- 必须处理 `ready` / `exit`；加载失败时给出可读提示，宿主会在超时后显示错误态。
+- 主站不会尝试解析 `.ply`；一切渲染逻辑归场景页面。
+
+### 4.3 `video`：影像 / 动画
+
+- 用 `<video controls playsinline>` 承载本地或外链视频；默认静音（宿主已允许 `autoplay`，但仍建议尊重用户）。
+- 提供封面帧；大于 20MB 的视频走 `assets.baseUrl` 外链。
+- 视频不得自动全屏或劫持键盘；Esc 需返回主站。
+
+### 4.4 `html`：任意交互网页
+
+- 可以是数据可视化、互动叙事、小游戏等。
+- 必须纯静态；不得请求需要密钥的接口。
+- 若页面来自其他站点，使用 `embed.origin` 声明来源，并在 `embed.sandbox` / `embed.allow` 中给出最小权限。
+
+### 4.5 安全
+
+- 同源场景与主站共享 origin，请注意不要读写主站 `localStorage` 中的探索状态。
+- 跨域外链必须声明 `embed.origin`；宿主仅据此记录，不做内容担保。
+- 场景不得采集用户信息、不得加载未经许可的第三方追踪脚本。
+
+---
+
+## 5. 缩略图规范
+
+- 比例 16:10（如 320×200），SVG 优先；若无 SVG，提供 JPG/PNG/WebP。
+- 风格：深色渐变背景 + 地标剪影 + 少量高光，与主站「卡通低多边形」一致。
+- 用于黑洞环选择器与静态降级列表；请确保在 128×80 尺寸下仍可辨识。
+
+---
+
+## 6. 提交 PR 的流程
+
+1. Fork 仓库，从 `main` 建分支。
+2. 新建场景文件夹（建议五级目录；三方独立场景可自定义深度）。
+3. 填写 `meta.json`，编写 `index.html`，添加缩略图。
+4. 运行：
+   ```bash
+   npm run manifest
+   npm run validate
+   npm test
+   ```
+5. 在 `README.md` 的「支持的景点」表中登记：名称、id、地区、类型、入口、来源、许可。
+6. 提交 PR，说明：
+   - 资源来源（自制 / 公开数据集 / Agent 生成，附工具与提示词索引）。
+   - 作者与许可证（必须允许托管与展示）。
+   - 资源体积与外部依赖。
+   - 截图或录屏（可选但强烈建议）。
+
+### 维护者验收清单
+
+- [ ] `npm run validate` 通过；README 已登记。
+- [ ] `index.html` 在子路径部署下可打开（无绝对路径）。
+- [ ] 桌面与移动端可正常环视；Esc / 返回按钮可退出。
+- [ ] 场景加载失败有可读提示，不会卡死宿主。
+- [ ] 许可证允许托管；来源与作者标注清楚。
+- [ ] 场景体积 <10MB（或大资源已外链），首帧 <2s。
+- [ ] 不采集用户数据、不引入追踪。
+
+---
+
+## 7. 本地调试技巧
+
+- 主站打开 `#/scene/{id}` 可直接进入场景，便于反复调试。
+- 主站查询参数 `?intro=off` 跳过开场、`?fog=off` 关闭迷雾，仅用于本地排查。
+- 单独打开场景页时，`postMessage` 不会发送（无父页面），Esc 也不会返回；这是预期行为。
+- 场景页控制台可直接 import 调试；`window.SkyRoam` 暴露 `exit()` 与 `ready()`。
+- 修改 `meta.json` 后必须重新 `npm run manifest`，否则主站仍显示旧数据；`npm run validate` 会对比清单并提示不一致。

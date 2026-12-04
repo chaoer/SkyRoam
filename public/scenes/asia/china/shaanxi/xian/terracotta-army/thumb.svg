@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="兵马俑">
+  <defs>
+    <radialGradient id="pit" cx="0.5" cy="0.35" r="0.8">
+      <stop offset="0" stop-color="#5a3d24"/>
+      <stop offset="0.6" stop-color="#2a1d11"/>
+      <stop offset="1" stop-color="#0d0906"/>
+    </radialGradient>
+  </defs>
+  <rect width="320" height="200" fill="url(#pit)"/>
+  <g fill="#9a6a46">
+    <rect x="42" y="106" width="14" height="44" rx="5"/>
+    <rect x="72" y="112" width="14" height="46" rx="5"/>
+    <rect x="102" y="108" width="14" height="44" rx="5"/>
+    <rect x="132" y="114" width="14" height="46" rx="5"/>
+    <rect x="162" y="108" width="14" height="44" rx="5"/>
+    <rect x="192" y="113" width="14" height="46" rx="5"/>
+    <rect x="222" y="108" width="14" height="44" rx="5"/>
+    <rect x="252" y="114" width="14" height="46" rx="5"/>
+  </g>
+  <g fill="#b07f56">
+    <circle cx="49" cy="99" r="8"/>
+    <circle cx="79" cy="104" r="8"/>
+    <circle cx="109" cy="100" r="8"/>
+    <circle cx="139" cy="106" r="8"/>
+    <circle cx="169" cy="100" r="8"/>
+    <circle cx="199" cy="105" r="8"/>
+    <circle cx="229" cy="100" r="8"/>
+    <circle cx="259" cy="106" r="8"/>
+  </g>
+  <g fill="#7d5336">
+    <rect x="38" y="120" width="22" height="4"/>
+    <rect x="68" y="126" width="22" height="4"/>
+    <rect x="98" y="122" width="22" height="4"/>
+    <rect x="128" y="128" width="22" height="4"/>
+    <rect x="158" y="122" width="22" height="4"/>
+    <rect x="188" y="127" width="22" height="4"/>
+    <rect x="218" y="122" width="22" height="4"/>
+    <rect x="248" y="128" width="22" height="4"/>
+  </g>
+  <rect y="168" width="320" height="32" fill="#1d130a"/>
+  <rect x="0" y="164" width="320" height="4" fill="#402c19" opacity="0.8"/>
+  <ellipse cx="160" cy="60" rx="130" ry="26" fill="#ffc98a" opacity="0.06"/>
+</svg>

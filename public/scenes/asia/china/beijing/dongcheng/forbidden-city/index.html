@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>故宫 · 紫禁城 | SkyRoam 云游</title>
+    <link rel="stylesheet" href="../../../../../_shared/scene.css" />
+  </head>
+  <body>
+    <div id="scene"></div>
+    <div class="scene-vignette"></div>
+    <header class="scene-head">
+      <div class="scene-brand">SKYROAM · 云游</div>
+      <h1 class="scene-title">故宫 · 紫禁城</h1>
+      <p class="scene-sub">北京 · 东城区 · 明清皇家宫殿群</p>
+    </header>
+    <div class="scene-hint">拖拽环视 · 滚轮缩放 · Esc 返回地球</div>
+    <div class="scene-note">程序化场景 · 非精确复原</div>
+    <script type="importmap">
+      { "imports": { "three": "../../../../../_shared/vendor/three.module.js" } }
+    </script>
+    <script type="module">
+      import * as THREE from 'three';
+      import { createWorld, addGround, addMist, attachSkyRoam } from '../../../../../_shared/scene-kit.js';
+
+      const world = createWorld({
+        skyTop: 0x24445c,
+        skyBottom: 0xc9b48f,
+        glow: 0xe8b25e,
+        fogColor: 0xa9b0a4,
+        fogNear: 80,
+        fogFar: 330,
+        cameraPosition: [48, 28, 66],
+        target: [0, 7, 0],
+        minRadius: 30,
+        maxRadius: 120,
+        autoRotate: 0.018,
+      });
+
+      const { scene } = world;
+
+      const marble = new THREE.MeshStandardMaterial({ color: 0xdcd6c8, roughness: 0.92 });
+      const red = new THREE.MeshStandardMaterial({ color: 0x8f2f28, roughness: 0.82 });
+      const gold = new THREE.MeshStandardMaterial({ color: 0xd9a53b, roughness: 0.5, metalness: 0.3 });
+      const darkGold = new THREE.MeshStandardMaterial({ color: 0x8a5a16, roughness: 0.65 });
+      const stone = new THREE.MeshStandardMaterial({ color: 0x9c9586, roughness: 1 });
+      const doorMat = new THREE.MeshStandardMaterial({ color: 0x2a1510, roughness: 0.7 });
+
+      function pyramid(w, d, h, material) {
+        const geo = new THREE.BufferGeometry();
+        const hw = w / 2;
+        const hd = d / 2;
+        const positions = [
+          -hw, 0, -hd, 0, h, 0, hw, 0, -hd,
+          hw, 0, hd, 0, h, 0, -hw, 0, hd,
+          -hw, 0, hd, 0, h, 0, -hw, 0, -hd,
+          hw, 0, -hd, 0, h, 0, hw, 0, hd,
+        ];
+        geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+        geo.computeVertexNormals();
+        return new THREE.Mesh(geo, material);
+      }
+
+      addGround(world, { color: 0x7d776b, size: 420, y: 0 });
+
+      // 中轴御道
+      const path = new THREE.Mesh(new THREE.BoxGeometry(14, 0.25, 150), stone);
+      path.position.set(0, 0.12, 6);
+      scene.add(path);
+
+      function hall({ x = 0, z = 0, w = 26, d = 14, h = 8, roofH = 5 }) {
+        const group = new THREE.Group();
+        group.position.set(x, 0, z);
+
+        const base = new THREE.Mesh(new THREE.BoxGeometry(w + 10, 1.8, d + 9), marble);
+        base.position.y = 0.9;
+        group.add(base);
+
+        const steps = new THREE.Mesh(new THREE.BoxGeometry(w + 8, 0.9, 2.6), marble);
+        steps.position.set(0, 0.45, (d + 9) / 2 + 1.1);
+        group.add(steps);
+
+        const body = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), red);
+        body.position.y = 1.8 + h / 2;
+        group.add(body);
+
+        const roof = pyramid(w + 7, d + 7, roofH, gold);
+        roof.position.y = 1.8 + h;
+        group.add(roof);
+
+        const eave = new THREE.Mesh(new THREE.BoxGeometry(w + 8, 0.55, d + 8), darkGold);
+        eave.position.y = 1.8 + h + 0.1;
+        group.add(eave);
+
+        for (let i = -1; i <= 1; i++) {
+          const door = new THREE.Mesh(new THREE.BoxGeometry(2.2, h * 0.68, 0.4), doorMat);
+          door.position.set(i * (w / 4), 1.8 + h * 0.34, d / 2 + 0.2);
+          group.add(door);
+        }
+        scene.add(group);
+        return group;
+      }
+
+      const halls = [
+        { z: 40, w: 30, d: 16, h: 8, roofH: 5.6 },
+        { z: 16, w: 26, d: 14, h: 9, roofH: 5.1 },
+        { z: -8, w: 22, d: 12, h: 8, roofH: 4.6 },
+        { z: -30, w: 18, d: 10, h: 7, roofH: 4.1 },
+      ];
+      halls.forEach((config) => hall(config));
+
+      // 两侧廊庑
+      for (const side of [-1, 1]) {
+        const body = new THREE.Mesh(new THREE.BoxGeometry(6, 5, 84), red);
+        body.position.set(side * 31, 2.5, 6);
+        scene.add(body);
+        const roof = pyramid(9, 86, 2.8, gold);
+        roof.position.set(side * 31, 5, 6);
+        scene.add(roof);
+      }
+
+      function perimeterWall(x, z, w, d) {
+        const wall = new THREE.Mesh(new THREE.BoxGeometry(w, 6, d), red);
+        wall.position.set(x, 3, z);
+        scene.add(wall);
+        const cap = pyramid(w + 2, d + 2, 1.7, darkGold);
+        cap.position.set(x, 6, z);
+        scene.add(cap);
+      }
+
+      perimeterWall(-26, 62, 40, 3.4);
+      perimeterWall(26, 62, 40, 3.4);
+      perimeterWall(-45, 0, 3.4, 124);
+      perimeterWall(45, 0, 3.4, 124);
+      perimeterWall(0, -62, 90, 3.4);
+
+      // 午门
+      hall({ z: 62, w: 16, d: 9, h: 6.5, roofH: 3.8 });
+
+      // 城墙外的松树
+      const trunkMat = new THREE.MeshStandardMaterial({ color: 0x4a3527, roughness: 1 });
+      const leafMat = new THREE.MeshStandardMaterial({ color: 0x2f4a33, roughness: 1, flatShading: true });
+      for (const [x, z] of [[-58, 40], [-62, -12], [-56, -48], [58, 36], [63, -12], [55, -50]]) {
+        const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 1, 6, 6), trunkMat);
+        trunk.position.set(x, 3, z);
+        const crown = new THREE.Mesh(new THREE.SphereGeometry(4.6, 7, 5), leafMat);
+        crown.position.set(x, 8.5, z);
+        crown.scale.y = 0.8;
+        scene.add(trunk, crown);
+      }
+
+      addMist(world, { count: 12, radius: 100, height: 8, spread: 6, size: 80, opacity: 0.1 });
+
+      world.start();
+      attachSkyRoam('forbidden-city');
+    </script>
+  </body>
+</html>

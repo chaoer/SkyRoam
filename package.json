@@ -1,0 +1,33 @@
+{
+  "name": "skyroam",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "SkyRoam 云游 — 足不出户，云游全世界",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "predev": "node scripts/prepare-assets.mjs",
+    "dev": "vite",
+    "prebuild": "node scripts/prepare-assets.mjs",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "manifest": "node scripts/build-manifest.mjs",
+    "validate": "node scripts/validate-scenes.mjs && node scripts/build-manifest.mjs --check"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/three": "^0.187.0",
+    "pinyin-pro": "^3.29.5",
+    "pngjs": "^7.0.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}

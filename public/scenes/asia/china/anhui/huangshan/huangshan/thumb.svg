@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="黄山">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#18294d"/>
+      <stop offset="0.6" stop-color="#8f7d7c"/>
+      <stop offset="1" stop-color="#e5a467"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="200" fill="url(#sky)"/>
+  <circle cx="76" cy="72" r="20" fill="#ffe3b4" opacity="0.9"/>
+  <g fill="#5f615b">
+    <path d="M28 172 L46 58 L58 64 L66 172 Z"/>
+    <path d="M92 172 L112 40 L126 48 L136 172 Z"/>
+    <path d="M152 172 L168 78 L180 84 L190 172 Z"/>
+    <path d="M214 172 L232 52 L246 60 L256 172 Z"/>
+    <path d="M272 172 L284 92 L294 98 L302 172 Z"/>
+  </g>
+  <g fill="#2a3d32">
+    <path d="M42 52 L46 44 L50 52 Z"/>
+    <path d="M108 34 L113 24 L118 34 Z"/>
+    <path d="M228 46 L233 36 L238 46 Z"/>
+  </g>
+  <g fill="#f5f0e6" opacity="0.6">
+    <ellipse cx="86" cy="150" rx="90" ry="12"/>
+    <ellipse cx="232" cy="160" rx="100" ry="11"/>
+  </g>
+  <ellipse cx="160" cy="176" rx="170" ry="18" fill="#f5f0e6" opacity="0.35"/>
+</svg>

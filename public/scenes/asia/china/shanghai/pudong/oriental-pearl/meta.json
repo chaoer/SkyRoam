@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "oriental-pearl",
+  "name": {
+    "zh": "东方明珠",
+    "en": "Oriental Pearl Tower",
+    "pinyin": [
+      "dongfangmingzhu"
+    ],
+    "initials": [
+      "dfmz"
+    ]
+  },
+  "aliases": [
+    "明珠塔",
+    "上海夜景"
+  ],
+  "type": "webgl",
+  "coords": {
+    "lat": 31.2397,
+    "lon": 121.4998,
+    "viewZoom": 1.24
+  },
+  "clarityRadiusKm": 160,
+  "admin": {
+    "continent": "asia",
+    "countryISO": "CN",
+    "province": "上海市",
+    "city": "上海市",
+    "county": "浦东新区"
+  },
+  "adminNames": {
+    "zh": [
+      "亚洲",
+      "中国",
+      "上海市",
+      "上海市",
+      "浦东新区"
+    ],
+    "en": [
+      "Asia",
+      "China",
+      "Shanghai",
+      "Shanghai",
+      "Pudong"
+    ]
+  },
+  "entry": "index.html",
+  "embed": null,
+  "thumbnail": "thumb.svg",
+  "desc": {
+    "zh": "三球一线的电视塔与陆家嘴夜色，黄浦江面映着城市灯火。"
+  },
+  "tags": [
+    "城市",
+    "夜景",
+    "地标"
+  ],
+  "license": {
+    "code": "CC-BY-4.0",
+    "attribution": "SkyRoam Team",
+    "sourceUrl": null
+  },
+  "credits": [
+    {
+      "role": "author",
+      "name": "SkyRoam Team"
+    }
+  ],
+  "generator": {
+    "kind": "hand"
+  },
+  "assets": {
+    "format": "webgl",
+    "bytes": 0,
+    "baseUrl": null
+  },
+  "status": "live"
+}

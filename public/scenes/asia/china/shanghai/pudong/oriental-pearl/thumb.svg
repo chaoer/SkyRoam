@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="东方明珠">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#03060f"/>
+      <stop offset="0.7" stop-color="#0d2036"/>
+      <stop offset="1" stop-color="#1a2f4a"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="200" fill="url(#sky)"/>
+  <g fill="#0b1624">
+    <rect x="30" y="120" width="26" height="70"/>
+    <rect x="66" y="96" width="22" height="94"/>
+    <rect x="220" y="108" width="30" height="82"/>
+    <rect x="258" y="86" width="24" height="104"/>
+    <rect x="118" y="132" width="34" height="58"/>
+  </g>
+  <g fill="#ffd489" opacity="0.55">
+    <rect x="36" y="128" width="3" height="4"/><rect x="44" y="128" width="3" height="4"/>
+    <rect x="72" y="108" width="3" height="4"/><rect x="80" y="108" width="3" height="4"/>
+    <rect x="228" y="118" width="3" height="4"/><rect x="242" y="118" width="3" height="4"/>
+    <rect x="266" y="98" width="3" height="4"/><rect x="274" y="98" width="3" height="4"/>
+  </g>
+  <g fill="#c85a8c">
+    <circle cx="160" cy="122" r="16"/>
+    <circle cx="160" cy="82" r="11"/>
+    <circle cx="160" cy="56" r="7"/>
+  </g>
+  <rect x="157" y="30" width="6" height="140" fill="#2c3a5c"/>
+  <path d="M150 190 L160 160 L170 190" stroke="#2c3a5c" stroke-width="4" fill="none"/>
+  <path d="M0 172 Q80 166 160 172 T320 172 V200 H0 Z" fill="#071622"/>
+  <rect x="152" y="176" width="16" height="3" fill="#ffcf8a" opacity="0.35"/>
+</svg>

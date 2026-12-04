@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="故宫">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#24445c"/>
+      <stop offset="0.55" stop-color="#b8795a"/>
+      <stop offset="1" stop-color="#efc98b"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="200" fill="url(#sky)"/>
+  <circle cx="252" cy="58" r="24" fill="#ffe3b0" opacity="0.9"/>
+  <rect x="36" y="128" width="248" height="44" rx="3" fill="#8f2f28"/>
+  <path d="M26 130 L160 92 L294 130 Z" fill="#d9a53b"/>
+  <path d="M62 130 L160 106 L258 130 Z" fill="#b9862c" opacity="0.65"/>
+  <rect x="58" y="172" width="204" height="5" fill="#dcd6c8" opacity="0.75"/>
+  <path d="M0 190 Q80 180 160 190 T320 190 V200 H0 Z" fill="#6f6d60" opacity="0.55"/>
+</svg>

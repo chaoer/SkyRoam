@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>西湖 | SkyRoam 云游</title>
+    <link rel="stylesheet" href="../../../../../_shared/scene.css" />
+  </head>
+  <body>
+    <div id="scene"></div>
+    <div class="scene-vignette"></div>
+    <header class="scene-head">
+      <div class="scene-brand">SKYROAM · 云游</div>
+      <h1 class="scene-title">西湖</h1>
+      <p class="scene-sub">浙江 · 杭州 · 湖山与塔影</p>
+    </header>
+    <div class="scene-hint">拖拽环视 · 滚轮缩放 · Esc 返回地球</div>
+    <div class="scene-note">程序化场景 · 非精确复原</div>
+    <script type="importmap">
+      { "imports": { "three": "../../../../../_shared/vendor/three.module.js" } }
+    </script>
+    <script type="module">
+      import * as THREE from 'three';
+      import {
+        createWorld,
+        addGround,
+        addMist,
+        attachSkyRoam,
+        canvasTexture,
+      } from '../../../../../_shared/scene-kit.js';
+
+      const world = createWorld({
+        skyTop: 0x1c2b46,
+        skyBottom: 0xe0b287,
+        glow: 0xffb36b,
+        fogColor: 0xc9b49b,
+        fogNear: 60,
+        fogFar: 310,
+        cameraPosition: [0, 16, 62],
+        target: [0, 5, 0],
+        minRadius: 20,
+        maxRadius: 150,
+        autoRotate: 0.016,
+        sunIntensity: 1.45,
+        hemiIntensity: 1.0,
+        sunColor: 0xffd9a8,
+        sunPosition: [-60, 30, -20],
+      });
+
+      const { scene } = world;
+
+      addGround(world, { color: 0x30402f, size: 460, y: 0 });
+
+      const lake = new THREE.Mesh(
+        new THREE.PlaneGeometry(196, 150),
+        new THREE.MeshStandardMaterial({
+          color: 0x35575f,
+          metalness: 0.6,
+          roughness: 0.26,
+        }),
+      );
+      lake.rotation.x = -Math.PI / 2;
+      lake.position.y = 0.1;
+      scene.add(lake);
+
+      // 远山
+      const hillMat = new THREE.MeshStandardMaterial({ color: 0x3a4a40, roughness: 1, flatShading: true });
+      for (const [x, z, w, h] of [
+        [-70, -78, 60, 46],
+        [-12, -92, 70, 54],
+        [54, -82, 62, 42],
+        [110, -60, 50, 36],
+      ]) {
+        const hill = new THREE.Mesh(new THREE.ConeGeometry(w / 2, h, 7), hillMat);
+        hill.position.set(x, h / 2 - 6, z);
+        hill.scale.y = 0.5;
+        scene.add(hill);
+      }
+
+      // 雷峰塔
+      const pagoda = new THREE.Group();
+      const pagodaBody = new THREE.MeshStandardMaterial({ color: 0x9c4a36, roughness: 0.86 });
+      const pagodaEave = new THREE.MeshStandardMaterial({ color: 0x5e3327, roughness: 0.9 });
+      const gold = new THREE.MeshStandardMaterial({ color: 0xd9a53b, metalness: 0.4, roughness: 0.4 });
+      let tierY = 1.2;
+      for (let tier = 0; tier < 5; tier++) {
+        const radius = 3.9 - tier * 0.5;
+        const body = new THREE.Mesh(
+          new THREE.CylinderGeometry(radius * 0.84, radius, 3.4, 10),
+          pagodaBody,
+        );
+        body.position.y = tierY + 1.7;
+        pagoda.add(body);
+
+        const eave = new THREE.Mesh(new THREE.ConeGeometry(radius + 1.5, 1.25, 8), pagodaEave);
+        eave.position.y = tierY + 3.95;
+        pagoda.add(eave);
+
+        tierY += 4.15;
+      }
+      const spire = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.2, 3.4, 6), gold);
+      spire.position.y = tierY + 1.7;
+      pagoda.add(spire);
+      pagoda.position.set(30, 0, -20);
+      scene.add(pagoda);
+
+      // 断桥
+      const bridgeMat = new THREE.MeshStandardMaterial({ color: 0xd8d3c5, roughness: 0.92 });
+      for (let i = 0; i < 9; i++) {
+        const angle = (Math.PI * (i + 0.5)) / 9;
+        const segment = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.5, 1.8), bridgeMat);
+        segment.position.set(-12 + Math.cos(angle) * 9, Math.sin(angle) * 3.6 + 0.35, 20);
+        segment.rotation.z = angle + Math.PI / 2;
+        scene.add(segment);
+
+        const post = new THREE.Mesh(new THREE.BoxGeometry(0.3, 1.1, 0.3), bridgeMat);
+        post.position.set(
+          -12 + Math.cos(angle) * 9,
+          Math.sin(angle) * 3.6 + 1.1,
+          20 - 0.8,
+        );
+        scene.add(post);
+      }
+
+      // 垂柳
+      const trunkMat = new THREE.MeshStandardMaterial({ color: 0x4a3527, roughness: 1 });
+      const leafMat = new THREE.MeshStandardMaterial({ color: 0x486f45, roughness: 1, flatShading: true });
+      const willows = [
+        [-38, 16],
+        [-46, 30],
+        [18, 30],
+        [44, 24],
+        [-24, 40],
+        [8, 38],
+      ];
+      for (const [x, z] of willows) {
+        const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.6, 5.4, 6), trunkMat);
+        trunk.position.set(x, 2.7, z);
+        scene.add(trunk);
+        for (let i = 0; i < 4; i++) {
+          const angle = (Math.PI * 2 * i) / 4;
+          const blob = new THREE.Mesh(new THREE.SphereGeometry(1.7, 6, 5), leafMat);
+          blob.position.set(x + Math.cos(angle) * 1.4, 5.6, z + Math.sin(angle) * 1.4);
+          blob.scale.set(1, 2.3, 1);
+          scene.add(blob);
+        }
+      }
+
+      // 小船
+      const boat = new THREE.Group();
+      const hullMat = new THREE.MeshStandardMaterial({ color: 0x5a4430, roughness: 0.9 });
+      const hull = new THREE.Mesh(new THREE.BoxGeometry(5.4, 0.7, 1.8), hullMat);
+      hull.position.y = 0.4;
+      const canopy = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.7, 1.6), new THREE.MeshStandardMaterial({ color: 0x2f4a3d, roughness: 0.9 }));
+      canopy.position.set(0.6, 1.1, 0);
+      boat.add(hull, canopy);
+      boat.position.set(4, 0.2, 8);
+      scene.add(boat);
+
+      // 夕阳
+      const sunTexture = canvasTexture(128, 128, (ctx, w, h) => {
+        const gradient = ctx.createRadialGradient(w / 2, h / 2, 4, w / 2, h / 2, w / 2);
+        gradient.addColorStop(0, 'rgba(255, 232, 190, 0.95)');
+        gradient.addColorStop(0.35, 'rgba(255, 190, 120, 0.55)');
+        gradient.addColorStop(1, 'rgba(255, 170, 100, 0)');
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0, 0, w, h);
+      });
+      const sunSprite = new THREE.Sprite(
+        new THREE.SpriteMaterial({
+          map: sunTexture,
+          transparent: true,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending,
+        }),
+      );
+      sunSprite.position.set(-80, 34, -140);
+      sunSprite.scale.set(70, 70, 1);
+      scene.add(sunSprite);
+
+      addMist(world, { count: 14, radius: 120, height: 2, spread: 6, size: 90, opacity: 0.14 });
+
+      world.start();
+      attachSkyRoam('west-lake');
+    </script>
+  </body>
+</html>

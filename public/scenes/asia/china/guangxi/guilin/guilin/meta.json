@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "id": "guilin",
+  "name": {
+    "zh": "桂林山水",
+    "en": "Guilin Karst Landscape",
+    "pinyin": [
+      "guilinshanshui",
+      "lijiang",
+      "yangshuo"
+    ],
+    "initials": [
+      "glss",
+      "lj",
+      "ys"
+    ]
+  },
+  "aliases": [
+    "漓江",
+    "阳朔山水",
+    "喀斯特"
+  ],
+  "type": "webgl",
+  "coords": {
+    "lat": 24.7785,
+    "lon": 110.4965,
+    "viewZoom": 1.25
+  },
+  "clarityRadiusKm": 160,
+  "admin": {
+    "continent": "asia",
+    "countryISO": "CN",
+    "province": "广西壮族自治区",
+    "city": "桂林市",
+    "county": "阳朔县"
+  },
+  "adminNames": {
+    "zh": [
+      "亚洲",
+      "中国",
+      "广西壮族自治区",
+      "桂林市",
+      "阳朔县"
+    ],
+    "en": [
+      "Asia",
+      "China",
+      "Guangxi",
+      "Guilin",
+      "Yangshuo"
+    ]
+  },
+  "entry": "index.html",
+  "embed": null,
+  "thumbnail": "thumb.svg",
+  "desc": {
+    "zh": "漓江穿行于喀斯特峰丛之间，青绿山影与江面薄雾层层叠叠。"
+  },
+  "tags": [
+    "山水",
+    "江河",
+    "喀斯特"
+  ],
+  "license": {
+    "code": "CC-BY-4.0",
+    "attribution": "SkyRoam Team",
+    "sourceUrl": null
+  },
+  "credits": [
+    {
+      "role": "author",
+      "name": "SkyRoam Team"
+    }
+  ],
+  "generator": {
+    "kind": "hand"
+  },
+  "assets": {
+    "format": "webgl",
+    "bytes": 0,
+    "baseUrl": null
+  },
+  "status": "live"
+}

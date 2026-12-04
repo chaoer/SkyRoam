@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "terracotta-army",
+  "name": {
+    "zh": "兵马俑",
+    "en": "Terracotta Army",
+    "pinyin": [
+      "bingmayong"
+    ],
+    "initials": [
+      "bmy"
+    ]
+  },
+  "aliases": [
+    "秦始皇兵马俑",
+    "临潼"
+  ],
+  "type": "webgl",
+  "coords": {
+    "lat": 34.3841,
+    "lon": 109.2785,
+    "viewZoom": 1.25
+  },
+  "clarityRadiusKm": 160,
+  "admin": {
+    "continent": "asia",
+    "countryISO": "CN",
+    "province": "陕西省",
+    "city": "西安市",
+    "county": "临潼区"
+  },
+  "adminNames": {
+    "zh": [
+      "亚洲",
+      "中国",
+      "陕西省",
+      "西安市",
+      "临潼区"
+    ],
+    "en": [
+      "Asia",
+      "China",
+      "Shaanxi",
+      "Xi'an",
+      "Lintong"
+    ]
+  },
+  "entry": "index.html",
+  "embed": null,
+  "thumbnail": "thumb.svg",
+  "desc": {
+    "zh": "地下俑坑中列阵的陶俑，黄土侧光与幽暗空间构成考古现场的氛围。"
+  },
+  "tags": [
+    "考古",
+    "世界遗产",
+    "历史"
+  ],
+  "license": {
+    "code": "CC-BY-4.0",
+    "attribution": "SkyRoam Team",
+    "sourceUrl": null
+  },
+  "credits": [
+    {
+      "role": "author",
+      "name": "SkyRoam Team"
+    }
+  ],
+  "generator": {
+    "kind": "hand"
+  },
+  "assets": {
+    "format": "webgl",
+    "bytes": 0,
+    "baseUrl": null
+  },
+  "status": "live"
+}

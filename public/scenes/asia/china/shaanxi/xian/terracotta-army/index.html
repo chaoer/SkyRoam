@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>兵马俑 | SkyRoam 云游</title>
+    <link rel="stylesheet" href="../../../../../_shared/scene.css" />
+  </head>
+  <body>
+    <div id="scene"></div>
+    <div class="scene-vignette"></div>
+    <header class="scene-head">
+      <div class="scene-brand">SKYROAM · 云游</div>
+      <h1 class="scene-title">兵马俑</h1>
+      <p class="scene-sub">陕西 · 西安 · 临潼俑坑阵列</p>
+    </header>
+    <div class="scene-hint">拖拽环视 · 滚轮缩放 · Esc 返回地球</div>
+    <div class="scene-note">程序化场景 · 非精确复原</div>
+    <script type="importmap">
+      { "imports": { "three": "../../../../../_shared/vendor/three.module.js" } }
+    </script>
+    <script type="module">
+      import * as THREE from 'three';
+      import {
+        createWorld,
+        addGround,
+        addDust,
+        attachSkyRoam,
+      } from '../../../../../_shared/scene-kit.js';
+
+      const world = createWorld({
+        skyTop: 0x0b0806,
+        skyBottom: 0x20160d,
+        glow: 0x6a3f1f,
+        fogColor: 0x120c08,
+        fogNear: 26,
+        fogFar: 155,
+        cameraPosition: [0, 16, 44],
+        target: [0, 3, -6],
+        minRadius: 18,
+        maxRadius: 90,
+        autoRotate: 0.01,
+        sunIntensity: 0.65,
+        hemiIntensity: 0.5,
+        sunColor: 0xffc78a,
+        sunPosition: [10, 40, 20],
+      });
+
+      const { scene } = world;
+
+      addGround(world, { color: 0x2a1d12, size: 200, y: 0 });
+
+      const pitFloor = new THREE.Mesh(
+        new THREE.PlaneGeometry(80, 40),
+        new THREE.MeshStandardMaterial({ color: 0x3a291a, roughness: 1 }),
+      );
+      pitFloor.rotation.x = -Math.PI / 2;
+      pitFloor.position.set(0, 0.03, -6);
+      scene.add(pitFloor);
+
+      const wallMat = new THREE.MeshStandardMaterial({ color: 0x4a3624, roughness: 1 });
+      function wall(w, h, d, x, y, z) {
+        const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), wallMat);
+        mesh.position.set(x, y, z);
+        scene.add(mesh);
+      }
+      wall(1.4, 5, 42, -40, 2.5, -6);
+      wall(1.4, 5, 42, 40, 2.5, -6);
+      wall(80, 5, 1.4, 0, 2.5, -27);
+      wall(80, 5, 1.4, 0, 2.5, 15);
+
+      const terracotta = new THREE.MeshStandardMaterial({
+        color: 0x9a6a46,
+        roughness: 0.95,
+        flatShading: true,
+      });
+      const armor = new THREE.MeshStandardMaterial({
+        color: 0x7d5336,
+        roughness: 0.95,
+        flatShading: true,
+      });
+
+      function warrior(x, z, scale = 1, officer = false) {
+        const group = new THREE.Group();
+        const body = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.8, 2.5, 7), armor);
+        body.position.y = 1.25;
+        const head = new THREE.Mesh(new THREE.SphereGeometry(0.4, 8, 6), terracotta);
+        head.position.y = 2.85;
+        const shoulders = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.42, 0.7), armor);
+        shoulders.position.y = 2.18;
+        const armLeft = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.17, 1.15, 5), terracotta);
+        armLeft.position.set(-0.82, 1.6, 0.05);
+        armLeft.rotation.z = 0.16;
+        const armRight = armLeft.clone();
+        armRight.position.x = 0.82;
+        armRight.rotation.z = -0.16;
+        const hat = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.46, 0.34, 7), armor);
+        hat.position.y = 3.24;
+
+        group.add(body, head, shoulders, armLeft, armRight, hat);
+        group.position.set(x, 0, z);
+        group.rotation.y = (Math.random() - 0.5) * 0.42;
+        group.scale.setScalar(scale);
+        scene.add(group);
+        if (officer) {
+          const plume = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.7, 5), terracotta);
+          plume.position.y = 3.6;
+          group.add(plume);
+        }
+      }
+
+      for (let row = 0; row < 6; row++) {
+        for (let col = 0; col < 8; col++) {
+          const x = -14 + col * 4 + (row % 2 ? 0.7 : 0);
+          const z = 4 - row * 3.7;
+          warrior(x, z, 0.92 + Math.random() * 0.16, row === 0 && col % 3 === 0);
+        }
+      }
+
+      // 坑道顶梁
+      const beamMat = new THREE.MeshStandardMaterial({ color: 0x1a110a, roughness: 1 });
+      for (let i = 0; i < 4; i++) {
+        const beam = new THREE.Mesh(new THREE.BoxGeometry(84, 0.9, 1.1), beamMat);
+        beam.position.set(0, 11, -24 + i * 10);
+        scene.add(beam);
+      }
+
+      const lightA = new THREE.PointLight(0xffb066, 1.4, 100, 1.5);
+      lightA.position.set(-22, 14, -4);
+      scene.add(lightA);
+      const lightB = new THREE.PointLight(0xffa85a, 1.1, 90, 1.5);
+      lightB.position.set(24, 13, -14);
+      scene.add(lightB);
+
+      addDust(world, { count: 220, radius: 70, height: 16, color: 0xffc98a, size: 0.16 });
+
+      world.start();
+      attachSkyRoam('terracotta-army');
+    </script>
+  </body>
+</html>

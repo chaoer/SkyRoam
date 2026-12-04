@@ -1,0 +1,10 @@
+{
+  "version": 6,
+  "radius": 1.004,
+  "polygons": 127,
+  "skipped": 0,
+  "vertexCount": 39816,
+  "triangleCount": 13272,
+  "coastSegments": 5763,
+  "uvCount": 39816
+}
