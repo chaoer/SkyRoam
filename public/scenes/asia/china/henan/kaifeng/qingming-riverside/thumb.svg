@@ -1,122 +1,95 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="清明上河·汴河">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="清明上河·汴河长卷">
   <defs>
-    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#141c22"/>
-      <stop offset="0.42" stop-color="#2b3a3e"/>
-      <stop offset="0.62" stop-color="#6d6a5c"/>
-      <stop offset="0.72" stop-color="#c2a882"/>
-      <stop offset="1" stop-color="#201c18"/>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#efe6d0"/>
+      <stop offset="0.6" stop-color="#e7dcc3"/>
+      <stop offset="1" stop-color="#dccdaa"/>
     </linearGradient>
     <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#5f6d68"/>
-      <stop offset="0.5" stop-color="#31413e"/>
-      <stop offset="1" stop-color="#12181a"/>
+      <stop offset="0" stop-color="#c9d4c9"/>
+      <stop offset="1" stop-color="#aebfb8"/>
     </linearGradient>
-    <radialGradient id="glow" cx="0.68" cy="0.42" r="0.4">
-      <stop offset="0" stop-color="#ffd9a0" stop-opacity="0.55"/>
-      <stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="bridge" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#2a211a"/>
-      <stop offset="1" stop-color="#15110d"/>
+    <linearGradient id="roof" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5c6668"/>
+      <stop offset="1" stop-color="#3c4547"/>
     </linearGradient>
-    <linearGradient id="roof" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#1a1713"/>
-      <stop offset="1" stop-color="#312a21"/>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8d9a8c" stop-opacity="0.28"/>
+      <stop offset="0.45" stop-color="#b9c1ae" stop-opacity="0.1"/>
+      <stop offset="1" stop-color="#8d9a8c" stop-opacity="0.22"/>
     </linearGradient>
   </defs>
 
-  <rect width="320" height="200" fill="url(#sky)"/>
-  <rect width="320" height="200" fill="url(#glow)"/>
+  <rect width="320" height="200" fill="url(#paper)"/>
+  <rect x="10" y="10" width="300" height="180" fill="none" stroke="#7c6a4c" stroke-opacity="0.4" stroke-width="1"/>
+  <rect x="16" y="16" width="288" height="168" fill="none" stroke="#7c6a4c" stroke-opacity="0.18" stroke-width="1"/>
 
-  <!-- 远山与城郭 -->
-  <path d="M0 116 L34 100 L58 108 L86 94 L112 106 L140 98 L168 108 L198 96 L232 106 L262 98 L292 108 L320 100 L320 130 L0 130 Z"
-        fill="#243029" opacity="0.85"/>
-  <path d="M196 104 L210 88 L224 104 Z" fill="#1b241f" opacity="0.9"/>
-  <g fill="#20261f">
-    <rect x="30" y="96" width="4" height="14"/>
-    <rect x="40" y="92" width="3" height="18"/>
-    <rect x="276" y="94" width="4" height="14"/>
+  <!-- 远岸与水面 -->
+  <path d="M16 96 L70 88 L120 94 L180 86 L240 94 L304 88 L304 108 L16 108 Z" fill="#9aa882" opacity="0.55"/>
+  <rect x="16" y="104" width="288" height="30" fill="url(#water)"/>
+  <g stroke="#7f918a" stroke-opacity="0.35" stroke-width="1">
+    <path d="M30 118 Q80 116 130 118" fill="none"/>
+    <path d="M180 124 Q230 122 286 124" fill="none"/>
+    <path d="M60 130 Q110 128 160 130" fill="none"/>
   </g>
 
-  <!-- 河岸与街市 -->
-  <rect x="0" y="124" width="320" height="18" fill="#241f19"/>
-  <g fill="url(#roof)">
-    <path d="M0 126 L16 116 L34 126 Z"/>
-    <path d="M22 128 L40 117 L58 128 Z"/>
-    <path d="M252 128 L270 116 L290 128 Z"/>
-    <path d="M282 127 L300 117 L320 127 Z"/>
+  <!-- 虹桥 -->
+  <path d="M52 132 Q120 82 160 80 Q200 82 268 132 L268 136 Q200 90 160 88 Q120 90 52 136 Z" fill="#6b5439"/>
+  <path d="M58 132 Q120 92 160 90 Q200 92 262 132" fill="none" stroke="#3f3021" stroke-width="2.4"/>
+  <path d="M60 128 Q120 88 160 86 Q200 88 260 128" fill="none" stroke="#4a3a28" stroke-width="1.4"/>
+  <g stroke="#4a3a28" stroke-width="1.2" opacity="0.85">
+    <line x1="76" y1="128" x2="100" y2="104"/>
+    <line x1="96" y1="133" x2="124" y2="98"/>
+    <line x1="124" y1="136" x2="146" y2="94"/>
+    <line x1="174" y1="136" x2="196" y2="94"/>
+    <line x1="200" y1="132" x2="226" y2="100"/>
+    <line x1="226" y1="128" x2="248" y2="108"/>
   </g>
-  <g stroke="#c9a15e" stroke-width="1.4" opacity="0.8">
-    <line x1="10" y1="121" x2="10" y2="126"/>
-    <line x1="29" y1="122" x2="29" y2="127"/>
-    <line x1="294" y1="122" x2="294" y2="127"/>
+  <g stroke="#3a2c1f" stroke-width="1.2">
+    <line x1="86" y1="114" x2="86" y2="126"/>
+    <line x1="130" y1="94" x2="130" y2="106"/>
+    <line x1="160" y1="80" x2="160" y2="92"/>
+    <line x1="190" y1="94" x2="190" y2="106"/>
+    <line x1="236" y1="114" x2="236" y2="126"/>
   </g>
-
-  <!-- 河面 -->
-  <rect y="142" width="320" height="58" fill="url(#water)"/>
-  <path d="M0 146 Q80 140 160 145 T320 143" fill="none" stroke="#9db0a6" stroke-width="1" opacity="0.28"/>
-
-  <!-- 虹桥：无柱编木拱 -->
-  <path d="M28 144 Q74 96 160 94 Q246 96 292 144 L292 150 Q246 104 160 102 Q74 104 28 150 Z" fill="url(#bridge)"/>
-  <path d="M34 143 Q78 104 160 102 Q242 104 286 143" fill="none" stroke="#4a3a29" stroke-width="3"/>
-  <path d="M40 141 Q84 112 160 110 Q236 112 280 141" fill="none" stroke="#3a2d21" stroke-width="2"/>
-  <!-- 编木交叉 -->
-  <g stroke="#4a3a29" stroke-width="1.2" opacity="0.85">
-    <line x1="52" y1="139" x2="90" y2="112"/>
-    <line x1="74" y1="146" x2="108" y2="107"/>
-    <line x1="104" y1="149" x2="130" y2="102"/>
-    <line x1="134" y1="150" x2="158" y2="101"/>
-    <line x1="164" y1="150" x2="188" y2="101"/>
-    <line x1="194" y1="149" x2="222" y2="104"/>
-    <line x1="222" y1="146" x2="252" y2="110"/>
-    <line x1="246" y1="141" x2="272" y2="118"/>
-  </g>
-  <!-- 桥面与栏杆 -->
-  <path d="M26 148 Q74 100 160 98 Q246 100 294 148" fill="none" stroke="#6b5439" stroke-width="4"/>
-  <path d="M30 138 Q76 92 160 90 Q244 92 290 138" fill="none" stroke="#3a2c1f" stroke-width="2.4"/>
-  <g stroke="#2b2118" stroke-width="1.4">
-    <line x1="60" y1="128" x2="60" y2="140"/>
-    <line x1="98" y1="111" x2="98" y2="124"/>
-    <line x1="160" y1="90" x2="160" y2="104"/>
-    <line x1="222" y1="111" x2="222" y2="124"/>
-    <line x1="260" y1="128" x2="260" y2="140"/>
+  <g fill="#3d362c">
+    <circle cx="118" cy="102" r="1.7"/>
+    <circle cx="146" cy="90" r="1.7"/>
+    <circle cx="176" cy="90" r="1.7"/>
+    <circle cx="206" cy="102" r="1.7"/>
   </g>
 
   <!-- 桥下漕船 -->
-  <g transform="translate(146 141)">
-    <path d="M-26 0 Q-20 8 0 8 Q20 8 26 0 Q20 12 0 12 Q-20 12 -26 0 Z" fill="#171310"/>
-    <path d="M-16 2 Q-16 -8 0 -8 Q16 -8 16 2 Z" fill="#3d3226"/>
-    <rect x="-15" y="-3" width="30" height="2" fill="#241d16"/>
-    <rect x="4" y="-14" width="1.4" height="12" fill="#2a231b"/>
-    <circle cx="-9" cy="-6" r="4" fill="#2a231b"/>
-  </g>
+  <path d="M136 133 Q146 142 166 142 Q186 142 196 133 Q186 147 166 147 Q146 147 136 133 Z" fill="#4a3a28"/>
+  <path d="M148 134 Q148 124 166 124 Q184 124 184 134 Z" fill="#b09a72" stroke="#5a4731" stroke-width="0.8"/>
+  <line x1="166" y1="124" x2="160" y2="112" stroke="#5a4731" stroke-width="1.4"/>
 
-  <!-- 桥头灯火 -->
+  <!-- 岸上屋舍 -->
   <g>
-    <circle cx="42" cy="118" r="7" fill="#ffb45e" opacity="0.22"/>
-    <circle cx="42" cy="118" r="2.4" fill="#ffcf8a"/>
-    <circle cx="278" cy="118" r="7" fill="#ffb45e" opacity="0.2"/>
-    <circle cx="278" cy="118" r="2.4" fill="#ffcf8a"/>
+    <path d="M16 148 L56 128 L96 148 Z" fill="url(#roof)"/>
+    <rect x="24" y="146" width="64" height="30" fill="#e4d8bc" stroke="#8a7a5c" stroke-width="0.6"/>
+    <rect x="46" y="158" width="18" height="18" fill="#3d352a"/>
+    <path d="M216 150 L252 132 L288 150 Z" fill="url(#roof)"/>
+    <rect x="222" y="148" width="60" height="28" fill="#e4d8bc" stroke="#8a7a5c" stroke-width="0.6"/>
+    <rect x="244" y="158" width="16" height="18" fill="#3d352a"/>
   </g>
 
-  <!-- 水面倒影 -->
-  <g opacity="0.32">
-    <path d="M60 152 Q92 150 124 153" stroke="#d8c39c" stroke-width="1.2" fill="none"/>
-    <path d="M188 156 Q220 158 252 155" stroke="#d8c39c" stroke-width="1.2" fill="none"/>
-    <path d="M130 162 Q160 164 190 161" stroke="#9fb0a5" stroke-width="1" fill="none"/>
-    <path d="M40 172 Q80 174 120 171" stroke="#9fb0a5" stroke-width="0.9" fill="none"/>
-    <path d="M206 176 Q244 178 282 175" stroke="#9fb0a5" stroke-width="0.9" fill="none"/>
+  <!-- 柳与灯 -->
+  <g stroke="#708049" stroke-width="1.1" fill="none" opacity="0.85">
+    <path d="M284 16 Q292 46 286 82"/>
+    <path d="M296 20 Q302 48 298 78"/>
+    <path d="M26 18 Q32 44 28 70"/>
   </g>
+  <circle cx="110" cy="126" r="4" fill="#d8844a" opacity="0.75"/>
+  <circle cx="222" cy="126" r="4" fill="#d8844a" opacity="0.75"/>
 
-  <!-- 前景柳枝 -->
-  <g fill="none" stroke="#12140f" stroke-width="1.6" opacity="0.9">
-    <path d="M8 0 Q16 34 10 66 Q6 92 14 118"/>
-    <path d="M20 0 Q26 30 22 58 Q18 84 26 106"/>
-    <path d="M34 4 Q38 30 34 54"/>
+  <!-- 题款与印 -->
+  <g fill="#3a3226" opacity="0.8">
+    <text x="286" y="46" font-family="Noto Serif CJK SC, Songti SC, serif" font-size="13" writing-mode="vertical-rl" letter-spacing="2">汴河春晓</text>
+    <text x="266" y="66" font-family="Noto Serif CJK SC, Songti SC, serif" font-size="7.5" writing-mode="vertical-rl" letter-spacing="1.4" opacity="0.7">柳色低笼汴水岸</text>
   </g>
-  <g fill="#1a2015" opacity="0.7">
-    <circle cx="10" cy="34" r="1.6"/><circle cx="14" cy="48" r="1.4"/><circle cx="8" cy="60" r="1.5"/>
-    <circle cx="24" cy="26" r="1.4"/><circle cx="20" cy="42" r="1.5"/><circle cx="26" cy="58" r="1.3"/>
-  </g>
+  <rect x="286" y="62" width="15" height="15" fill="#a8462f"/>
+  <text x="293.5" y="72.4" font-family="Noto Serif CJK SC, Songti SC, serif" font-size="9" fill="#f4e9d2" text-anchor="middle">汴</text>
+
+  <rect x="16" y="16" width="288" height="168" fill="url(#fade)" pointer-events="none"/>
 </svg>

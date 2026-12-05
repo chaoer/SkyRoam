@@ -65,7 +65,7 @@ SkyRoam/
 
 ## 支持的景点
 
-当前收录 8 个接入场景：西湖与黄鹤楼为可交互 WebGL 数字孪生场景；苏州博物馆·片石假山、莫高窟·藻井星河、清明上河·汴京与清明上河·汴河为程序化生成的 WebGL 漫游场景；清明上河图·武汉与千里江山图为 p5.js 程序绘制的交互长卷，打开即自动逐道工序绘制，也可拖动进度条回看任意工序。覆盖 `亚洲 > 中国 > 省 > 市` 索引。
+当前收录 8 个接入场景：西湖与黄鹤楼为可交互 WebGL 数字孪生场景；苏州博物馆·片石假山、莫高窟·藻井星河与清明上河·汴京为程序化生成的 WebGL 漫游场景；清明上河·汴河为手卷式入口，点「穿越」在新标签页打开原作者的公开体验；清明上河图·武汉与千里江山图为 p5.js 程序绘制的交互长卷，打开即自动逐道工序绘制，也可拖动进度条回看任意工序。覆盖 `亚洲 > 中国 > 省 > 市` 索引。
 
 | 景点 | id | 地区（洲/国/省/市） | 类型 | 入口 | 来源 / 作者 | 许可 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -76,7 +76,7 @@ SkyRoam/
 | 苏州博物馆·片石假山 | `suzhou-museum` | 亚洲 / 中国 / 江苏省 / 苏州市 / 姑苏区 | WebGL | `scenes/asia/china/jiangsu/suzhou/suzhou-museum/index.html` | 场景提供者 / chaoer | CC-BY-4.0 |
 | 莫高窟·藻井星河 | `mogaoku` | 亚洲 / 中国 / 甘肃省 / 酒泉市 / 敦煌市 | WebGL | `scenes/asia/china/gansu/jiuquan/mogaoku/index.html` | 场景提供者 / chaoer | CC-BY-4.0 |
 | 清明上河·汴京 | `qingming-bianjing` | 亚洲 / 中国 / 河南省 / 开封市 / 龙亭区 | WebGL | `scenes/asia/china/henan/kaifeng/qingming-bianjing/index.html` | SilentFleetKK（经授权收录） | 未声明 |
-| 清明上河·汴河 | `qingming-riverside` | 亚洲 / 中国 / 河南省 / 开封市 / 鼓楼区 | WebGL | `scenes/asia/china/henan/kaifeng/qingming-riverside/index.html` | 场景提供者 / chaoer | CC-BY-4.0 |
+| 清明上河·汴河 | `qingming-riverside` | 亚洲 / 中国 / 河南省 / 开封市 / 鼓楼区 | HTML | `scenes/asia/china/henan/kaifeng/qingming-riverside/index.html` | 场景提供者 / chaoer | CC-BY-4.0 |
 
 > 八个接入场景均为风格化数字孪生/演绎，并非对真实景点或原作的精确复原。清明上河图·武汉与千里江山图为程序生成的长卷，已移除原页的 WebM 录制功能，仅保留自动播放、镜头展卷与工序回看。苏州博物馆·片石假山、莫高窟·藻井星河与清明上河·汴河由场景提供者 chaoer 提供；清明上河·汴京为经授权收录的第三方作品。
 >
@@ -89,7 +89,7 @@ SkyRoam/
 - 清明上河图·武汉、千里江山图：取自 [ALIGN 项目](https://github.com/wanshuiyin/ALIGN-Agentic-Loop-Image-GeneratioN) 的 `examples/qingming-wuhan` 与 `examples/qianli-process`（MIT，作者 Yang Ruofeng）；p5.js 1.9.4（LGPL-2.1）已本地 vendor 到各自场景目录；Ma Shan Zheng 笔触字体已按实际用字切分为本地 woff2 子集（`scenes/_shared/vendor/msz/`，SIL OFL-1.1），运行时无外部请求；页面打开即自动播放，原页的 WebM 录制功能已删除。
 - 苏州博物馆·片石假山、莫高窟·藻井星河：由场景提供者 chaoer 提供（CC-BY-4.0）；原页经 jsDelivr 引入的 three.js 0.160.0（MIT）已本地化到 `scenes/_shared/vendor/three-0.160/`，运行时无外部请求。
 - 清明上河·汴京：取自 [SilentFleetKK/qingming-bianjing](https://github.com/SilentFleetKK/qingming-bianjing) 的 `opus-5.5/qingming-bianjing.html`（作者未声明许可证，经项目方授权收录）；three.js 0.160.0 与字体随页面本地 vendor，运行时无外部请求；已移除页面内的分享卡片、canonical 外链、站外社交元信息与截图保存按钮。
-- 清明上河·汴河：原创重写场景，仅沿用「汴河沿河街市」这一主题概念，未使用 xianxie6/qingming-riverside 的代码或素材；几何、贴图与动画全部程序化生成（CC-BY-4.0）。
+- 清明上河·汴河：本场景仅为一页手卷式入口，点「穿越」在新标签页打开 [xianxie6/qingming-riverside](https://xianxie6.github.io/qingming-riverside/) 的公开演示；未复制、修改或再分发其任何代码与素材，页面与文案为本项目原创（CC-BY-4.0）。该仓库 LICENSE 明确暂未授予复制、修改、再分发许可，本场景不作商业用途；如原作者有异议将立即移除。后续持续跟踪该仓库的许可证变化，若获得授权可再评估更深度的接入方式。
 - 3DGS 实景：契约已支持（`type: "3dgs"`），首版不内置 splat 渲染器；接入方在场景文件夹内自带承载页与渲染库，或外链资源（见 `docs/SCENE_GUIDE.md`）。
 - 视频 / 交互网页：同样以 `index.html` 承载，契约见接入指南。
 - 全球地理底图：Natural Earth 110m `land` 与 `admin_0_countries`，公共领域（Public Domain），用于大陆几何、世界其他国界与国家级遮罩。

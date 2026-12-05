@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-05T05:09:23.399Z",
+  "generatedAt": "2026-12-05T08:45:06.827Z",
   "scenes": [
     {
       "schemaVersion": 1,
@@ -437,9 +437,10 @@
       "aliases": [
         "汴河",
         "虹桥",
-        "清明上河图"
+        "清明上河图",
+        "汴河长卷"
       ],
-      "type": "webgl",
+      "type": "html",
       "coords": {
         "lat": 34.802,
         "lon": 114.313,
@@ -472,13 +473,13 @@
       "embed": null,
       "thumbnail": "thumb.svg",
       "desc": {
-        "zh": "北宋汴河两岸的沿河街市：可沿河行走、入座饮茶、乘船穿过无柱虹桥，切换白昼/月夜与时雨，并可在桥畔看漕船放倒人字桅过桥，把当前视角留成一幅水墨画稿。"
+        "zh": "一页手卷式入口：点「穿越」在新标签页打开原作者 xianxie6 的《清明上河》公开体验；本页不复制其代码与素材，仅作引用与导览。"
       },
       "tags": [
+        "长卷",
         "汴河",
-        "虹桥",
-        "北宋",
-        "三维"
+        "汴京",
+        "入口"
       ],
       "license": {
         "code": "CC-BY-4.0",
@@ -491,15 +492,15 @@
           "name": "chaoer"
         },
         {
-          "role": "runtime",
-          "name": "three.js 0.160.0 (MIT)"
+          "role": "source",
+          "name": "xianxie6/qingming-riverside（外部链接，未复制）"
         }
       ],
       "generator": {
         "kind": "agent"
       },
       "assets": {
-        "format": "webgl",
+        "format": "html",
         "bytes": 0,
         "baseUrl": null
       },
@@ -510,11 +511,15 @@
       "searchKeys": [
         "alongtheriverbianhe",
         "asia",
-        "beisong",
         "bh",
+        "bhcj",
         "bianhe",
-        "bs",
+        "bianhechangjuan",
+        "bianjing",
+        "bj",
+        "changjuan",
         "china",
+        "cj",
         "gl",
         "glq",
         "gulou",
@@ -535,24 +540,26 @@
         "qmsh",
         "qmsht",
         "qmsh·bh",
-        "sanwei",
-        "sw",
+        "rk",
+        "rukou",
         "yazhou",
         "yz",
         "zg",
         "zhongguo",
-        "三维",
         "中国",
         "亚洲",
-        "北宋",
+        "入口",
         "开封",
         "开封市",
+        "汴京",
         "汴河",
+        "汴河长卷",
         "河南",
         "河南省",
         "清明上河图",
         "清明上河汴河",
         "虹桥",
+        "长卷",
         "鼓楼",
         "鼓楼区"
       ]
@@ -1652,8 +1659,8 @@
   "stats": {
     "total": 8,
     "byType": {
-      "html": 2,
-      "webgl": 6
+      "html": 3,
+      "webgl": 5
     }
   }
 }

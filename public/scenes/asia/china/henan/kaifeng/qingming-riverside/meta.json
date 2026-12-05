@@ -2,19 +2,22 @@
   "schemaVersion": 1,
   "id": "qingming-riverside",
   "name": { "zh": "清明上河·汴河", "en": "Along the River · Bianhe", "pinyin": ["qingming", "bianhe"], "initials": ["qmsh", "bh"] },
-  "aliases": ["汴河", "虹桥", "清明上河图"],
-  "type": "webgl",
+  "aliases": ["汴河", "虹桥", "清明上河图", "汴河长卷"],
+  "type": "html",
   "coords": { "lat": 34.802, "lon": 114.313, "viewZoom": 1.25 },
   "admin": { "continent": "asia", "countryISO": "CN", "province": "河南省", "city": "开封市", "county": "鼓楼区" },
   "adminNames": { "zh": ["亚洲", "中国", "河南省", "开封市", "鼓楼区"], "en": ["Asia", "China", "Henan", "Kaifeng", "Gulou"] },
   "entry": "index.html",
   "embed": null,
   "thumbnail": "thumb.svg",
-  "desc": { "zh": "北宋汴河两岸的沿河街市：可沿河行走、入座饮茶、乘船穿过无柱虹桥，切换白昼/月夜与时雨，并可在桥畔看漕船放倒人字桅过桥，把当前视角留成一幅水墨画稿。" },
-  "tags": ["汴河", "虹桥", "北宋", "三维"],
+  "desc": { "zh": "一页手卷式入口：点「穿越」在新标签页打开原作者 xianxie6 的《清明上河》公开体验；本页不复制其代码与素材，仅作引用与导览。" },
+  "tags": ["长卷", "汴河", "汴京", "入口"],
   "license": { "code": "CC-BY-4.0", "attribution": "chaoer", "sourceUrl": null },
-  "credits": [{ "role": "author", "name": "chaoer" }, { "role": "runtime", "name": "three.js 0.160.0 (MIT)" }],
+  "credits": [
+    { "role": "author", "name": "chaoer" },
+    { "role": "source", "name": "xianxie6/qingming-riverside（外部链接，未复制）" }
+  ],
   "generator": { "kind": "agent" },
-  "assets": { "format": "webgl", "bytes": 0, "baseUrl": null },
+  "assets": { "format": "html", "bytes": 0, "baseUrl": null },
   "status": "live"
 }

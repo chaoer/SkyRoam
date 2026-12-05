@@ -4,272 +4,215 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>清明上河 · 汴河</title>
+<meta name="description" content="清明上河 · 汴河：一页手卷入口，点「穿越」在新标签页打开原作者的公开体验。">
 <style>
   :root{
-    --ink:#141210;
-    --paper:#f2ece0;
-    --line:rgba(242,236,224,.24);
-    --line-strong:rgba(242,236,224,.62);
-    --silk:#e6d7bb;
-    --seal:#b4533c;
-    --serif:"Noto Serif CJK SC","Source Han Serif SC","Songti SC","STSong","Noto Serif SC",serif;
+    --paper:#efe6d2; --paper-2:#e6dcc4; --ink:#241f1a; --ink-2:rgba(36,31,26,.62);
+    --ink-3:rgba(36,31,26,.42); --cinnabar:#a3412d; --line:rgba(36,31,26,.18);
+    --serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;
   }
   *{box-sizing:border-box}
-  html,body{margin:0;height:100%;background:#0d0c0a;overflow:hidden;
-    font-family:var(--serif);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;}
-  canvas{display:block;touch-action:none}
-  #app{position:fixed;inset:0}
-  #app canvas{width:100%!important;height:100%!important;cursor:grab;
-    filter:saturate(.86) contrast(1.04);}
-  #app canvas:active{cursor:grabbing}
-
-  /* 绢本与画框质感 */
-  .silk{position:fixed;inset:0;pointer-events:none;z-index:3;mix-blend-mode:multiply;
-    background:
-      radial-gradient(120% 92% at 50% 42%, rgba(255,244,222,0) 44%, rgba(196,172,132,.30) 100%),
-      linear-gradient(180deg, rgba(222,202,166,.16) 0%, rgba(222,202,166,.02) 26%,
-                              rgba(214,192,152,.08) 72%, rgba(198,174,136,.22) 100%);}
-  .grain{position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.045;mix-blend-mode:overlay;
-    background-image:radial-gradient(rgba(255,255,255,.55) .6px, transparent .7px);
-    background-size:2.5px 2.5px;}
-  .vig{position:fixed;inset:0;pointer-events:none;z-index:4;
-    background:radial-gradient(ellipse at 50% 48%, rgba(0,0,0,0) 52%, rgba(8,7,6,.36) 100%);}
-  .edge{position:fixed;left:0;right:0;height:1px;background:rgba(242,236,224,.12);z-index:6;pointer-events:none}
-  .edge.top{top:8px}
-  .edge.bot{bottom:8px}
-  #fade{position:fixed;inset:0;background:#0b0a08;opacity:0;pointer-events:none;z-index:30;transition:opacity .38s ease}
-  #fade.on{opacity:1}
-
-  /* 界面 */
-  #hud{position:fixed;inset:0;z-index:10;pointer-events:none;color:var(--paper)}
-  #hud button{pointer-events:auto}
-
-  .brand{position:absolute;left:32px;top:28px;display:flex;gap:14px;align-items:flex-start;
-    text-shadow:0 1px 20px rgba(0,0,0,.45)}
-  .vtitle{writing-mode:vertical-rl;letter-spacing:.42em;font-size:21px;line-height:1.7;color:var(--paper)}
-  .vsub{margin-top:4px;font-size:9.5px;letter-spacing:.3em;line-height:2.1;color:rgba(242,236,224,.62)}
-  .vsub b{display:block;font-weight:400;font-size:11px;letter-spacing:.36em;color:rgba(242,236,224,.92);margin-bottom:8px}
-  .vsub em{display:block;margin-top:3px;font-style:normal;letter-spacing:.18em;font-size:8.5px;color:rgba(242,236,224,.42)}
-
-  .topright{position:absolute;right:30px;top:26px;display:flex;flex-direction:column;align-items:flex-end;gap:14px}
-  .clock{text-align:right;font-size:11px;letter-spacing:.24em;
-    color:rgba(242,236,224,.78);text-shadow:0 1px 16px rgba(0,0,0,.5);line-height:2}
-  .clock small{display:block;font-size:9px;letter-spacing:.2em;color:rgba(242,236,224,.4)}
-  .visits{display:flex;align-items:baseline;gap:8px;font-size:9.5px;letter-spacing:.26em;
-    color:rgba(242,236,224,.5);text-shadow:0 1px 12px rgba(0,0,0,.5)}
-  .visits b{font-weight:400;font-size:12px;letter-spacing:.12em;color:rgba(242,236,224,.85);
-    font-variant-numeric:tabular-nums}
-
-  .hint{position:absolute;left:32px;bottom:92px;font-size:10.5px;letter-spacing:.18em;line-height:2.1;
-    color:rgba(242,236,224,.56);text-shadow:0 1px 12px rgba(0,0,0,.5)}
-  .hint kbd{font-family:inherit;border:1px solid var(--line);border-radius:2px;padding:0 5px;margin:0 2px;
-    font-size:9.5px;letter-spacing:.1em;color:rgba(242,236,224,.8)}
-
-  /* 底栏：手卷式极简控制条 */
-  #bar{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);display:flex;align-items:center;
-    gap:2px;padding:7px 8px 6px;border-top:1px solid var(--line);
-    background:rgba(12,10,8,.42);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
-    pointer-events:auto}
-  #bar button{background:none;border:1px solid transparent;color:rgba(242,236,224,.82);
-    font-family:inherit;font-size:11px;letter-spacing:.22em;padding:7px 11px;border-radius:2px;
-    cursor:pointer;transition:color .3s,border-color .3s,background .3s,opacity .3s;white-space:nowrap}
-  #bar button:hover{color:#fff;border-color:var(--line)}
-  #bar button.on{color:#fff;border-color:rgba(242,236,224,.5);background:rgba(242,236,224,.1)}
-  #bar button.dim{opacity:.4}
-  #bar button.seal{color:#e3b096;border-color:rgba(180,83,60,.4);letter-spacing:.24em}
-  #bar button.seal:hover{border-color:rgba(214,120,92,.8);color:#ffd9c6}
-  #bar i.dot{width:3px;height:3px;border-radius:50%;background:rgba(242,236,224,.22);display:block;margin:0 3px}
-
-  #prompt{position:absolute;left:50%;bottom:84px;transform:translateX(-50%);font-size:12px;letter-spacing:.3em;
-    color:rgba(242,236,224,.9);text-shadow:0 1px 16px rgba(0,0,0,.65);opacity:0;transition:opacity .5s;
-    white-space:nowrap;pointer-events:none}
-  #prompt.on{opacity:1}
-  #prompt::before,#prompt::after{content:"";display:inline-block;width:26px;height:1px;background:var(--line);
-    vertical-align:middle;margin:0 12px}
-  #toast{position:absolute;left:50%;bottom:126px;transform:translateX(-50%);font-size:11.5px;letter-spacing:.24em;
-    color:rgba(242,236,224,.9);background:rgba(12,10,8,.55);border:1px solid var(--line);padding:9px 16px;
-    border-radius:2px;opacity:0;transition:opacity .4s;pointer-events:none;white-space:nowrap;
-    backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
-  #toast.on{opacity:1}
-
-  /* 茶肆卡片 */
-  #teaCard{position:absolute;right:30px;bottom:104px;max-width:min(400px,58vw);
-    padding:15px 30px 13px;border:1px solid rgba(242,236,224,.2);background:rgba(18,15,12,.5);
-    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
-    opacity:0;transition:opacity .8s;text-align:center;color:var(--paper);pointer-events:none}
-  #teaCard.on{opacity:1}
-  #teaCard b{font-weight:400;font-size:14px;letter-spacing:.5em;display:block;margin-bottom:7px;color:#f6efe0}
-  #teaCard p{margin:0;font-size:11.5px;line-height:2;letter-spacing:.22em;color:rgba(242,236,224,.8)}
-  #teaCard small{display:block;margin-top:9px;font-size:9px;opacity:.55;letter-spacing:.26em}
-  #teaCard button{pointer-events:auto;margin-top:11px;background:none;border:1px solid rgba(242,236,224,.3);
-    color:rgba(242,236,224,.8);font-family:inherit;font-size:9.5px;letter-spacing:.3em;padding:6px 14px 6px 17px;cursor:pointer}
-  #teaCard button:hover{border-color:rgba(242,236,224,.7);color:#fff}
-
-  /* 静观题诗 */
-  #poem{position:absolute;right:44px;top:46%;transform:translateY(-50%);writing-mode:vertical-rl;
-    letter-spacing:.36em;font-size:13px;line-height:2.1;color:rgba(244,238,226,.86);
-    text-shadow:0 1px 16px rgba(0,0,0,.65);opacity:0;transition:opacity 1.4s;pointer-events:none}
-  #poem.on{opacity:1}
-
-  #panHint{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);font-size:10px;letter-spacing:.32em;
-    color:rgba(242,236,224,.55);opacity:0;transition:opacity .8s;pointer-events:none}
-  #panHint.on{opacity:1}
-
-  /* 触摸摇杆 */
-  #stick{position:absolute;left:22px;bottom:96px;width:112px;height:112px;border-radius:50%;
-    border:1px solid rgba(242,236,224,.24);background:radial-gradient(circle,rgba(20,17,14,.26),rgba(20,17,14,.08));
-    display:none;pointer-events:auto;touch-action:none}
-  #knob{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;
-    border:1px solid rgba(242,236,224,.46);background:rgba(242,236,224,.1);transition:transform .08s linear}
-  body.touch #stick{display:block}
-  body.touch .hint{display:none}
-  body.touch #prompt{bottom:196px}
-  body.touch #toast{bottom:238px}
-  body.touch #teaCard{bottom:150px}
-
-  /* 画稿 */
-  #paint{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;
-    background:rgba(8,7,6,.94);opacity:0;pointer-events:none;transition:opacity .5s}
-  #paint.on{opacity:1;pointer-events:auto}
-  .paint-box{width:min(940px,94vw);max-height:94vh;display:flex;flex-direction:column;gap:10px;color:var(--paper)}
-  .paint-top{display:flex;align-items:center;justify-content:space-between;font-size:11px;letter-spacing:.36em;
-    color:rgba(242,236,224,.92)}
-  .paint-top button{background:none;border:1px solid var(--line);color:rgba(242,236,224,.8);
-    font:inherit;font-size:10px;letter-spacing:.24em;padding:7px 14px;cursor:pointer}
-  .paint-top button:hover{border-color:var(--line-strong);color:#fff}
-  .paint-img{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;
-    background:#e9dfc8;padding:9px;box-shadow:0 24px 70px rgba(0,0,0,.55)}
-  .paint-img img{max-width:100%;max-height:74vh;display:block}
-  .paint-bot{display:flex;align-items:center;gap:16px;font-size:9.5px;letter-spacing:.26em;color:rgba(242,236,224,.5)}
-  .paint-bot a{color:#e9c7a8;text-decoration:none;border-bottom:1px solid rgba(233,199,168,.35);padding-bottom:2px;
-    letter-spacing:.3em}
-  .paint-bot a:hover{color:#fff}
-  .paint-strip{display:flex;gap:8px;min-height:0}
-  .paint-strip button{width:74px;height:48px;padding:0;border:1px solid rgba(242,236,224,.25);
-    background-size:cover;background-position:center;cursor:pointer;opacity:.75;transition:opacity .3s,border-color .3s}
-  .paint-strip button:hover,.paint-strip button.on{opacity:1;border-color:rgba(242,236,224,.7)}
-
-  /* 载入 */
-  #loading{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;
-    background:#efe9dc;color:#2a2620;transition:opacity 1s ease;letter-spacing:.5em}
-  #loading.done{opacity:0;pointer-events:none}
-  #loading .zh{font-size:15px;letter-spacing:.9em;margin-left:.9em}
-  #loading .bar{width:120px;height:1px;background:rgba(42,38,32,.18);margin-top:22px;overflow:hidden}
-  #loading .bar i{display:block;height:1px;width:40%;background:#2a2620;animation:load 1.4s ease-in-out infinite}
-  @keyframes load{0%{transform:translateX(-100%)}100%{transform:translateX(320%)}}
-  #loading small{margin-top:16px;font-size:10px;letter-spacing:.3em;opacity:.45}
-
-  @media (max-width:760px){
-    .brand{left:14px;top:13px;gap:9px}
-    .vtitle{font-size:15px;letter-spacing:.3em}
-    .vsub{font-size:8px;letter-spacing:.2em;line-height:1.9;margin-top:1px}
-    .vsub b{font-size:9px;letter-spacing:.26em;margin-bottom:4px}
-    .vsub em{display:none}
-    .topright{right:14px;top:13px;gap:8px}
-    .clock{font-size:9px;letter-spacing:.16em}
-    .clock small{display:none}
-    .visits{font-size:8px;letter-spacing:.16em}
-    .visits b{font-size:10px}
-    #bar{left:8px;right:8px;transform:none;bottom:12px;justify-content:space-between;gap:0;
-      padding:6px 4px 5px}
-    #bar button{font-size:9.5px;letter-spacing:.1em;padding:8px 6px}
-    #bar i.dot{display:none}
-    #prompt{font-size:10px;letter-spacing:.16em;bottom:86px}
-    #prompt::before,#prompt::after{width:12px;margin:0 6px}
-    #toast{font-size:10px;bottom:118px;letter-spacing:.14em}
-    #teaCard{left:50%;right:auto;bottom:96px;transform:translateX(-50%);padding:12px 18px 10px;max-width:88vw}
-    #teaCard b{font-size:12px;letter-spacing:.4em}
-    #teaCard p{font-size:10.5px;letter-spacing:.12em;line-height:1.9}
-    #poem{right:16px;font-size:11px;letter-spacing:.24em}
-    #panHint{bottom:86px;font-size:9px;letter-spacing:.18em}
-    #stick{left:14px;bottom:92px;width:100px;height:100px}
-    .paint-box{width:94vw}
-    .paint-img img{max-height:68vh}
-    #loading .zh{font-size:13px;letter-spacing:.6em}
+  html,body{height:100%}
+  body{
+    margin:0; background:var(--paper); color:var(--ink); font-family:var(--serif);
+    display:grid; place-items:center; overflow:hidden;
   }
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.45;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' stitchTiles='stitch'/></filter><rect width='180' height='180' filter='url(%23n)' opacity='.5'/></svg>");
+    mix-blend-mode:multiply;
+  }
+  body::after{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+    background:radial-gradient(ellipse at 50% 46%, rgba(255,252,244,.55) 0%, rgba(239,230,210,0) 62%),
+               linear-gradient(180deg, rgba(120,96,62,.06) 0%, rgba(120,96,62,0) 18%, rgba(120,96,62,0) 82%, rgba(120,96,62,.07) 100%);
+  }
+  main{position:relative; z-index:1; width:min(920px,94vw); padding:clamp(18px,4vw,44px) 0; text-align:center}
+  .scroll{width:100%; height:auto; display:block; margin:0 auto clamp(6px,1.6vw,14px)}
+  h1{
+    margin:0; font-weight:400; letter-spacing:.22em; text-indent:.22em;
+    font-size:clamp(34px,6.2vw,66px); line-height:1.1;
+  }
+  .sub{
+    margin:14px 0 clamp(22px,4vw,40px); color:var(--ink-2);
+    font-size:clamp(12px,1.7vw,15px); letter-spacing:.34em; text-indent:.34em;
+  }
+  .cross{
+    display:inline-flex; align-items:center; gap:18px;
+    padding:clamp(11px,1.8vw,16px) clamp(30px,5vw,54px);
+    border:1px solid var(--ink); border-radius:2px; color:var(--ink); text-decoration:none;
+    font-size:clamp(17px,2.3vw,23px); letter-spacing:.52em; text-indent:.52em;
+    transition:background .25s ease,color .25s ease,box-shadow .25s ease;
+    box-shadow:0 0 0 6px rgba(36,31,26,.03);
+  }
+  .cross:hover,.cross:focus-visible{ background:var(--ink); color:var(--paper); outline:none }
+  .cross span.arrow{ letter-spacing:0; text-indent:0; font-size:.8em; opacity:.65; transform:translateY(-1px) }
+  .note{
+    margin:clamp(26px,5vw,44px) auto 0; max-width:56ch;
+    color:var(--ink-3); font-size:clamp(11.5px,1.5vw,13px); line-height:2; letter-spacing:.05em;
+  }
+  .note a{ color:var(--cinnabar); text-decoration:none; border-bottom:1px solid rgba(163,65,45,.28) }
+  .note a:hover{ border-bottom-color:rgba(163,65,45,.7) }
+  .seal{
+    position:absolute; right:clamp(4px,2vw,20px); top:clamp(2px,1vw,10px);
+    width:clamp(30px,4vw,44px); height:clamp(30px,4vw,44px); border-radius:2px;
+    background:var(--cinnabar); color:#f6f1e4; font-size:clamp(11px,1.5vw,15px);
+    display:grid; place-items:center; letter-spacing:0; opacity:.92;
+    box-shadow:inset 0 0 0 2px rgba(246,241,228,.22);
+  }
+  @media (max-width:520px){
+    h1{letter-spacing:.14em} .sub{letter-spacing:.2em}
+    .cross{letter-spacing:.38em; text-indent:.38em}
+  }
+  @media (prefers-reduced-motion:reduce){ *{transition:none!important} }
 </style>
-<script type="importmap">
-{ "imports": {
-  "three": "../../../../../_shared/vendor/three-0.160/build/three.module.js",
-  "three/addons/": "../../../../../_shared/vendor/three-0.160/examples/jsm/"
-} }
-</script>
 </head>
 <body>
-<div id="app"></div>
-<div class="silk"></div>
-<div class="vig"></div>
-<div class="grain"></div>
-<div class="edge top"></div>
-<div class="edge bot"></div>
-<div id="fade"></div>
+<main>
+  <div class="seal" aria-hidden="true">汴</div>
 
-<div id="hud">
-  <div class="brand">
-    <div class="vtitle">清 明 上 河</div>
-    <div class="vsub"><b>汴 河 春 晓</b>北 宋 汴 京 · 沿 河 街 市<br>QINGMING SHANGHE<em>ALONG THE RIVER</em></div>
-  </div>
+  <svg class="scroll" viewBox="0 0 920 240" role="img" aria-label="汴河长卷：河面、虹桥、柳树、城门与漕船">
+    <defs>
+      <linearGradient id="river" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#9fb0a6" stop-opacity=".55"/>
+        <stop offset="1" stop-color="#c9c3ae" stop-opacity=".28"/>
+      </linearGradient>
+      <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#efe6d2" stop-opacity="0"/>
+        <stop offset="1" stop-color="#efe6d2" stop-opacity=".9"/>
+      </linearGradient>
+    </defs>
 
-  <div class="topright">
-    <div class="clock"><span id="timeLabel">辰 时 · 清 明</span><small>BIANHE RIVERSIDE</small></div>
-    <div class="visits"><span>入 画 人 次</span><b id="visitsN">1</b></div>
-  </div>
+    <!-- 远山 -->
+    <path d="M0 92 Q120 62 236 88 T470 84 T700 90 T920 82 V112 H0 Z" fill="#b9bda8" opacity=".35"/>
+    <!-- 河面 -->
+    <rect y="112" width="920" height="82" fill="url(#river)"/>
+    <path d="M0 112 H920" stroke="#6f7f75" stroke-width="1" opacity=".55"/>
+    <path d="M0 140 Q230 136 460 141 T920 138" fill="none" stroke="#8fa096" stroke-width=".8" opacity=".4"/>
+    <path d="M0 170 Q260 165 520 171 T920 168" fill="none" stroke="#8fa096" stroke-width=".7" opacity=".3"/>
 
-  <div class="hint">
-    <div><kbd>W A S D</kbd> 行走 &nbsp; <kbd>Shift</kbd> 快走 &nbsp; <kbd>拖拽</kbd> 环视 &nbsp; <kbd>E</kbd> 登船 / 入座 / 起身</div>
-    <div><kbd>R</kbd> 时雨 &nbsp; <kbd>N</kbd> 夜景 &nbsp; <kbd>P</kbd> 留画 &nbsp; <kbd>Esc</kbd> 返回</div>
-  </div>
+    <!-- 左岸柳树 -->
+    <g stroke="#5f7a55" stroke-width="1.5" fill="none" opacity=".85">
+      <path d="M92 118 C90 92 94 76 110 66"/>
+      <path d="M104 70 C118 62 130 66 136 74"/>
+      <path d="M104 78 C116 72 128 76 134 84"/>
+      <path d="M100 88 C112 82 124 86 128 94"/>
+      <g stroke-width=".7" opacity=".7">
+        <path d="M110 66 C106 94 108 112 104 124"/>
+        <path d="M118 70 C114 96 116 110 112 126"/>
+        <path d="M128 76 C124 98 126 112 122 128"/>
+        <path d="M136 80 C132 100 134 112 130 126"/>
+      </g>
+    </g>
+    <g stroke="#5f7a55" stroke-width="1.2" fill="none" opacity=".7">
+      <path d="M806 118 C804 96 808 82 820 74"/>
+      <path d="M814 80 C824 74 834 78 838 84"/>
+      <g stroke-width=".6" opacity=".75">
+        <path d="M820 74 C816 96 818 110 814 124"/>
+        <path d="M828 80 C824 100 826 112 822 126"/>
+        <path d="M836 86 C832 102 834 112 830 126"/>
+      </g>
+    </g>
 
-  <div id="prompt"></div>
-  <div id="toast"></div>
+    <!-- 虹桥：编木拱 -->
+    <g fill="none" stroke="#5b4433" stroke-width="1.6">
+      <path d="M300 154 Q460 64 620 154"/>
+      <path d="M312 154 Q460 78 608 154" stroke-width="1.1" opacity=".85"/>
+      <path d="M300 154 V166 M620 154 V166" stroke-width="2"/>
+    </g>
+    <g stroke="#6b5340" stroke-width=".9" opacity=".9">
+      <line x1="330" y1="140" x2="330" y2="166"/>
+      <line x1="360" y1="120" x2="360" y2="166"/>
+      <line x1="392" y1="100" x2="392" y2="166"/>
+      <line x1="428" y1="89" x2="428" y2="166"/>
+      <line x1="460" y1="86" x2="460" y2="166"/>
+      <line x1="492" y1="89" x2="492" y2="166"/>
+      <line x1="528" y1="100" x2="528" y2="166"/>
+      <line x1="560" y1="120" x2="560" y2="166"/>
+      <line x1="590" y1="140" x2="590" y2="166"/>
+    </g>
+    <!-- 桥面与栏杆 -->
+    <path d="M300 154 Q460 64 620 154" fill="none" stroke="#3f2f24" stroke-width="5" opacity=".9"/>
+    <path d="M306 138 Q460 52 614 138" fill="none" stroke="#3f2f24" stroke-width="1.4" opacity=".8"/>
+    <g stroke="#3f2f24" stroke-width="1" opacity=".75">
+      <line x1="318" y1="142" x2="318" y2="156"/>
+      <line x1="352" y1="122" x2="352" y2="140"/>
+      <line x1="400" y1="106" x2="400" y2="124"/>
+      <line x1="460" y1="100" x2="460" y2="118"/>
+      <line x1="520" y1="106" x2="520" y2="124"/>
+      <line x1="568" y1="122" x2="568" y2="140"/>
+      <line x1="602" y1="142" x2="602" y2="156"/>
+    </g>
 
-  <div id="teaCard"><b>雨 前 茶</b><p id="teaText">一盏雨前茶，半江春水绿。</p><small>且坐看船</small><button id="teaStand" type="button">起 身</button></div>
-  <div id="poem"><span id="poemText"></span></div>
-  <div id="panHint">全 景 · 移 步 换 景 · 点 按 退 出</div>
+    <!-- 漕船过桥 -->
+    <g fill="#4a3527">
+      <path d="M430 168 Q470 176 508 168 L502 182 Q470 187 436 182 Z"/>
+      <path d="M492 168 L498 144 L500 168 Z" opacity=".9"/>
+      <path d="M438 168 L434 150 L436 168 Z" opacity=".7"/>
+    </g>
+    <path d="M432 166 Q470 160 506 166" fill="none" stroke="#2f2118" stroke-width="1" opacity=".7"/>
+    <g fill="none" stroke="#3b2b1f" stroke-width=".7" opacity=".55">
+      <path d="M438 182 Q468 188 500 182"/>
+      <path d="M446 185 h8 M470 186 h10 M492 185 h6"/>
+    </g>
 
-  <nav id="bar">
-    <button id="btnPan" type="button">全 景</button>
-    <button id="btnNight" type="button">夜 景</button>
-    <button id="btnRain" type="button">时 雨</button>
-    <button id="btnBoat" type="button">乘 船</button>
-    <button id="btnPass" type="button">过 船</button>
-    <button id="btnPaint" class="seal" type="button">留 画</button>
-  </nav>
+    <!-- 右岸街屋 -->
+    <g fill="#6d665a" opacity=".85">
+      <path d="M640 118 L662 100 L684 118 Z"/>
+      <rect x="646" y="118" width="32" height="14"/>
+      <path d="M700 118 L720 102 L740 118 Z"/>
+      <rect x="706" y="118" width="28" height="14"/>
+    </g>
+    <g fill="#8b7f6a" opacity=".7">
+      <rect x="690" y="132" width="66" height="10"/>
+    </g>
+    <!-- 城门 -->
+    <g fill="#5d564b" opacity=".9">
+      <path d="M780 118 L810 92 L840 118 Z"/>
+      <rect x="784" y="118" width="52" height="34"/>
+      <path d="M804 152 V134 Q810 128 816 134 V152 Z" fill="#efe6d2" opacity=".55"/>
+      <rect x="794" y="104" width="32" height="4"/>
+    </g>
+    <!-- 远处塔 -->
+    <g fill="#7d7463" opacity=".55">
+      <path d="M566 112 L574 96 L582 112 Z"/>
+      <rect x="570" y="112" width="8" height="18"/>
+    </g>
 
-  <div id="stick"><div id="knob"></div></div>
-</div>
+    <!-- 雾脚 -->
+    <rect y="196" width="920" height="44" fill="url(#haze)"/>
+  </svg>
 
-<div id="paint">
-  <div class="paint-box">
-    <div class="paint-top"><span>汴 河 · 画 稿</span><button id="paintClose" type="button">收 起</button></div>
-    <div class="paint-img"><img id="paintImg" alt="汴河画稿"></div>
-    <div class="paint-bot">
-      <a id="paintSave" download="qingming-bianhe.png">存 下</a>
-      <span>墨色由当前所见生成 · 可回看画稿</span>
-    </div>
-    <div id="paintStrip" class="paint-strip"></div>
-  </div>
-</div>
+  <h1>清明上河 · 汴河</h1>
+  <p class="sub">北宋汴京 · 沿河街市 · 一卷入画</p>
 
-<div id="loading"><div class="zh">汴 河 春 晓</div><div class="bar"><i></i></div><small>清 明 上 河</small></div>
-<div id="diag" style="display:none"></div>
+  <a class="cross" href="https://xianxie6.github.io/qingming-riverside/" target="_blank" rel="noopener noreferrer">
+    穿&nbsp;越 <span class="arrow">↗</span>
+  </a>
+
+  <p class="note">
+    「穿越」将在新标签页打开原作者的公开体验
+    <a href="https://xianxie6.github.io/qingming-riverside/" target="_blank" rel="noopener noreferrer">xianxie6 · 清明上河</a><br>
+    仅作引用与导览，未复制其代码或素材；非商业用途，如原作者有异议将立即移除。
+  </p>
+</main>
+
 <script>
-/* 场景自检：把运行期错误留在隐藏节点里，便于宿主与验收排查 */
+/* SkyRoam 宿主桥：就绪与退出协议 */
 (function () {
-  var list = [];
-  var el = document.getElementById('diag');
-  function push(t) {
-    list.push(String(t));
-    el.textContent = list.slice(0, 12).join(' || ');
-  }
-  window.__diag = list;
-  window.addEventListener('error', function (e) { push('ERR ' + (e.message || e.type)); });
-  window.addEventListener('unhandledrejection', function (e) { push('REJ ' + (e.reason && e.reason.message || e.reason)); });
-  var ow = console.warn, oe = console.error;
-  console.warn = function () { push('WARN ' + Array.prototype.join.call(arguments, ' ')); ow.apply(console, arguments); };
-  console.error = function () { push('ERR ' + Array.prototype.join.call(arguments, ' ')); oe.apply(console, arguments); };
+  var post = function (type) {
+    if (window.parent === window) return;
+    window.parent.postMessage({ skyroam: type, id: 'qingming-riverside' }, '*');
+  };
+  window.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') post('exit');
+  });
+  window.addEventListener('load', function () {
+    requestAnimationFrame(function () {
+      setTimeout(function () { post('ready'); }, 200);
+    });
+  });
 })();
 </script>
-<script type="module" src="./src/main.js"></script>
 </body>
 </html>
