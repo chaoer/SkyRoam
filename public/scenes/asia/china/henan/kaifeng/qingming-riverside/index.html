@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>清明上河 · 汴河</title>
+<style>
+  :root{
+    --ink:#141210;
+    --paper:#f2ece0;
+    --line:rgba(242,236,224,.24);
+    --line-strong:rgba(242,236,224,.62);
+    --silk:#e6d7bb;
+    --seal:#b4533c;
+    --serif:"Noto Serif CJK SC","Source Han Serif SC","Songti SC","STSong","Noto Serif SC",serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#0d0c0a;overflow:hidden;
+    font-family:var(--serif);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;}
+  canvas{display:block;touch-action:none}
+  #app{position:fixed;inset:0}
+  #app canvas{width:100%!important;height:100%!important;cursor:grab;
+    filter:saturate(.86) contrast(1.04);}
+  #app canvas:active{cursor:grabbing}
+
+  /* 绢本与画框质感 */
+  .silk{position:fixed;inset:0;pointer-events:none;z-index:3;mix-blend-mode:multiply;
+    background:
+      radial-gradient(120% 92% at 50% 42%, rgba(255,244,222,0) 44%, rgba(196,172,132,.30) 100%),
+      linear-gradient(180deg, rgba(222,202,166,.16) 0%, rgba(222,202,166,.02) 26%,
+                              rgba(214,192,152,.08) 72%, rgba(198,174,136,.22) 100%);}
+  .grain{position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.045;mix-blend-mode:overlay;
+    background-image:radial-gradient(rgba(255,255,255,.55) .6px, transparent .7px);
+    background-size:2.5px 2.5px;}
+  .vig{position:fixed;inset:0;pointer-events:none;z-index:4;
+    background:radial-gradient(ellipse at 50% 48%, rgba(0,0,0,0) 52%, rgba(8,7,6,.36) 100%);}
+  .edge{position:fixed;left:0;right:0;height:1px;background:rgba(242,236,224,.12);z-index:6;pointer-events:none}
+  .edge.top{top:8px}
+  .edge.bot{bottom:8px}
+  #fade{position:fixed;inset:0;background:#0b0a08;opacity:0;pointer-events:none;z-index:30;transition:opacity .38s ease}
+  #fade.on{opacity:1}
+
+  /* 界面 */
+  #hud{position:fixed;inset:0;z-index:10;pointer-events:none;color:var(--paper)}
+  #hud button{pointer-events:auto}
+
+  .brand{position:absolute;left:32px;top:28px;display:flex;gap:14px;align-items:flex-start;
+    text-shadow:0 1px 20px rgba(0,0,0,.45)}
+  .vtitle{writing-mode:vertical-rl;letter-spacing:.42em;font-size:21px;line-height:1.7;color:var(--paper)}
+  .vsub{margin-top:4px;font-size:9.5px;letter-spacing:.3em;line-height:2.1;color:rgba(242,236,224,.62)}
+  .vsub b{display:block;font-weight:400;font-size:11px;letter-spacing:.36em;color:rgba(242,236,224,.92);margin-bottom:8px}
+  .vsub em{display:block;margin-top:3px;font-style:normal;letter-spacing:.18em;font-size:8.5px;color:rgba(242,236,224,.42)}
+
+  .topright{position:absolute;right:30px;top:26px;display:flex;flex-direction:column;align-items:flex-end;gap:14px}
+  .clock{text-align:right;font-size:11px;letter-spacing:.24em;
+    color:rgba(242,236,224,.78);text-shadow:0 1px 16px rgba(0,0,0,.5);line-height:2}
+  .clock small{display:block;font-size:9px;letter-spacing:.2em;color:rgba(242,236,224,.4)}
+  .visits{display:flex;align-items:baseline;gap:8px;font-size:9.5px;letter-spacing:.26em;
+    color:rgba(242,236,224,.5);text-shadow:0 1px 12px rgba(0,0,0,.5)}
+  .visits b{font-weight:400;font-size:12px;letter-spacing:.12em;color:rgba(242,236,224,.85);
+    font-variant-numeric:tabular-nums}
+
+  .hint{position:absolute;left:32px;bottom:92px;font-size:10.5px;letter-spacing:.18em;line-height:2.1;
+    color:rgba(242,236,224,.56);text-shadow:0 1px 12px rgba(0,0,0,.5)}
+  .hint kbd{font-family:inherit;border:1px solid var(--line);border-radius:2px;padding:0 5px;margin:0 2px;
+    font-size:9.5px;letter-spacing:.1em;color:rgba(242,236,224,.8)}
+
+  /* 底栏：手卷式极简控制条 */
+  #bar{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);display:flex;align-items:center;
+    gap:2px;padding:7px 8px 6px;border-top:1px solid var(--line);
+    background:rgba(12,10,8,.42);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    pointer-events:auto}
+  #bar button{background:none;border:1px solid transparent;color:rgba(242,236,224,.82);
+    font-family:inherit;font-size:11px;letter-spacing:.22em;padding:7px 11px;border-radius:2px;
+    cursor:pointer;transition:color .3s,border-color .3s,background .3s,opacity .3s;white-space:nowrap}
+  #bar button:hover{color:#fff;border-color:var(--line)}
+  #bar button.on{color:#fff;border-color:rgba(242,236,224,.5);background:rgba(242,236,224,.1)}
+  #bar button.dim{opacity:.4}
+  #bar button.seal{color:#e3b096;border-color:rgba(180,83,60,.4);letter-spacing:.24em}
+  #bar button.seal:hover{border-color:rgba(214,120,92,.8);color:#ffd9c6}
+  #bar i.dot{width:3px;height:3px;border-radius:50%;background:rgba(242,236,224,.22);display:block;margin:0 3px}
+
+  #prompt{position:absolute;left:50%;bottom:84px;transform:translateX(-50%);font-size:12px;letter-spacing:.3em;
+    color:rgba(242,236,224,.9);text-shadow:0 1px 16px rgba(0,0,0,.65);opacity:0;transition:opacity .5s;
+    white-space:nowrap;pointer-events:none}
+  #prompt.on{opacity:1}
+  #prompt::before,#prompt::after{content:"";display:inline-block;width:26px;height:1px;background:var(--line);
+    vertical-align:middle;margin:0 12px}
+  #toast{position:absolute;left:50%;bottom:126px;transform:translateX(-50%);font-size:11.5px;letter-spacing:.24em;
+    color:rgba(242,236,224,.9);background:rgba(12,10,8,.55);border:1px solid var(--line);padding:9px 16px;
+    border-radius:2px;opacity:0;transition:opacity .4s;pointer-events:none;white-space:nowrap;
+    backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+  #toast.on{opacity:1}
+
+  /* 茶肆卡片 */
+  #teaCard{position:absolute;right:30px;bottom:104px;max-width:min(400px,58vw);
+    padding:15px 30px 13px;border:1px solid rgba(242,236,224,.2);background:rgba(18,15,12,.5);
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    opacity:0;transition:opacity .8s;text-align:center;color:var(--paper);pointer-events:none}
+  #teaCard.on{opacity:1}
+  #teaCard b{font-weight:400;font-size:14px;letter-spacing:.5em;display:block;margin-bottom:7px;color:#f6efe0}
+  #teaCard p{margin:0;font-size:11.5px;line-height:2;letter-spacing:.22em;color:rgba(242,236,224,.8)}
+  #teaCard small{display:block;margin-top:9px;font-size:9px;opacity:.55;letter-spacing:.26em}
+  #teaCard button{pointer-events:auto;margin-top:11px;background:none;border:1px solid rgba(242,236,224,.3);
+    color:rgba(242,236,224,.8);font-family:inherit;font-size:9.5px;letter-spacing:.3em;padding:6px 14px 6px 17px;cursor:pointer}
+  #teaCard button:hover{border-color:rgba(242,236,224,.7);color:#fff}
+
+  /* 静观题诗 */
+  #poem{position:absolute;right:44px;top:46%;transform:translateY(-50%);writing-mode:vertical-rl;
+    letter-spacing:.36em;font-size:13px;line-height:2.1;color:rgba(244,238,226,.86);
+    text-shadow:0 1px 16px rgba(0,0,0,.65);opacity:0;transition:opacity 1.4s;pointer-events:none}
+  #poem.on{opacity:1}
+
+  #panHint{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);font-size:10px;letter-spacing:.32em;
+    color:rgba(242,236,224,.55);opacity:0;transition:opacity .8s;pointer-events:none}
+  #panHint.on{opacity:1}
+
+  /* 触摸摇杆 */
+  #stick{position:absolute;left:22px;bottom:96px;width:112px;height:112px;border-radius:50%;
+    border:1px solid rgba(242,236,224,.24);background:radial-gradient(circle,rgba(20,17,14,.26),rgba(20,17,14,.08));
+    display:none;pointer-events:auto;touch-action:none}
+  #knob{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;
+    border:1px solid rgba(242,236,224,.46);background:rgba(242,236,224,.1);transition:transform .08s linear}
+  body.touch #stick{display:block}
+  body.touch .hint{display:none}
+  body.touch #prompt{bottom:196px}
+  body.touch #toast{bottom:238px}
+  body.touch #teaCard{bottom:150px}
+
+  /* 画稿 */
+  #paint{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;
+    background:rgba(8,7,6,.94);opacity:0;pointer-events:none;transition:opacity .5s}
+  #paint.on{opacity:1;pointer-events:auto}
+  .paint-box{width:min(940px,94vw);max-height:94vh;display:flex;flex-direction:column;gap:10px;color:var(--paper)}
+  .paint-top{display:flex;align-items:center;justify-content:space-between;font-size:11px;letter-spacing:.36em;
+    color:rgba(242,236,224,.92)}
+  .paint-top button{background:none;border:1px solid var(--line);color:rgba(242,236,224,.8);
+    font:inherit;font-size:10px;letter-spacing:.24em;padding:7px 14px;cursor:pointer}
+  .paint-top button:hover{border-color:var(--line-strong);color:#fff}
+  .paint-img{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;
+    background:#e9dfc8;padding:9px;box-shadow:0 24px 70px rgba(0,0,0,.55)}
+  .paint-img img{max-width:100%;max-height:74vh;display:block}
+  .paint-bot{display:flex;align-items:center;gap:16px;font-size:9.5px;letter-spacing:.26em;color:rgba(242,236,224,.5)}
+  .paint-bot a{color:#e9c7a8;text-decoration:none;border-bottom:1px solid rgba(233,199,168,.35);padding-bottom:2px;
+    letter-spacing:.3em}
+  .paint-bot a:hover{color:#fff}
+  .paint-strip{display:flex;gap:8px;min-height:0}
+  .paint-strip button{width:74px;height:48px;padding:0;border:1px solid rgba(242,236,224,.25);
+    background-size:cover;background-position:center;cursor:pointer;opacity:.75;transition:opacity .3s,border-color .3s}
+  .paint-strip button:hover,.paint-strip button.on{opacity:1;border-color:rgba(242,236,224,.7)}
+
+  /* 载入 */
+  #loading{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:#efe9dc;color:#2a2620;transition:opacity 1s ease;letter-spacing:.5em}
+  #loading.done{opacity:0;pointer-events:none}
+  #loading .zh{font-size:15px;letter-spacing:.9em;margin-left:.9em}
+  #loading .bar{width:120px;height:1px;background:rgba(42,38,32,.18);margin-top:22px;overflow:hidden}
+  #loading .bar i{display:block;height:1px;width:40%;background:#2a2620;animation:load 1.4s ease-in-out infinite}
+  @keyframes load{0%{transform:translateX(-100%)}100%{transform:translateX(320%)}}
+  #loading small{margin-top:16px;font-size:10px;letter-spacing:.3em;opacity:.45}
+
+  @media (max-width:760px){
+    .brand{left:14px;top:13px;gap:9px}
+    .vtitle{font-size:15px;letter-spacing:.3em}
+    .vsub{font-size:8px;letter-spacing:.2em;line-height:1.9;margin-top:1px}
+    .vsub b{font-size:9px;letter-spacing:.26em;margin-bottom:4px}
+    .vsub em{display:none}
+    .topright{right:14px;top:13px;gap:8px}
+    .clock{font-size:9px;letter-spacing:.16em}
+    .clock small{display:none}
+    .visits{font-size:8px;letter-spacing:.16em}
+    .visits b{font-size:10px}
+    #bar{left:8px;right:8px;transform:none;bottom:12px;justify-content:space-between;gap:0;
+      padding:6px 4px 5px}
+    #bar button{font-size:9.5px;letter-spacing:.1em;padding:8px 6px}
+    #bar i.dot{display:none}
+    #prompt{font-size:10px;letter-spacing:.16em;bottom:86px}
+    #prompt::before,#prompt::after{width:12px;margin:0 6px}
+    #toast{font-size:10px;bottom:118px;letter-spacing:.14em}
+    #teaCard{left:50%;right:auto;bottom:96px;transform:translateX(-50%);padding:12px 18px 10px;max-width:88vw}
+    #teaCard b{font-size:12px;letter-spacing:.4em}
+    #teaCard p{font-size:10.5px;letter-spacing:.12em;line-height:1.9}
+    #poem{right:16px;font-size:11px;letter-spacing:.24em}
+    #panHint{bottom:86px;font-size:9px;letter-spacing:.18em}
+    #stick{left:14px;bottom:92px;width:100px;height:100px}
+    .paint-box{width:94vw}
+    .paint-img img{max-height:68vh}
+    #loading .zh{font-size:13px;letter-spacing:.6em}
+  }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "../../../../../_shared/vendor/three-0.160/build/three.module.js",
+  "three/addons/": "../../../../../_shared/vendor/three-0.160/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="app"></div>
+<div class="silk"></div>
+<div class="vig"></div>
+<div class="grain"></div>
+<div class="edge top"></div>
+<div class="edge bot"></div>
+<div id="fade"></div>
+
+<div id="hud">
+  <div class="brand">
+    <div class="vtitle">清 明 上 河</div>
+    <div class="vsub"><b>汴 河 春 晓</b>北 宋 汴 京 · 沿 河 街 市<br>QINGMING SHANGHE<em>ALONG THE RIVER</em></div>
+  </div>
+
+  <div class="topright">
+    <div class="clock"><span id="timeLabel">辰 时 · 清 明</span><small>BIANHE RIVERSIDE</small></div>
+    <div class="visits"><span>入 画 人 次</span><b id="visitsN">1</b></div>
+  </div>
+
+  <div class="hint">
+    <div><kbd>W A S D</kbd> 行走 &nbsp; <kbd>Shift</kbd> 快走 &nbsp; <kbd>拖拽</kbd> 环视 &nbsp; <kbd>E</kbd> 登船 / 入座 / 起身</div>
+    <div><kbd>R</kbd> 时雨 &nbsp; <kbd>N</kbd> 夜景 &nbsp; <kbd>P</kbd> 留画 &nbsp; <kbd>Esc</kbd> 返回</div>
+  </div>
+
+  <div id="prompt"></div>
+  <div id="toast"></div>
+
+  <div id="teaCard"><b>雨 前 茶</b><p id="teaText">一盏雨前茶，半江春水绿。</p><small>且坐看船</small><button id="teaStand" type="button">起 身</button></div>
+  <div id="poem"><span id="poemText"></span></div>
+  <div id="panHint">全 景 · 移 步 换 景 · 点 按 退 出</div>
+
+  <nav id="bar">
+    <button id="btnPan" type="button">全 景</button>
+    <button id="btnNight" type="button">夜 景</button>
+    <button id="btnRain" type="button">时 雨</button>
+    <button id="btnBoat" type="button">乘 船</button>
+    <button id="btnPass" type="button">过 船</button>
+    <button id="btnPaint" class="seal" type="button">留 画</button>
+  </nav>
+
+  <div id="stick"><div id="knob"></div></div>
+</div>
+
+<div id="paint">
+  <div class="paint-box">
+    <div class="paint-top"><span>汴 河 · 画 稿</span><button id="paintClose" type="button">收 起</button></div>
+    <div class="paint-img"><img id="paintImg" alt="汴河画稿"></div>
+    <div class="paint-bot">
+      <a id="paintSave" download="qingming-bianhe.png">存 下</a>
+      <span>墨色由当前所见生成 · 可回看画稿</span>
+    </div>
+    <div id="paintStrip" class="paint-strip"></div>
+  </div>
+</div>
+
+<div id="loading"><div class="zh">汴 河 春 晓</div><div class="bar"><i></i></div><small>清 明 上 河</small></div>
+<div id="diag" style="display:none"></div>
+<script>
+/* 场景自检：把运行期错误留在隐藏节点里，便于宿主与验收排查 */
+(function () {
+  var list = [];
+  var el = document.getElementById('diag');
+  function push(t) {
+    list.push(String(t));
+    el.textContent = list.slice(0, 12).join(' || ');
+  }
+  window.__diag = list;
+  window.addEventListener('error', function (e) { push('ERR ' + (e.message || e.type)); });
+  window.addEventListener('unhandledrejection', function (e) { push('REJ ' + (e.reason && e.reason.message || e.reason)); });
+  var ow = console.warn, oe = console.error;
+  console.warn = function () { push('WARN ' + Array.prototype.join.call(arguments, ' ')); ow.apply(console, arguments); };
+  console.error = function () { push('ERR ' + Array.prototype.join.call(arguments, ' ')); oe.apply(console, arguments); };
+})();
+</script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

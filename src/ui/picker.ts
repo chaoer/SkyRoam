@@ -8,7 +8,7 @@ const TYPE_LABEL: Record<string, string> = {
   html: '交互网页',
 };
 
-/** “黑洞环”多景点选择器：每张缩略图下方一枚黑洞环，点击坠入。 */
+/** “黑洞环”多景点选择器：每张卡片的文字标记下方一枚黑洞环，点击坠入。 */
 export class Picker {
   private readonly root = document.getElementById('picker') as HTMLDivElement;
   private open = false;
@@ -48,7 +48,7 @@ export class Picker {
 
     const hint = document.createElement('div');
     hint.className = 'picker-hint';
-    hint.textContent = '点击缩略图坠入黑洞 · Esc 关闭';
+    hint.textContent = '点击卡片坠入黑洞 · Esc 关闭';
 
     stage.append(title, cards);
     this.root.append(backdrop, origin, stage, closeBtn, hint);
@@ -60,6 +60,7 @@ export class Picker {
       card.type = 'button';
       card.className = 'picker-card';
       card.style.animationDelay = `${index * 55}ms`;
+      card.setAttribute('aria-label', `进入${scene.name.zh}`);
 
       if (scene.thumbPath) {
         const img = document.createElement('img');
@@ -70,11 +71,6 @@ export class Picker {
         card.appendChild(img);
       }
 
-      const hole = document.createElement('span');
-      hole.className = 'pc-hole';
-      hole.setAttribute('aria-hidden', 'true');
-      card.appendChild(hole);
-
       const body = document.createElement('span');
       body.className = 'pc-body';
       const titleEl = document.createElement('span');
@@ -83,11 +79,13 @@ export class Picker {
       const meta = document.createElement('span');
       meta.className = 'pc-meta';
       meta.textContent = `${TYPE_LABEL[scene.type] ?? '场景'} · ${scene.adminNames.zh[2] ?? ''}`;
-      const enter = document.createElement('span');
-      enter.className = 'pc-enter';
-      enter.textContent = '坠入此处 →';
-      body.append(titleEl, meta, enter);
+      body.append(titleEl, meta);
       card.appendChild(body);
+
+      const hole = document.createElement('span');
+      hole.className = 'pc-hole';
+      hole.setAttribute('aria-hidden', 'true');
+      card.appendChild(hole);
 
       card.addEventListener('click', () => {
         this.close();

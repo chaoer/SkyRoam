@@ -773,10 +773,19 @@ button {
   align-items: center;
   gap: 16px;
   width: min(92vw, 760px);
-  max-height: 82vh;
+  max-height: calc(100vh - 12px);
+  max-height: calc(100dvh - 12px);
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 8px 4px;
-  scrollbar-width: thin;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.picker-scene::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
 }
 
 .picker-title {
@@ -826,6 +835,7 @@ button {
   object-fit: cover;
   background: #0a1622;
   border-radius: 13px 13px 0 0;
+  border-bottom: 1px solid rgba(140, 210, 215, 0.14);
 }
 
 .pc-hole {
@@ -833,7 +843,7 @@ button {
   display: block;
   width: 72%;
   height: 22px;
-  margin: -12px auto 0;
+  margin: 10px auto 14px;
   border-radius: 50%;
   background: radial-gradient(
     ellipse at 50% 45%,
@@ -852,7 +862,7 @@ button {
 .pc-hole::before {
   content: '';
   position: absolute;
-  inset: -5px -2px;
+  inset: 0 -2px;
   border-radius: 50%;
   background: conic-gradient(
     from 0deg,
@@ -896,7 +906,7 @@ button {
 
 .picker-card .pc-body {
   display: block;
-  padding: 9px 11px 11px;
+  padding: 9px 11px 0;
 }
 
 .picker-card .pc-title {
@@ -915,14 +925,6 @@ button {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-}
-
-.picker-card .pc-enter {
-  display: inline-block;
-  margin-top: 7px;
-  font-size: 10px;
-  letter-spacing: 0.12em;
-  color: var(--accent);
 }
 
 .picker-close {
@@ -1190,7 +1192,7 @@ button {
 
   .pc-hole {
     height: 18px;
-    margin-top: -10px;
+    margin: 8px auto 12px;
   }
 }
 

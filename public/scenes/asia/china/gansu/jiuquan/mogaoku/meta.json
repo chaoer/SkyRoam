@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "mogaoku",
+  "name": {
+    "zh": "莫高窟·藻井星河",
+    "en": "Mogao Caves · Starry Ceiling",
+    "pinyin": ["mogaoku", "dunhuang"],
+    "initials": ["mgk"]
+  },
+  "aliases": ["莫高窟", "敦煌", "藻井"],
+  "type": "webgl",
+  "coords": { "lat": 40.042, "lon": 94.8094, "viewZoom": 1.25 },
+  "admin": {
+    "continent": "asia",
+    "countryISO": "CN",
+    "province": "甘肃省",
+    "city": "酒泉市",
+    "county": "敦煌市"
+  },
+  "adminNames": {
+    "zh": ["亚洲", "中国", "甘肃省", "酒泉市", "敦煌市"],
+    "en": ["Asia", "China", "Gansu", "Jiuquan", "Dunhuang"]
+  },
+  "entry": "index.html",
+  "embed": null,
+  "thumbnail": "thumb.svg",
+  "desc": {
+    "zh": "夜色中的敦煌莫高窟：一座覆斗顶石窟的甬道、佛龛、千佛与藻井全部程序化生成，60 秒影片自鸣沙山星图与崖面灯火展开，可进洞漫游。"
+  },
+  "tags": ["石窟", "敦煌", "壁画", "星空"],
+  "license": {
+    "code": "CC-BY-4.0",
+    "attribution": "chaoer",
+    "sourceUrl": null
+  },
+  "credits": [
+    { "role": "provider", "name": "场景提供者（custom_scene）" },
+    { "role": "runtime", "name": "three.js 0.160.0 (MIT)" }
+  ],
+  "generator": { "kind": "agent" },
+  "assets": { "format": "webgl", "bytes": 0, "baseUrl": null },
+  "status": "live"
+}

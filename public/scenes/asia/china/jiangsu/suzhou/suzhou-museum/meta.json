@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "suzhou-museum",
+  "name": {
+    "zh": "苏州博物馆·片石假山",
+    "en": "Suzhou Museum · Rockery Courtyard",
+    "pinyin": ["suzhou", "suzhoubowuguan"],
+    "initials": ["szbwg"]
+  },
+  "aliases": ["苏州博物馆", "片石假山", "贝聿铭"],
+  "type": "webgl",
+  "coords": { "lat": 31.3236, "lon": 120.625, "viewZoom": 1.25 },
+  "admin": {
+    "continent": "asia",
+    "countryISO": "CN",
+    "province": "江苏省",
+    "city": "苏州市",
+    "county": "姑苏区"
+  },
+  "adminNames": {
+    "zh": ["亚洲", "中国", "江苏省", "苏州市", "姑苏区"],
+    "en": ["Asia", "China", "Jiangsu", "Suzhou", "Gusu"]
+  },
+  "entry": "index.html",
+  "embed": null,
+  "thumbnail": "thumb.svg",
+  "desc": {
+    "zh": "以贝聿铭设计的苏州博物馆主庭院为参照的程序化三维漫游：入口窄巷、紫藤院、月洞门、片石假山、水廊与玻璃殿，一条路径连续走完六景。"
+  },
+  "tags": ["园林", "建筑", "数字孪生"],
+  "license": {
+    "code": "CC-BY-4.0",
+    "attribution": "chaoer",
+    "sourceUrl": null
+  },
+  "credits": [
+    { "role": "provider", "name": "场景提供者（custom_scene）" },
+    { "role": "runtime", "name": "three.js 0.160.0 (MIT)" }
+  ],
+  "generator": { "kind": "agent" },
+  "assets": { "format": "webgl", "bytes": 0, "baseUrl": null },
+  "status": "live"
+}

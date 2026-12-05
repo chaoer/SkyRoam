@@ -162,7 +162,7 @@ async function boot(): Promise<void> {
   }
 
   const index = new SearchIndex(manifest.scenes, manifest.facets.tree, admin.countries);
-  new SearchUI(index, {
+  const search = new SearchUI(index, {
     onScene: (hit) => {
       if (hit.scene) void enterScene(hit.scene, { fly: true });
     },
@@ -226,6 +226,7 @@ async function boot(): Promise<void> {
         void focusRegion(node);
       },
       onGroup: (x, y, scenes) => {
+        search.close();
         picker.show(x, y, scenes);
       },
     },

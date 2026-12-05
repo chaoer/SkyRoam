@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-04T15:47:40.398Z",
+  "generatedAt": "2026-12-05T05:09:23.399Z",
   "scenes": [
     {
       "schemaVersion": 1,
@@ -139,6 +139,422 @@
         "王希孟",
         "长卷",
         "青绿山水"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "mogaoku",
+      "name": {
+        "zh": "莫高窟·藻井星河",
+        "en": "Mogao Caves · Starry Ceiling",
+        "pinyin": [
+          "mogaoku",
+          "dunhuang"
+        ],
+        "initials": [
+          "mgk"
+        ]
+      },
+      "aliases": [
+        "莫高窟",
+        "敦煌",
+        "藻井"
+      ],
+      "type": "webgl",
+      "coords": {
+        "lat": 40.042,
+        "lon": 94.8094,
+        "viewZoom": 1.25
+      },
+      "admin": {
+        "continent": "asia",
+        "countryISO": "CN",
+        "province": "甘肃省",
+        "city": "酒泉市",
+        "county": "敦煌市"
+      },
+      "adminNames": {
+        "zh": [
+          "亚洲",
+          "中国",
+          "甘肃省",
+          "酒泉市",
+          "敦煌市"
+        ],
+        "en": [
+          "Asia",
+          "China",
+          "Gansu",
+          "Jiuquan",
+          "Dunhuang"
+        ]
+      },
+      "entry": "index.html",
+      "embed": null,
+      "thumbnail": "thumb.svg",
+      "desc": {
+        "zh": "夜色中的敦煌莫高窟：一座覆斗顶石窟的甬道、佛龛、千佛与藻井全部程序化生成，60 秒影片自鸣沙山星图与崖面灯火展开，可进洞漫游。"
+      },
+      "tags": [
+        "石窟",
+        "敦煌",
+        "壁画",
+        "星空"
+      ],
+      "license": {
+        "code": "CC-BY-4.0",
+        "attribution": "chaoer",
+        "sourceUrl": null
+      },
+      "credits": [
+        {
+          "role": "provider",
+          "name": "场景提供者（custom_scene）"
+        },
+        {
+          "role": "runtime",
+          "name": "three.js 0.160.0 (MIT)"
+        }
+      ],
+      "generator": {
+        "kind": "agent"
+      },
+      "assets": {
+        "format": "webgl",
+        "bytes": 0,
+        "baseUrl": null
+      },
+      "status": "live",
+      "folder": "scenes/asia/china/gansu/jiuquan/mogaoku",
+      "entryPath": "scenes/asia/china/gansu/jiuquan/mogaoku/index.html",
+      "thumbPath": "scenes/asia/china/gansu/jiuquan/mogaoku/thumb.svg",
+      "searchKeys": [
+        "asia",
+        "bh",
+        "bihua",
+        "china",
+        "dh",
+        "dhs",
+        "dunhuang",
+        "dunhuangshi",
+        "gansu",
+        "gansusheng",
+        "gs",
+        "gss",
+        "jiuquan",
+        "jiuquanshi",
+        "jq",
+        "jqs",
+        "mgk",
+        "mgk·zjxh",
+        "mogaocavesstarryceiling",
+        "mogaoku",
+        "mogaoku·zaojingxinghe",
+        "shiku",
+        "sk",
+        "xingkong",
+        "xk",
+        "yazhou",
+        "yz",
+        "zaojing",
+        "zg",
+        "zhongguo",
+        "zj",
+        "中国",
+        "亚洲",
+        "壁画",
+        "敦煌",
+        "敦煌市",
+        "星空",
+        "甘肃",
+        "甘肃省",
+        "石窟",
+        "莫高窟",
+        "莫高窟藻井星河",
+        "藻井",
+        "酒泉",
+        "酒泉市"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "qingming-bianjing",
+      "name": {
+        "zh": "清明上河·汴京",
+        "en": "Along the River · Bianjing",
+        "pinyin": [
+          "qingming",
+          "bianjing"
+        ],
+        "initials": [
+          "qmsh",
+          "bj"
+        ]
+      },
+      "aliases": [
+        "汴京",
+        "虹桥",
+        "清明上河图",
+        "开封"
+      ],
+      "type": "webgl",
+      "coords": {
+        "lat": 34.7973,
+        "lon": 114.3073,
+        "viewZoom": 1.25
+      },
+      "admin": {
+        "continent": "asia",
+        "countryISO": "CN",
+        "province": "河南省",
+        "city": "开封市",
+        "county": "龙亭区"
+      },
+      "adminNames": {
+        "zh": [
+          "亚洲",
+          "中国",
+          "河南省",
+          "开封市",
+          "龙亭区"
+        ],
+        "en": [
+          "Asia",
+          "China",
+          "Henan",
+          "Kaifeng",
+          "Longting"
+        ]
+      },
+      "entry": "index.html",
+      "embed": null,
+      "thumbnail": "thumb.svg",
+      "desc": {
+        "zh": "北宋汴京的可漫游三维街市：汴河、无柱虹桥、宋式城门与六百余行人车马全部由代码程序化生成，可在清明上午、黄昏华灯与清明春雨三种氛围间切换。"
+      },
+      "tags": [
+        "汴京",
+        "虹桥",
+        "北宋",
+        "三维"
+      ],
+      "license": {
+        "code": "UNLICENSED",
+        "attribution": "SilentFleetKK（经授权收录）",
+        "sourceUrl": "https://github.com/SilentFleetKK/qingming-bianjing"
+      },
+      "credits": [
+        {
+          "role": "author",
+          "name": "SilentFleetKK"
+        },
+        {
+          "role": "runtime",
+          "name": "three.js 0.160.0 (MIT)"
+        },
+        {
+          "role": "font",
+          "name": "Ma Shan Zheng / Noto Serif SC / Cormorant Garamond (SIL OFL-1.1)"
+        }
+      ],
+      "generator": {
+        "kind": "agent"
+      },
+      "assets": {
+        "format": "webgl",
+        "bytes": 0,
+        "baseUrl": null
+      },
+      "status": "live",
+      "folder": "scenes/asia/china/henan/kaifeng/qingming-bianjing",
+      "entryPath": "scenes/asia/china/henan/kaifeng/qingming-bianjing/index.html",
+      "thumbPath": "scenes/asia/china/henan/kaifeng/qingming-bianjing/thumb.svg",
+      "searchKeys": [
+        "alongtheriverbianjing",
+        "asia",
+        "beisong",
+        "bianjing",
+        "bj",
+        "bs",
+        "china",
+        "henan",
+        "henansheng",
+        "hn",
+        "hns",
+        "hongqiao",
+        "hq",
+        "kaifeng",
+        "kaifengshi",
+        "kf",
+        "kfs",
+        "longting",
+        "longtingqu",
+        "lt",
+        "ltq",
+        "qingming",
+        "qingmingshanghetu",
+        "qingmingshanghe·bianjing",
+        "qmsh",
+        "qmsht",
+        "qmsh·bj",
+        "sanwei",
+        "sw",
+        "yazhou",
+        "yz",
+        "zg",
+        "zhongguo",
+        "三维",
+        "中国",
+        "亚洲",
+        "北宋",
+        "开封",
+        "开封市",
+        "汴京",
+        "河南",
+        "河南省",
+        "清明上河图",
+        "清明上河汴京",
+        "虹桥",
+        "龙亭",
+        "龙亭区"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "qingming-riverside",
+      "name": {
+        "zh": "清明上河·汴河",
+        "en": "Along the River · Bianhe",
+        "pinyin": [
+          "qingming",
+          "bianhe"
+        ],
+        "initials": [
+          "qmsh",
+          "bh"
+        ]
+      },
+      "aliases": [
+        "汴河",
+        "虹桥",
+        "清明上河图"
+      ],
+      "type": "webgl",
+      "coords": {
+        "lat": 34.802,
+        "lon": 114.313,
+        "viewZoom": 1.25
+      },
+      "admin": {
+        "continent": "asia",
+        "countryISO": "CN",
+        "province": "河南省",
+        "city": "开封市",
+        "county": "鼓楼区"
+      },
+      "adminNames": {
+        "zh": [
+          "亚洲",
+          "中国",
+          "河南省",
+          "开封市",
+          "鼓楼区"
+        ],
+        "en": [
+          "Asia",
+          "China",
+          "Henan",
+          "Kaifeng",
+          "Gulou"
+        ]
+      },
+      "entry": "index.html",
+      "embed": null,
+      "thumbnail": "thumb.svg",
+      "desc": {
+        "zh": "北宋汴河两岸的沿河街市：可沿河行走、入座饮茶、乘船穿过无柱虹桥，切换白昼/月夜与时雨，并可在桥畔看漕船放倒人字桅过桥，把当前视角留成一幅水墨画稿。"
+      },
+      "tags": [
+        "汴河",
+        "虹桥",
+        "北宋",
+        "三维"
+      ],
+      "license": {
+        "code": "CC-BY-4.0",
+        "attribution": "chaoer",
+        "sourceUrl": null
+      },
+      "credits": [
+        {
+          "role": "author",
+          "name": "chaoer"
+        },
+        {
+          "role": "runtime",
+          "name": "three.js 0.160.0 (MIT)"
+        }
+      ],
+      "generator": {
+        "kind": "agent"
+      },
+      "assets": {
+        "format": "webgl",
+        "bytes": 0,
+        "baseUrl": null
+      },
+      "status": "live",
+      "folder": "scenes/asia/china/henan/kaifeng/qingming-riverside",
+      "entryPath": "scenes/asia/china/henan/kaifeng/qingming-riverside/index.html",
+      "thumbPath": "scenes/asia/china/henan/kaifeng/qingming-riverside/thumb.svg",
+      "searchKeys": [
+        "alongtheriverbianhe",
+        "asia",
+        "beisong",
+        "bh",
+        "bianhe",
+        "bs",
+        "china",
+        "gl",
+        "glq",
+        "gulou",
+        "gulouqu",
+        "henan",
+        "henansheng",
+        "hn",
+        "hns",
+        "hongqiao",
+        "hq",
+        "kaifeng",
+        "kaifengshi",
+        "kf",
+        "kfs",
+        "qingming",
+        "qingmingshanghetu",
+        "qingmingshanghe·bianhe",
+        "qmsh",
+        "qmsht",
+        "qmsh·bh",
+        "sanwei",
+        "sw",
+        "yazhou",
+        "yz",
+        "zg",
+        "zhongguo",
+        "三维",
+        "中国",
+        "亚洲",
+        "北宋",
+        "开封",
+        "开封市",
+        "汴河",
+        "河南",
+        "河南省",
+        "清明上河图",
+        "清明上河汴河",
+        "虹桥",
+        "鼓楼",
+        "鼓楼区"
       ]
     },
     {
@@ -419,6 +835,143 @@
     },
     {
       "schemaVersion": 1,
+      "id": "suzhou-museum",
+      "name": {
+        "zh": "苏州博物馆·片石假山",
+        "en": "Suzhou Museum · Rockery Courtyard",
+        "pinyin": [
+          "suzhou",
+          "suzhoubowuguan"
+        ],
+        "initials": [
+          "szbwg"
+        ]
+      },
+      "aliases": [
+        "苏州博物馆",
+        "片石假山",
+        "贝聿铭"
+      ],
+      "type": "webgl",
+      "coords": {
+        "lat": 31.3236,
+        "lon": 120.625,
+        "viewZoom": 1.25
+      },
+      "admin": {
+        "continent": "asia",
+        "countryISO": "CN",
+        "province": "江苏省",
+        "city": "苏州市",
+        "county": "姑苏区"
+      },
+      "adminNames": {
+        "zh": [
+          "亚洲",
+          "中国",
+          "江苏省",
+          "苏州市",
+          "姑苏区"
+        ],
+        "en": [
+          "Asia",
+          "China",
+          "Jiangsu",
+          "Suzhou",
+          "Gusu"
+        ]
+      },
+      "entry": "index.html",
+      "embed": null,
+      "thumbnail": "thumb.svg",
+      "desc": {
+        "zh": "以贝聿铭设计的苏州博物馆主庭院为参照的程序化三维漫游：入口窄巷、紫藤院、月洞门、片石假山、水廊与玻璃殿，一条路径连续走完六景。"
+      },
+      "tags": [
+        "园林",
+        "建筑",
+        "数字孪生"
+      ],
+      "license": {
+        "code": "CC-BY-4.0",
+        "attribution": "chaoer",
+        "sourceUrl": null
+      },
+      "credits": [
+        {
+          "role": "provider",
+          "name": "场景提供者（custom_scene）"
+        },
+        {
+          "role": "runtime",
+          "name": "three.js 0.160.0 (MIT)"
+        }
+      ],
+      "generator": {
+        "kind": "agent"
+      },
+      "assets": {
+        "format": "webgl",
+        "bytes": 0,
+        "baseUrl": null
+      },
+      "status": "live",
+      "folder": "scenes/asia/china/jiangsu/suzhou/suzhou-museum",
+      "entryPath": "scenes/asia/china/jiangsu/suzhou/suzhou-museum/index.html",
+      "thumbPath": "scenes/asia/china/jiangsu/suzhou/suzhou-museum/thumb.svg",
+      "searchKeys": [
+        "asia",
+        "beiyuming",
+        "bym",
+        "china",
+        "gs",
+        "gsq",
+        "gusu",
+        "gusuqu",
+        "jiangsu",
+        "jiangsusheng",
+        "jianzhu",
+        "js",
+        "jss",
+        "jz",
+        "pianshijiashan",
+        "psjs",
+        "shuziluansheng",
+        "suzhou",
+        "suzhoubowuguan",
+        "suzhoubowuguan·pianshijiashan",
+        "suzhoumuseumrockerycourtyard",
+        "suzhoushi",
+        "sz",
+        "szbwg",
+        "szbwg·psjs",
+        "szls",
+        "szs",
+        "yazhou",
+        "yl",
+        "yuanlin",
+        "yz",
+        "zg",
+        "zhongguo",
+        "中国",
+        "亚洲",
+        "园林",
+        "姑苏",
+        "姑苏区",
+        "建筑",
+        "数字孪生",
+        "江苏",
+        "江苏省",
+        "片石假山",
+        "苏州",
+        "苏州博物馆",
+        "苏州博物馆片石假山",
+        "苏州市",
+        "贝聿铭"
+      ]
+    },
+    {
+      "schemaVersion": 1,
       "id": "west-lake",
       "name": {
         "zh": "西湖",
@@ -567,20 +1120,24 @@
           "en": "Asia"
         },
         "centroid": {
-          "lat": 32.8344,
-          "lon": 116.2826
+          "lat": 34.2443,
+          "lon": 113.9059
         },
         "bbox": {
           "minLat": 30.2489,
-          "maxLat": 39.9163,
-          "minLon": 114.2934,
-          "maxLon": 120.14
+          "maxLat": 40.042,
+          "minLon": 94.8094,
+          "maxLon": 120.625
         },
-        "sceneCount": 4,
+        "sceneCount": 8,
         "sceneIds": [
           "qianli-jiangshan",
+          "mogaoku",
+          "qingming-bianjing",
+          "qingming-riverside",
           "qingming-wuhan",
           "yellow-crane-tower",
+          "suzhou-museum",
           "west-lake"
         ],
         "path": [
@@ -601,20 +1158,24 @@
               "en": "China"
             },
             "centroid": {
-              "lat": 32.8344,
-              "lon": 116.2826
+              "lat": 34.2443,
+              "lon": 113.9059
             },
             "bbox": {
               "minLat": 30.2489,
-              "maxLat": 39.9163,
-              "minLon": 114.2934,
-              "maxLon": 120.14
+              "maxLat": 40.042,
+              "minLon": 94.8094,
+              "maxLon": 120.625
             },
-            "sceneCount": 4,
+            "sceneCount": 8,
             "sceneIds": [
               "qianli-jiangshan",
+              "mogaoku",
+              "qingming-bianjing",
+              "qingming-riverside",
               "qingming-wuhan",
               "yellow-crane-tower",
+              "suzhou-museum",
               "west-lake"
             ],
             "path": [
@@ -703,6 +1264,156 @@
                 ]
               },
               {
+                "id": "gan-su-sheng",
+                "level": "province",
+                "name": {
+                  "zh": "甘肃省",
+                  "en": "Gansu"
+                },
+                "centroid": {
+                  "lat": 40.042,
+                  "lon": 94.8094
+                },
+                "bbox": {
+                  "minLat": 40.042,
+                  "maxLat": 40.042,
+                  "minLon": 94.8094,
+                  "maxLon": 94.8094
+                },
+                "sceneCount": 1,
+                "sceneIds": [
+                  "mogaoku"
+                ],
+                "path": [
+                  "亚洲",
+                  "中国",
+                  "甘肃省"
+                ],
+                "searchKeys": [
+                  "gansu",
+                  "gansusheng",
+                  "gs",
+                  "gss",
+                  "甘肃",
+                  "甘肃省"
+                ],
+                "children": [
+                  {
+                    "id": "jiu-quan-shi",
+                    "level": "city",
+                    "name": {
+                      "zh": "酒泉市",
+                      "en": "Jiuquan"
+                    },
+                    "centroid": {
+                      "lat": 40.042,
+                      "lon": 94.8094
+                    },
+                    "bbox": {
+                      "minLat": 40.042,
+                      "maxLat": 40.042,
+                      "minLon": 94.8094,
+                      "maxLon": 94.8094
+                    },
+                    "sceneCount": 1,
+                    "sceneIds": [
+                      "mogaoku"
+                    ],
+                    "path": [
+                      "亚洲",
+                      "中国",
+                      "甘肃省",
+                      "酒泉市"
+                    ],
+                    "searchKeys": [
+                      "jiuquan",
+                      "jiuquanshi",
+                      "jq",
+                      "jqs",
+                      "酒泉",
+                      "酒泉市"
+                    ],
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "he-nan-sheng",
+                "level": "province",
+                "name": {
+                  "zh": "河南省",
+                  "en": "Henan"
+                },
+                "centroid": {
+                  "lat": 34.7997,
+                  "lon": 114.3101
+                },
+                "bbox": {
+                  "minLat": 34.7973,
+                  "maxLat": 34.802,
+                  "minLon": 114.3073,
+                  "maxLon": 114.313
+                },
+                "sceneCount": 2,
+                "sceneIds": [
+                  "qingming-bianjing",
+                  "qingming-riverside"
+                ],
+                "path": [
+                  "亚洲",
+                  "中国",
+                  "河南省"
+                ],
+                "searchKeys": [
+                  "henan",
+                  "henansheng",
+                  "hn",
+                  "hns",
+                  "河南",
+                  "河南省"
+                ],
+                "children": [
+                  {
+                    "id": "kai-feng-shi",
+                    "level": "city",
+                    "name": {
+                      "zh": "开封市",
+                      "en": "Kaifeng"
+                    },
+                    "centroid": {
+                      "lat": 34.7997,
+                      "lon": 114.3101
+                    },
+                    "bbox": {
+                      "minLat": 34.7973,
+                      "maxLat": 34.802,
+                      "minLon": 114.3073,
+                      "maxLon": 114.313
+                    },
+                    "sceneCount": 2,
+                    "sceneIds": [
+                      "qingming-bianjing",
+                      "qingming-riverside"
+                    ],
+                    "path": [
+                      "亚洲",
+                      "中国",
+                      "河南省",
+                      "开封市"
+                    ],
+                    "searchKeys": [
+                      "kaifeng",
+                      "kaifengshi",
+                      "kf",
+                      "kfs",
+                      "开封",
+                      "开封市"
+                    ],
+                    "children": []
+                  }
+                ]
+              },
+              {
                 "id": "hu-bei-sheng",
                 "level": "province",
                 "name": {
@@ -773,6 +1484,80 @@
                       "wuhanshi",
                       "武汉",
                       "武汉市"
+                    ],
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "jiang-su-sheng",
+                "level": "province",
+                "name": {
+                  "zh": "江苏省",
+                  "en": "Jiangsu"
+                },
+                "centroid": {
+                  "lat": 31.3236,
+                  "lon": 120.625
+                },
+                "bbox": {
+                  "minLat": 31.3236,
+                  "maxLat": 31.3236,
+                  "minLon": 120.625,
+                  "maxLon": 120.625
+                },
+                "sceneCount": 1,
+                "sceneIds": [
+                  "suzhou-museum"
+                ],
+                "path": [
+                  "亚洲",
+                  "中国",
+                  "江苏省"
+                ],
+                "searchKeys": [
+                  "jiangsu",
+                  "jiangsusheng",
+                  "js",
+                  "jss",
+                  "江苏",
+                  "江苏省"
+                ],
+                "children": [
+                  {
+                    "id": "su-zhou-shi",
+                    "level": "city",
+                    "name": {
+                      "zh": "苏州市",
+                      "en": "Suzhou"
+                    },
+                    "centroid": {
+                      "lat": 31.3236,
+                      "lon": 120.625
+                    },
+                    "bbox": {
+                      "minLat": 31.3236,
+                      "maxLat": 31.3236,
+                      "minLon": 120.625,
+                      "maxLon": 120.625
+                    },
+                    "sceneCount": 1,
+                    "sceneIds": [
+                      "suzhou-museum"
+                    ],
+                    "path": [
+                      "亚洲",
+                      "中国",
+                      "江苏省",
+                      "苏州市"
+                    ],
+                    "searchKeys": [
+                      "suzhou",
+                      "suzhoushi",
+                      "sz",
+                      "szs",
+                      "苏州",
+                      "苏州市"
                     ],
                     "children": []
                   }
@@ -859,16 +1644,16 @@
     ],
     "countries": {
       "CN": {
-        "sceneCount": 4,
+        "sceneCount": 8,
         "nameZh": "中国"
       }
     }
   },
   "stats": {
-    "total": 4,
+    "total": 8,
     "byType": {
       "html": 2,
-      "webgl": 2
+      "webgl": 6
     }
   }
 }

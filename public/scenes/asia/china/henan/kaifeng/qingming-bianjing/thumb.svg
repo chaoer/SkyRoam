@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="清明上河·汴京">
+  <defs>
+    <linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c2130"/>
+      <stop offset="0.55" stop-color="#5d4a44"/>
+      <stop offset="1" stop-color="#d9a35f"/>
+    </linearGradient>
+    <linearGradient id="river" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4c6a74"/>
+      <stop offset="1" stop-color="#1f3038"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="200" fill="url(#dusk)"/>
+  <circle cx="252" cy="48" r="18" fill="#f3d79a" opacity="0.8"/>
+  <path d="M0 108 Q50 88 100 104 T200 100 T320 96 V132 H0 Z" fill="#2f3b38" opacity="0.9"/>
+  <rect y="128" width="320" height="72" fill="url(#river)"/>
+  <path d="M40 132 Q160 74 280 132" fill="none" stroke="#b08d5e" stroke-width="7"/>
+  <path d="M40 132 Q160 84 280 132" fill="none" stroke="#d8b982" stroke-width="2.5" opacity="0.8"/>
+  <g stroke="#c8a46a" stroke-width="1.2" opacity="0.9">
+    <line x1="88" y1="118" x2="88" y2="132"/>
+    <line x1="128" y1="104" x2="128" y2="128"/>
+    <line x1="192" y1="104" x2="192" y2="128"/>
+    <line x1="232" y1="118" x2="232" y2="132"/>
+  </g>
+  <g fill="#3a2d24">
+    <path d="M10 128 L24 96 L38 128 Z"/>
+    <path d="M28 128 L40 102 L52 128 Z"/>
+    <rect x="14" y="118" width="30" height="10"/>
+  </g>
+  <g fill="#d9a35f">
+    <rect x="20" y="120" width="4" height="4"/>
+    <rect x="32" y="120" width="4" height="4"/>
+  </g>
+  <g fill="#2b2019">
+    <path d="M250 150 Q262 138 274 150 L270 154 L254 154 Z"/>
+    <rect x="258" y="136" width="2" height="14"/>
+    <path d="M286 158 Q296 148 306 158 L302 162 L290 162 Z"/>
+  </g>
+  <g fill="#c0503c" opacity="0.9">
+    <rect x="296" y="24" width="20" height="20" rx="2"/>
+  </g>
+</svg>

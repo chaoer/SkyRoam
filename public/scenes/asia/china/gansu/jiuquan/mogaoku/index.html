@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>藻井星河</title>
+<meta name="description" content="敦煌莫高窟 · 一座覆斗顶石窟的夜与星空">
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "../../../../../_shared/vendor/three-0.160/build/three.module.js",
+    "three/addons/": "../../../../../_shared/vendor/three-0.160/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="stage"></div>
+<div id="bottomwash"></div>
+
+<div id="ui">
+  <div id="brand">
+    <div class="brand-line">藻井星河</div>
+    <div class="brand-sub">敦煌 · 莫高窟</div>
+    <div class="mini-seal">敦煌</div>
+  </div>
+  <div id="controls">
+    <div class="row">
+      <button id="sound" class="btn">声音 关</button>
+      <button id="explore" class="btn">进洞看</button>
+      <button id="play" class="btn">暂停</button>
+    </div>
+    <div class="row time">
+      <input id="seek" type="range" min="0" max="60" step="0.01" value="0" aria-label="进度">
+      <span id="clock">00:00</span>
+    </div>
+  </div>
+</div>
+
+<div id="subbox"><div id="sub"></div></div>
+
+<div id="title">
+  <div class="vertical">藻井星河</div>
+  <div class="title-seal"><span>星</span><span>河</span></div>
+  <div class="title-meta">敦煌 · 莫高窟</div>
+</div>
+
+<div id="explorebar">
+  <div class="hint">拖动转头 · 滚轮改视角</div>
+  <div class="presets">
+    <button data-preset="藻井" class="btn on">藻井</button>
+    <button data-preset="佛龛" class="btn">佛龛</button>
+    <button data-preset="千佛" class="btn">千佛</button>
+    <button data-preset="回望甬道" class="btn">回望甬道</button>
+    <button id="backfilm" class="btn ghost">返回影片</button>
+  </div>
+</div>
+
+<div id="loading">
+  <div class="load-seal">藻井</div>
+  <div class="load-title">开窟</div>
+  <div class="load-sub">正在绘制壁画与星图</div>
+  <div class="load-line"><span></span></div>
+</div>
+
+<noscript><div class="noscript">需要启用 JavaScript。</div></noscript>
+<script type="module" src="./src/main.js"></script>
+<script>
+/* SkyRoam 宿主桥：就绪与退出协议 */
+(function () {
+  var post = function (type) {
+    if (window.parent === window) return;
+    window.parent.postMessage({ skyroam: type, id: 'mogaoku' }, '*');
+  };
+  window.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') post('exit');
+  });
+  var fired = false;
+  var ready = function () {
+    if (fired) return;
+    fired = true;
+    post('ready');
+  };
+  var tries = 0;
+  var timer = setInterval(function () {
+    if (window.__ready || ++tries > 120) { clearInterval(timer); ready(); }
+  }, 200);
+})();
+</script>
+</body>
+</html>

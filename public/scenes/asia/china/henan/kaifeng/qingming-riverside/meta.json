@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "qingming-riverside",
+  "name": { "zh": "清明上河·汴河", "en": "Along the River · Bianhe", "pinyin": ["qingming", "bianhe"], "initials": ["qmsh", "bh"] },
+  "aliases": ["汴河", "虹桥", "清明上河图"],
+  "type": "webgl",
+  "coords": { "lat": 34.802, "lon": 114.313, "viewZoom": 1.25 },
+  "admin": { "continent": "asia", "countryISO": "CN", "province": "河南省", "city": "开封市", "county": "鼓楼区" },
+  "adminNames": { "zh": ["亚洲", "中国", "河南省", "开封市", "鼓楼区"], "en": ["Asia", "China", "Henan", "Kaifeng", "Gulou"] },
+  "entry": "index.html",
+  "embed": null,
+  "thumbnail": "thumb.svg",
+  "desc": { "zh": "北宋汴河两岸的沿河街市：可沿河行走、入座饮茶、乘船穿过无柱虹桥，切换白昼/月夜与时雨，并可在桥畔看漕船放倒人字桅过桥，把当前视角留成一幅水墨画稿。" },
+  "tags": ["汴河", "虹桥", "北宋", "三维"],
+  "license": { "code": "CC-BY-4.0", "attribution": "chaoer", "sourceUrl": null },
+  "credits": [{ "role": "author", "name": "chaoer" }, { "role": "runtime", "name": "three.js 0.160.0 (MIT)" }],
+  "generator": { "kind": "agent" },
+  "assets": { "format": "webgl", "bytes": 0, "baseUrl": null },
+  "status": "live"
+}
