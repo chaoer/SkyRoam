@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="华为武汉研究所">
+  <defs>
+    <linearGradient id="hwSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#071522" />
+      <stop offset="0.55" stop-color="#0b2631" />
+      <stop offset="1" stop-color="#050f17" />
+    </linearGradient>
+    <linearGradient id="hwGround" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#17453d" />
+      <stop offset="1" stop-color="#0a2725" />
+    </linearGradient>
+    <linearGradient id="hwWater" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#55c4bd" />
+      <stop offset="1" stop-color="#1b5b68" />
+    </linearGradient>
+    <radialGradient id="hwSun" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffe4ad" stop-opacity="0.95" />
+      <stop offset="0.35" stop-color="#e7bd72" stop-opacity="0.45" />
+      <stop offset="1" stop-color="#e7bd72" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="hwFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#07141d" stop-opacity="0" />
+      <stop offset="1" stop-color="#041018" stop-opacity="0.72" />
+    </linearGradient>
+  </defs>
+
+  <rect width="320" height="200" fill="url(#hwSky)" />
+  <circle cx="256" cy="54" r="46" fill="url(#hwSun)" />
+  <circle cx="256" cy="54" r="11" fill="#f6d79a" opacity="0.95" />
+
+  <path d="M0 112 L28 96 50 106 74 92 96 104 120 94 142 106 168 96 194 108 220 98 248 110 276 100 320 112 V200 H0 Z" fill="#0a2027" />
+  <path d="M0 128 L60 116 132 120 200 112 320 122 V200 H0 Z" fill="url(#hwGround)" />
+
+  <path d="M150 118 C158 138 156 158 166 200 L206 200 C194 160 194 138 186 118 Z" fill="url(#hwWater)" opacity="0.9" />
+  <path d="M160 126 C168 146 166 166 176 196" fill="none" stroke="#bff7f0" stroke-width="1.2" opacity="0.45" />
+
+  <!-- left research cluster -->
+  <g>
+    <path d="M42 116 L108 106 124 114 58 124 Z" fill="#eef4f1" />
+    <path d="M52 106 L112 98 128 105 68 113 Z" fill="#f7fbf8" />
+    <path d="M52 106 L52 118 68 127 68 115 Z" fill="#b9c9c4" />
+    <path d="M112 98 L112 110 128 117 128 105 Z" fill="#9fb2ac" />
+    <path d="M58 124 L124 114 124 120 58 130 Z" fill="#c6d4cf" />
+    <path d="M66 116 L112 109" stroke="#8ba19a" stroke-width="1.1" opacity="0.8" />
+    <path d="M66 119 L112 112" stroke="#8ba19a" stroke-width="1.1" opacity="0.5" />
+  </g>
+  <g>
+    <path d="M24 144 L88 135 102 142 38 151 Z" fill="#e4ece8" />
+    <path d="M34 135 L92 127 106 134 48 142 Z" fill="#f2f7f4" />
+    <path d="M34 135 L34 146 48 154 48 143 Z" fill="#adbdb8" />
+    <path d="M92 127 L92 138 106 146 106 135 Z" fill="#95a8a2" />
+  </g>
+
+  <!-- right research cluster -->
+  <g>
+    <path d="M208 126 L274 117 288 124 222 133 Z" fill="#eef4f1" />
+    <path d="M218 117 L278 109 292 116 232 124 Z" fill="#f7fbf8" />
+    <path d="M218 117 L218 128 232 136 232 125 Z" fill="#b9c9c4" />
+    <path d="M278 109 L278 120 292 128 292 116 Z" fill="#9fb2ac" />
+  </g>
+  <g>
+    <path d="M196 160 L262 151 276 158 210 167 Z" fill="#e4ece8" />
+    <path d="M206 151 L266 143 280 150 220 158 Z" fill="#f2f7f4" />
+    <path d="M206 151 L206 162 220 170 220 159 Z" fill="#adbdb8" />
+    <path d="M266 143 L266 154 280 162 280 150 Z" fill="#95a8a2" />
+  </g>
+
+  <!-- meeting center -->
+  <ellipse cx="176" cy="132" rx="17" ry="8" fill="#d3dfda" />
+  <path d="M159 132 V139 A17 8 0 0 0 193 139 V132 Z" fill="#a9bbb5" />
+  <path d="M168 132 A8 4 0 0 1 184 132" fill="none" stroke="#7c978f" stroke-width="1" />
+
+  <!-- trees -->
+  <g fill="#1f5a4b">
+    <circle cx="20" cy="130" r="4" />
+    <circle cx="32" cy="124" r="3" />
+    <circle cx="126" cy="126" r="4" />
+    <circle cx="140" cy="118" r="3" />
+    <circle cx="190" cy="114" r="3" />
+    <circle cx="300" cy="124" r="4" />
+    <circle cx="286" cy="140" r="3" />
+    <circle cx="18" cy="154" r="4" />
+    <circle cx="122" cy="150" r="3" />
+    <circle cx="238" cy="148" r="3" />
+    <circle cx="302" cy="164" r="4" />
+    <circle cx="78" cy="160" r="3" />
+  </g>
+
+  <rect width="320" height="200" fill="url(#hwFade)" />
+  <rect x="20" y="18" width="19" height="19" rx="4" fill="#b23a30" opacity="0.92" />
+  <path d="M25 25h9M25 30h9" stroke="#f3d59b" stroke-width="1.2" stroke-linecap="round" />
+</svg>

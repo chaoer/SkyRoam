@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-06T11:31:29.501Z",
+  "generatedAt": "2026-12-06T12:07:19.059Z",
   "scenes": [
     {
       "schemaVersion": 1,
@@ -615,7 +615,7 @@
         ]
       },
       "entry": "index.html",
-      "thumbnail": "thumb.png",
+      "thumbnail": "thumb.svg",
       "desc": {
         "zh": "华为武汉研究所（九峰三路园区）三维复刻：A/B 区建筑、中央水轴、园区道路与第一人称漫游，支持午后/黄昏/夜景与建筑信息标注。非官方模型，与华为公司无关。"
       },
@@ -659,7 +659,7 @@
       "status": "live",
       "folder": "scenes/asia/china/hubei/wuhan/huawei-wuhan-yanjiusuo",
       "entryPath": "scenes/asia/china/hubei/wuhan/huawei-wuhan-yanjiusuo/index.html",
-      "thumbPath": "scenes/asia/china/hubei/wuhan/huawei-wuhan-yanjiusuo/thumb.png",
+      "thumbPath": "scenes/asia/china/hubei/wuhan/huawei-wuhan-yanjiusuo/thumb.svg",
       "searchKeys": [
         "asia",
         "china",

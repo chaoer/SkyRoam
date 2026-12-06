@@ -235,5 +235,64 @@
 <script src="src/huawei_sign.js"></script>
 <script src="src/world.js"></script>
 <script src="src/main.js"></script>
+<script>
+  (() => {
+    const id = 'huawei-wuhan-yanjiusuo';
+    const embedded = window.parent !== window;
+    if (embedded) {
+      document.documentElement.classList.add('skyroam-embedded');
+      const style = document.createElement('style');
+      style.textContent =
+        'html.skyroam-embedded #brand{top:78px}' +
+        '@media(max-width:760px){html.skyroam-embedded #brand{top:62px;left:14px}}';
+      document.head.appendChild(style);
+    }
+    const post = (type, label) => {
+      if (!embedded) return;
+      window.parent.postMessage(
+        label ? { skyroam: type, id, label } : { skyroam: type, id },
+        '*',
+      );
+    };
+    window.SkyRoam = {
+      ready: () => post('ready'),
+      exit: () => post('exit'),
+      progress: (label) => post('progress', label),
+    };
+    const loader = document.getElementById('loader');
+    const tip = document.getElementById('ldtip');
+    let readySent = false;
+    const sendReady = () => {
+      if (readySent) return;
+      readySent = true;
+      requestAnimationFrame(() => requestAnimationFrame(() => post('ready')));
+    };
+    const sendProgress = () => {
+      const label = tip && tip.textContent ? tip.textContent.trim() : '';
+      post('progress', label || '正在加载华为武汉研究所场景…');
+    };
+    post('progress', '正在加载华为武汉研究所场景…');
+    if (loader) {
+      new MutationObserver(() => {
+        sendProgress();
+        if (
+          loader.classList.contains('done') ||
+          loader.style.display === 'none' ||
+          !loader.isConnected
+        ) {
+          sendReady();
+        }
+      }).observe(loader, {
+        attributes: true,
+        childList: true,
+        subtree: true,
+        characterData: true,
+      });
+      if (loader.classList.contains('done') || loader.style.display === 'none') sendReady();
+    } else {
+      sendReady();
+    }
+  })();
+</script>
 </body>
 </html>

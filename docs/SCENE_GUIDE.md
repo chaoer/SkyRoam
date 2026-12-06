@@ -2,7 +2,7 @@
 
 本指南面向两类场景作者：
 
-- **官方 / 内部作者**：直接向本仓库提交程序化或第三方 WebGL 场景（当前接入：西湖、黄鹤楼、清明上河图·武汉、千里江山图）。
+- **官方 / 内部作者**：直接向本仓库提交程序化或第三方 WebGL 场景（当前接入 9 个，见 README「支持的景点」）。
 - **三方贡献者**：通过 PR 提交自建场景（Agent 生成的网页、3DGS 承载页、视频页、交互网页）。
 
 主站只认识两样东西：`meta.json`（注册信息）与 `index.html`（入口页）。场景内部完全自治，主站不会解析或修改你的资源。
@@ -143,7 +143,7 @@ window.addEventListener('keydown', (e) => {
 
 - 宿主会校验 `event.source === iframe.contentWindow`。
 - 宿主**不会**向 iframe 注入 Esc，避免与场景自身快捷键（如黄鹤楼用 Esc 退出漫步）冲突；返回按钮始终可用。
-- 场景应在**首帧渲染完成**后发送 `{ skyroam: 'ready', id }`（建议 `requestAnimationFrame` 两次）；重型加载/计算期间可发送 `{ skyroam: 'progress', id, label }` 更新宿主加载文案并续期。宿主保持加载层直到 ready，6 秒无 ready/progress 才回退结束加载态，15 秒未触发 iframe load 才报错。`exit` 为可选项；跨域场景必须自行实现。
+- 场景应在**首帧渲染完成**后发送 `{ skyroam: 'ready', id }`（建议 `requestAnimationFrame` 两次）；重型加载/计算期间可发送 `{ skyroam: 'progress', id, label }`。穿越结束后宿主遮罩立即退场，场景自己的加载页接管；`ready` / `progress` 用于生命周期与错误回退，15 秒未触发 iframe load 才报错。`exit` 为可选项；跨域场景必须自行实现。
 - `progress` 只负责更新宿主文案，不会替场景完成计算；如果初始化长时间阻塞主线程，宿主也收不到后续 `progress`。请拆到 Worker、分片执行，或先让出事件循环再上报。
 - 宿主在打开期间暂停主站渲染，返回后恢复镜头位姿；场景无需处理这些。
 
