@@ -6,6 +6,8 @@ SkyRoam 是一个**纯前端、无后端**的云游站点：主站是一颗低�
 
 ![type](https://img.shields.io/badge/前端-纯静态-5fd0c7) ![three](https://img.shields.io/badge/three.js-0.187-0b1b2b)
 
+**在线访问：<https://chaoer.github.io/SkyRoam/>**
+
 ## 快速开始
 
 要求 Node.js ≥ 20。
@@ -19,11 +21,22 @@ npm test           # 单元测试（几何 / 层级聚合 / 搜索 / 清单生�
 npm run validate   # 场景资源门禁：字段、入口、绝对路径、许可证、README 一致性
 ```
 
-部署到子路径时设置 `BASE_PATH`，例如：
+## 部署
+
+站点为纯静态产物，仓库已配置 [GitHub Actions 自动发布](.github/workflows/deploy.yml)：推送到 `main` 后自动执行 `npm ci → npm run validate → npm run build`，并把 `dist/` 发布到 GitHub Pages。
+
+- 线上地址：<https://chaoer.github.io/SkyRoam/>
+- 首次部署需在仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**；之后每次推送 `main` 自动更新，也可在 Actions 页手动 `Run workflow`。
+- 构建使用 vite 默认的相对 base（`./`），无需为 `/SkyRoam/` 子路径做特殊处理，换自定义域名或改仓库名时同样适用。
+
+手动产出一份可放在任意子路径的静态包时，也可以显式指定 `BASE_PATH`：
 
 ```bash
-BASE_PATH=/SkyRoam/ npm run build
+BASE_PATH=/SkyRoam/ npm run build   # 产物输出到 dist/
+npm run preview                      # 本地预览
 ```
+
+除 Pages 外，`dist/` 可直接上传到任意静态托管（对象存储、Nginx、Netlify 等），无服务端依赖。
 
 调试参数（仅用于本地排查）：`?intro=off` 跳过开场直接落到中国视角；`?fog=off` 关闭迷雾；`?sheet=1` 启动后直接打开目的地目录。
 
@@ -65,7 +78,7 @@ SkyRoam/
 
 ## 支持的景点
 
-当前收录 9 个接入场景：西湖、黄鹤楼与华为武汉研究所为可交互 WebGL 数字孪生/园区复刻场景；苏州博物馆·片石假山、莫高窟·藻井星河与清明上河·汴京为程序化生成的 WebGL 漫游场景；清明上河·汴河为手卷式入口，点「穿越」在新标签页打开原作者的公开体验；清明上河图·武汉与千里江山图为 p5.js 程序绘制的交互长卷，打开即自动逐道工序绘制，也可拖动进度条回看任意工序。覆盖 `亚洲 > 中国 > 省 > 市` 索引。
+当前收录 9 个接入场景：西湖、黄鹤楼与华为武汉研究所为可交互 WebGL 数字孪生/园区复刻场景；苏州博物馆·片石假山、莫高窟·藻井星河与清明上河·汴京为程序化生成的 WebGL 漫游场景；清明上河·汴河为手卷式入口，点「穿越」在新标签页打开原作者的公开体验；清明上河图·武汉与千里江山图为 p5.js 程序绘制的交互长卷，可自动播放并逐道工序绘制，也可拖动进度条或点击工序回看。覆盖 `亚洲 > 中国 > 省 > 市` 索引。
 
 | 景点 | id | 地区（洲/国/省/市） | 类型 | 入口 | 来源 / 作者 | 许可 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -79,7 +92,7 @@ SkyRoam/
 | 清明上河·汴京 | `qingming-bianjing` | 亚洲 / 中国 / 河南省 / 开封市 / 龙亭区 | WebGL | `scenes/asia/china/henan/kaifeng/qingming-bianjing/index.html` | SilentFleetKK（经授权收录） | 未声明 |
 | 清明上河·汴河 | `qingming-riverside` | 亚洲 / 中国 / 河南省 / 开封市 / 鼓楼区 | HTML | `scenes/asia/china/henan/kaifeng/qingming-riverside/index.html` | 场景提供者 / chaoer | CC-BY-4.0 |
 
-> 九个接入场景均为风格化数字孪生/演绎，并非对真实景点或原作的精确复原。清明上河图·武汉与千里江山图为程序生成的长卷，已移除原页的 WebM 录制功能，仅保留自动播放、镜头展卷与工序回看。苏州博物馆·片石假山、莫高窟·藻井星河、清明上河·汴河与华为武汉研究所由场景提供者 chaoer 提供；清明上河·汴京为经授权收录的第三方作品。
+> 九个接入场景均为风格化数字孪生/演绎，并非对真实景点或原作的精确复原。清明上河图·武汉与千里江山图为程序生成的长卷，当前保留自动播放、镜头展卷与工序回看；不提供 WebM 录制/导出入口。苏州博物馆·片石假山、莫高窟·藻井星河、清明上河·汴河与华为武汉研究所由场景提供者 chaoer 提供；清明上河·汴京为经授权收录的第三方作品。
 >
 > 如原作者认为本仓库的收录或展示方式存在侵权，请联系删除，我们会及时处理。
 
@@ -88,7 +101,7 @@ SkyRoam/
 - 西湖：场景提供者 chaoer；单文件 HTML，three.js r128 / Tailwind / Lucide 已本地 vendor 到场景目录（各自许可见 `vendor/`），运行时无外部请求。
 - 黄鹤楼：场景提供者 chaoer；自带本地 three.js r160 与全部静态资源，运行时无外部依赖。
 - 华为武汉研究所：由场景提供者 chaoer 提供（场景代码 CC-BY-4.0）；A/B 区建筑轮廓来自 OpenStreetMap contributors（ODbL），底图卫星影像来自 Google / Esri World Imagery，three.js r147（MIT）随页面本地 vendor，运行时无外部请求。该场景为建筑体量研究与可视化练习，**非官方模型，与华为公司无关**；卫星影像仅按相应服务条款用于自用标注与研究，公开部署前请自行确认影像授权。
-- 清明上河图·武汉、千里江山图：取自 [ALIGN 项目](https://github.com/wanshuiyin/ALIGN-Agentic-Loop-Image-GeneratioN) 的 `examples/qingming-wuhan` 与 `examples/qianli-process`（MIT，作者 Yang Ruofeng）；p5.js 1.9.4（LGPL-2.1）已本地 vendor 到各自场景目录；Ma Shan Zheng 笔触字体已按实际用字切分为本地 woff2 子集（`scenes/_shared/vendor/msz/`，SIL OFL-1.1），运行时无外部请求；页面打开即自动播放，原页的 WebM 录制功能已删除。
+- 清明上河图·武汉、千里江山图：取自 [ALIGN 项目](https://github.com/wanshuiyin/ALIGN-Agentic-Loop-Image-GeneratioN) 的 `examples/qingming-wuhan` 与 `examples/qianli-process`（MIT，作者 Yang Ruofeng）；p5.js 1.9.4（LGPL-2.1）已本地 vendor 到各自场景目录；Ma Shan Zheng 笔触字体已按实际用字切分为本地 woff2 子集（`scenes/_shared/vendor/msz/`，SIL OFL-1.1），运行时无外部请求；页面打开即自动播放，当前版本保留镜头展卷与工序回看，不提供 WebM 录制/导出功能。
 - 苏州博物馆·片石假山、莫高窟·藻井星河：由场景提供者 chaoer 提供（CC-BY-4.0）；原页经 jsDelivr 引入的 three.js 0.160.0（MIT）已本地化到 `scenes/_shared/vendor/three-0.160/`，运行时无外部请求。
 - 清明上河·汴京：取自 [SilentFleetKK/qingming-bianjing](https://github.com/SilentFleetKK/qingming-bianjing) 的 `opus-5.5/qingming-bianjing.html`（作者未声明许可证，经项目方授权收录）；three.js 0.160.0 与字体随页面本地 vendor，运行时无外部请求；已移除页面内的分享卡片、canonical 外链、站外社交元信息与截图保存按钮。
 - 清明上河·汴河：本场景仅为一页手卷式入口，点「穿越」在新标签页打开 [xianxie6/qingming-riverside](https://xianxie6.github.io/qingming-riverside/) 的公开演示；未复制、修改或再分发其任何代码与素材，页面与文案为本项目原创（CC-BY-4.0）。该仓库 LICENSE 明确暂未授予复制、修改、再分发许可，本场景不作商业用途；如原作者有异议将立即移除。后续持续跟踪该仓库的许可证变化，若获得授权可再评估更深度的接入方式。
