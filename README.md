@@ -4,9 +4,7 @@
 
 SkyRoam 是一个**纯前端、无后端**的云游站点：主站是一颗低多边形卡通三维地球，全球景点以真实经纬度落在球面上；点击景点会经过统一的「时空穿越」过渡，进入该景点的独立网页场景（WebGL 场景、3DGS 实景、视频或任意交互网页），以全屏 iframe 承载。未探索区域被厚重云雾笼罩；到访景点后按所在省份整块驱散迷雾，并在边界叠加金色描边，不使用圆形光晕。大陆带地貌配色与起伏，叠加国境线与中国省级行政区划。
 
-![type](https://img.shields.io/badge/前端-纯静态-5fd0c7) ![three](https://img.shields.io/badge/three.js-0.187-0b1b2b)
-
-**在线访问：<https://chaoer.github.io/SkyRoam/>**
+![type](https://img.shields.io/badge/前端-纯静态-5fd0c7) ![three](https://img.shields.io/badge/three.js-0.187-0b1b2b) [![在线访问](https://img.shields.io/badge/在线访问-chaoer.github.io%2FSkyRoam-5fd0c7)](https://chaoer.github.io/SkyRoam/)
 
 ## 快速开始
 
