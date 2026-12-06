@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-06T10:37:08.042Z",
+  "generatedAt": "2026-12-06T11:31:29.501Z",
   "scenes": [
     {
       "schemaVersion": 1,
@@ -566,6 +566,165 @@
     },
     {
       "schemaVersion": 1,
+      "id": "huawei-wuhan-yanjiusuo",
+      "name": {
+        "zh": "华为武汉研究所",
+        "en": "Huawei Wuhan Research Institute",
+        "pinyin": [
+          "huaweiwuhanyanjiusuo",
+          "wuyansuo"
+        ],
+        "initials": [
+          "hwwhyjs"
+        ]
+      },
+      "aliases": [
+        "华为武汉基地",
+        "九峰三路园区",
+        "华为武研所",
+        "武汉研究所",
+        "wuyansuo"
+      ],
+      "type": "webgl",
+      "coords": {
+        "lat": 30.4969,
+        "lon": 114.5295,
+        "viewZoom": 1.25
+      },
+      "admin": {
+        "continent": "asia",
+        "countryISO": "CN",
+        "province": "湖北省",
+        "city": "武汉市",
+        "county": "江夏区"
+      },
+      "adminNames": {
+        "zh": [
+          "亚洲",
+          "中国",
+          "湖北省",
+          "武汉市",
+          "江夏区"
+        ],
+        "en": [
+          "Asia",
+          "China",
+          "Hubei",
+          "Wuhan",
+          "Jiangxia"
+        ]
+      },
+      "entry": "index.html",
+      "thumbnail": "thumb.png",
+      "desc": {
+        "zh": "华为武汉研究所（九峰三路园区）三维复刻：A/B 区建筑、中央水轴、园区道路与第一人称漫游，支持午后/黄昏/夜景与建筑信息标注。非官方模型，与华为公司无关。"
+      },
+      "tags": [
+        "园区",
+        "建筑",
+        "数字孪生",
+        "科技"
+      ],
+      "license": {
+        "code": "CC-BY-4.0",
+        "attribution": "场景提供者 chaoer；卫星影像 Google/Esri，OSM 数据 ODbL，three.js r147 MIT",
+        "sourceUrl": null
+      },
+      "credits": [
+        {
+          "role": "provider",
+          "name": "chaoer"
+        },
+        {
+          "role": "data",
+          "name": "OpenStreetMap contributors (ODbL)"
+        },
+        {
+          "role": "imagery",
+          "name": "Google / Esri World Imagery (subject to their terms)"
+        },
+        {
+          "role": "runtime",
+          "name": "three.js r147 (MIT)"
+        }
+      ],
+      "generator": {
+        "kind": "agent"
+      },
+      "assets": {
+        "format": "webgl",
+        "bytes": 0,
+        "baseUrl": null
+      },
+      "status": "live",
+      "folder": "scenes/asia/china/hubei/wuhan/huawei-wuhan-yanjiusuo",
+      "entryPath": "scenes/asia/china/hubei/wuhan/huawei-wuhan-yanjiusuo/index.html",
+      "thumbPath": "scenes/asia/china/hubei/wuhan/huawei-wuhan-yanjiusuo/thumb.png",
+      "searchKeys": [
+        "asia",
+        "china",
+        "hb",
+        "hbs",
+        "huaweiwuhanjidi",
+        "huaweiwuhanresearchinstitute",
+        "huaweiwuhanyanjiusuo",
+        "huaweiwuyansuo",
+        "hubei",
+        "hubeisheng",
+        "hwwhjd",
+        "hwwhyjs",
+        "hwwys",
+        "jfsly",
+        "jfslyq",
+        "jiangxia",
+        "jiangxiaqu",
+        "jianzhu",
+        "jiufengsanluyuan",
+        "jiufengsanluyuanqu",
+        "jx",
+        "jxq",
+        "jz",
+        "keji",
+        "kj",
+        "shuziluansheng",
+        "szls",
+        "wh",
+        "whs",
+        "whyjs",
+        "wuhan",
+        "wuhanshi",
+        "wuhanyanjiusuo",
+        "wuyansuo",
+        "yazhou",
+        "yq",
+        "yuan",
+        "yuanqu",
+        "yz",
+        "zg",
+        "zhongguo",
+        "中国",
+        "九峰三路园",
+        "九峰三路园区",
+        "亚洲",
+        "华为武汉基地",
+        "华为武汉研究所",
+        "华为武研所",
+        "园",
+        "园区",
+        "建筑",
+        "数字孪生",
+        "武汉",
+        "武汉市",
+        "武汉研究所",
+        "江夏",
+        "江夏区",
+        "湖北",
+        "湖北省",
+        "科技"
+      ]
+    },
+    {
+      "schemaVersion": 1,
       "id": "qingming-wuhan",
       "name": {
         "zh": "清明上河图·武汉",
@@ -1127,8 +1286,8 @@
           "en": "Asia"
         },
         "centroid": {
-          "lat": 34.2443,
-          "lon": 113.9059
+          "lat": 33.8253,
+          "lon": 113.9783
         },
         "bbox": {
           "minLat": 30.2489,
@@ -1136,12 +1295,13 @@
           "minLon": 94.8094,
           "maxLon": 120.625
         },
-        "sceneCount": 8,
+        "sceneCount": 9,
         "sceneIds": [
           "qianli-jiangshan",
           "mogaoku",
           "qingming-bianjing",
           "qingming-riverside",
+          "huawei-wuhan-yanjiusuo",
           "qingming-wuhan",
           "yellow-crane-tower",
           "suzhou-museum",
@@ -1165,8 +1325,8 @@
               "en": "China"
             },
             "centroid": {
-              "lat": 34.2443,
-              "lon": 113.9059
+              "lat": 33.8253,
+              "lon": 113.9783
             },
             "bbox": {
               "minLat": 30.2489,
@@ -1174,12 +1334,13 @@
               "minLon": 94.8094,
               "maxLon": 120.625
             },
-            "sceneCount": 8,
+            "sceneCount": 9,
             "sceneIds": [
               "qianli-jiangshan",
               "mogaoku",
               "qingming-bianjing",
               "qingming-riverside",
+              "huawei-wuhan-yanjiusuo",
               "qingming-wuhan",
               "yellow-crane-tower",
               "suzhou-museum",
@@ -1428,17 +1589,18 @@
                   "en": "Hubei"
                 },
                 "centroid": {
-                  "lat": 30.5477,
-                  "lon": 114.298
+                  "lat": 30.5308,
+                  "lon": 114.3752
                 },
                 "bbox": {
-                  "minLat": 30.5449,
+                  "minLat": 30.4969,
                   "maxLat": 30.5504,
                   "minLon": 114.2934,
-                  "maxLon": 114.3026
+                  "maxLon": 114.5295
                 },
-                "sceneCount": 2,
+                "sceneCount": 3,
                 "sceneIds": [
+                  "huawei-wuhan-yanjiusuo",
                   "qingming-wuhan",
                   "yellow-crane-tower"
                 ],
@@ -1464,17 +1626,18 @@
                       "en": "Wuhan"
                     },
                     "centroid": {
-                      "lat": 30.5477,
-                      "lon": 114.298
+                      "lat": 30.5308,
+                      "lon": 114.3752
                     },
                     "bbox": {
-                      "minLat": 30.5449,
+                      "minLat": 30.4969,
                       "maxLat": 30.5504,
                       "minLon": 114.2934,
-                      "maxLon": 114.3026
+                      "maxLon": 114.5295
                     },
-                    "sceneCount": 2,
+                    "sceneCount": 3,
                     "sceneIds": [
+                      "huawei-wuhan-yanjiusuo",
                       "qingming-wuhan",
                       "yellow-crane-tower"
                     ],
@@ -1651,16 +1814,16 @@
     ],
     "countries": {
       "CN": {
-        "sceneCount": 8,
+        "sceneCount": 9,
         "nameZh": "中国"
       }
     }
   },
   "stats": {
-    "total": 8,
+    "total": 9,
     "byType": {
       "html": 3,
-      "webgl": 5
+      "webgl": 6
     }
   }
 }

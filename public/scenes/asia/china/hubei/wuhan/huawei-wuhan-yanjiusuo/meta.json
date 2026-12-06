@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "id": "huawei-wuhan-yanjiusuo",
+  "name": {
+    "zh": "华为武汉研究所",
+    "en": "Huawei Wuhan Research Institute",
+    "pinyin": ["huaweiwuhanyanjiusuo", "wuyansuo"],
+    "initials": ["hwwhyjs"]
+  },
+  "aliases": ["华为武汉基地", "九峰三路园区", "华为武研所", "武汉研究所", "wuyansuo"],
+  "type": "webgl",
+  "coords": { "lat": 30.4969, "lon": 114.5295, "viewZoom": 1.25 },
+  "admin": {
+    "continent": "asia",
+    "countryISO": "CN",
+    "province": "湖北省",
+    "city": "武汉市",
+    "county": "江夏区"
+  },
+  "adminNames": {
+    "zh": ["亚洲", "中国", "湖北省", "武汉市", "江夏区"],
+    "en": ["Asia", "China", "Hubei", "Wuhan", "Jiangxia"]
+  },
+  "entry": "index.html",
+  "thumbnail": "thumb.png",
+  "desc": {
+    "zh": "华为武汉研究所（九峰三路园区）三维复刻：A/B 区建筑、中央水轴、园区道路与第一人称漫游，支持午后/黄昏/夜景与建筑信息标注。非官方模型，与华为公司无关。"
+  },
+  "tags": ["园区", "建筑", "数字孪生", "科技"],
+  "license": {
+    "code": "CC-BY-4.0",
+    "attribution": "场景提供者 chaoer；卫星影像 Google/Esri，OSM 数据 ODbL，three.js r147 MIT",
+    "sourceUrl": null
+  },
+  "credits": [
+    { "role": "provider", "name": "chaoer" },
+    { "role": "data", "name": "OpenStreetMap contributors (ODbL)" },
+    { "role": "imagery", "name": "Google / Esri World Imagery (subject to their terms)" },
+    { "role": "runtime", "name": "three.js r147 (MIT)" }
+  ],
+  "generator": { "kind": "agent" },
+  "assets": { "format": "webgl", "bytes": 0, "baseUrl": null },
+  "status": "live"
+}

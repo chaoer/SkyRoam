@@ -65,12 +65,13 @@ SkyRoam/
 
 ## 支持的景点
 
-当前收录 8 个接入场景：西湖与黄鹤楼为可交互 WebGL 数字孪生场景；苏州博物馆·片石假山、莫高窟·藻井星河与清明上河·汴京为程序化生成的 WebGL 漫游场景；清明上河·汴河为手卷式入口，点「穿越」在新标签页打开原作者的公开体验；清明上河图·武汉与千里江山图为 p5.js 程序绘制的交互长卷，打开即自动逐道工序绘制，也可拖动进度条回看任意工序。覆盖 `亚洲 > 中国 > 省 > 市` 索引。
+当前收录 9 个接入场景：西湖、黄鹤楼与华为武汉研究所为可交互 WebGL 数字孪生/园区复刻场景；苏州博物馆·片石假山、莫高窟·藻井星河与清明上河·汴京为程序化生成的 WebGL 漫游场景；清明上河·汴河为手卷式入口，点「穿越」在新标签页打开原作者的公开体验；清明上河图·武汉与千里江山图为 p5.js 程序绘制的交互长卷，打开即自动逐道工序绘制，也可拖动进度条回看任意工序。覆盖 `亚洲 > 中国 > 省 > 市` 索引。
 
 | 景点 | id | 地区（洲/国/省/市） | 类型 | 入口 | 来源 / 作者 | 许可 |
 | --- | --- | --- | --- | --- | --- | --- |
 | 西湖 | `west-lake` | 亚洲 / 中国 / 浙江省 / 杭州市 / 西湖区 | WebGL | `scenes/asia/china/zhejiang/hangzhou/west-lake/index.html` | 场景提供者 / chaoer | CC-BY-4.0 |
 | 黄鹤楼 | `yellow-crane-tower` | 亚洲 / 中国 / 湖北省 / 武汉市 / 武昌区 | WebGL | `scenes/asia/china/hubei/wuhan/yellow-crane-tower/index.html` | 场景提供者 / chaoer | CC-BY-4.0 |
+| 华为武汉研究所 | `huawei-wuhan-yanjiusuo` | 亚洲 / 中国 / 湖北省 / 武汉市 / 江夏区 | WebGL | `scenes/asia/china/hubei/wuhan/huawei-wuhan-yanjiusuo/index.html` | 场景提供者 / chaoer | CC-BY-4.0 |
 | 清明上河图·武汉 | `qingming-wuhan` | 亚洲 / 中国 / 湖北省 / 武汉市 / 武昌区 | HTML | `scenes/asia/china/hubei/wuhan/qingming-wuhan/index.html` | ALIGN / Yang Ruofeng | MIT |
 | 千里江山图 | `qianli-jiangshan` | 亚洲 / 中国 / 北京市 / 北京市 / 东城区 | HTML | `scenes/asia/china/beijing/beijing/qianli-jiangshan/index.html` | ALIGN / Yang Ruofeng | MIT |
 | 苏州博物馆·片石假山 | `suzhou-museum` | 亚洲 / 中国 / 江苏省 / 苏州市 / 姑苏区 | WebGL | `scenes/asia/china/jiangsu/suzhou/suzhou-museum/index.html` | 场景提供者 / chaoer | CC-BY-4.0 |
@@ -78,7 +79,7 @@ SkyRoam/
 | 清明上河·汴京 | `qingming-bianjing` | 亚洲 / 中国 / 河南省 / 开封市 / 龙亭区 | WebGL | `scenes/asia/china/henan/kaifeng/qingming-bianjing/index.html` | SilentFleetKK（经授权收录） | 未声明 |
 | 清明上河·汴河 | `qingming-riverside` | 亚洲 / 中国 / 河南省 / 开封市 / 鼓楼区 | HTML | `scenes/asia/china/henan/kaifeng/qingming-riverside/index.html` | 场景提供者 / chaoer | CC-BY-4.0 |
 
-> 八个接入场景均为风格化数字孪生/演绎，并非对真实景点或原作的精确复原。清明上河图·武汉与千里江山图为程序生成的长卷，已移除原页的 WebM 录制功能，仅保留自动播放、镜头展卷与工序回看。苏州博物馆·片石假山、莫高窟·藻井星河与清明上河·汴河由场景提供者 chaoer 提供；清明上河·汴京为经授权收录的第三方作品。
+> 九个接入场景均为风格化数字孪生/演绎，并非对真实景点或原作的精确复原。清明上河图·武汉与千里江山图为程序生成的长卷，已移除原页的 WebM 录制功能，仅保留自动播放、镜头展卷与工序回看。苏州博物馆·片石假山、莫高窟·藻井星河、清明上河·汴河与华为武汉研究所由场景提供者 chaoer 提供；清明上河·汴京为经授权收录的第三方作品。
 >
 > 如原作者认为本仓库的收录或展示方式存在侵权，请联系删除，我们会及时处理。
 
@@ -86,6 +87,7 @@ SkyRoam/
 
 - 西湖：场景提供者 chaoer；单文件 HTML，three.js r128 / Tailwind / Lucide 已本地 vendor 到场景目录（各自许可见 `vendor/`），运行时无外部请求。
 - 黄鹤楼：场景提供者 chaoer；自带本地 three.js r160 与全部静态资源，运行时无外部依赖。
+- 华为武汉研究所：由场景提供者 chaoer 提供（场景代码 CC-BY-4.0）；A/B 区建筑轮廓来自 OpenStreetMap contributors（ODbL），底图卫星影像来自 Google / Esri World Imagery，three.js r147（MIT）随页面本地 vendor，运行时无外部请求。该场景为建筑体量研究与可视化练习，**非官方模型，与华为公司无关**；卫星影像仅按相应服务条款用于自用标注与研究，公开部署前请自行确认影像授权。
 - 清明上河图·武汉、千里江山图：取自 [ALIGN 项目](https://github.com/wanshuiyin/ALIGN-Agentic-Loop-Image-GeneratioN) 的 `examples/qingming-wuhan` 与 `examples/qianli-process`（MIT，作者 Yang Ruofeng）；p5.js 1.9.4（LGPL-2.1）已本地 vendor 到各自场景目录；Ma Shan Zheng 笔触字体已按实际用字切分为本地 woff2 子集（`scenes/_shared/vendor/msz/`，SIL OFL-1.1），运行时无外部请求；页面打开即自动播放，原页的 WebM 录制功能已删除。
 - 苏州博物馆·片石假山、莫高窟·藻井星河：由场景提供者 chaoer 提供（CC-BY-4.0）；原页经 jsDelivr 引入的 three.js 0.160.0（MIT）已本地化到 `scenes/_shared/vendor/three-0.160/`，运行时无外部请求。
 - 清明上河·汴京：取自 [SilentFleetKK/qingming-bianjing](https://github.com/SilentFleetKK/qingming-bianjing) 的 `opus-5.5/qingming-bianjing.html`（作者未声明许可证，经项目方授权收录）；three.js 0.160.0 与字体随页面本地 vendor，运行时无外部请求；已移除页面内的分享卡片、canonical 外链、站外社交元信息与截图保存按钮。
@@ -101,7 +103,7 @@ SkyRoam/
 
 - **开场**：深空中地球被拉近，整颗星球完整入画，镜头穿过云雾聚焦中国，光点逐一亮起；首次进入某省的场景时该省永久散雾。
 - **浏览**：拖拽旋转、滚轮 / 双指缩放；POI 按相机高度在洲 → 国 → 省 → 市 → 点位之间自动聚合。
-- **目的地目录**：底部「发现目的地」打开场景画廊，4×2 卡片展示所属省市、场景类型与到访状态，点击即穿越；Esc 或点击遮罩关闭。
+- **目的地目录**：底部「发现目的地」打开场景画廊，4 列卡片展示所属省市、场景类型与到访状态，点击即穿越；Esc 或点击遮罩关闭。
 - **搜索**：支持中文、英文、拼音全拼与首字母（如 `西湖`、`xihu`、`hhl`）；无景点国家会飞抵并提示「尚未探索」。
 - **穿越**：点击点位飞近后进入场景；同一位置多个景点会弹出「黑洞环」选择器，每张卡片的文字标记下方带一枚黑洞环，点击即坠入。穿越是约 0.9s 的过场动画；动画播完后宿主遮罩立即退场，由**场景自己的加载页**接管，宿主只保留返回按钮与标题。场景仍通过 `ready` / `progress` / `exit` 与宿主握手：`progress` / `ready` 用于生命周期与错误回退，15s 未 load 才进入错误态。
 - **返回**：点击左上角返回按钮，逆向穿越回到进入前的镜头位姿。Esc 交给场景自行处理（部分场景用 Esc 退出漫步/面板）。
@@ -141,9 +143,9 @@ SkyRoam/
 - [x] POI 层级聚合、缩略图标记、黑洞环选择器
 - [x] 中文 / 英文 / 拼音 / 首字母与区域检索
 - [x] 省级矢量散雾、金色省界、开场穿雾运镜
-- [x] 西湖、黄鹤楼、清明上河图·武汉、千里江山图四个场景接入；单 iframe 门户、ready/progress 协议、返回按钮
+- [x] 西湖、黄鹤楼、华为武汉研究所等 9 个场景接入；单 iframe 门户、ready/progress 协议、返回按钮
 - [x] visited 持久化、深链、WebGL 降级、404 探测
-- [x] 验收：34 项单测、4 场景校验、构建、子路径构建、门户端到端
+- [x] 验收：34 项单测、9 场景校验、构建、子路径构建、门户端到端
 - [ ] 帧率与低端移动设备性能基线
 - [ ] 真机 iOS Safari 发布前复核（本环境无 iOS/Safari，按决定跳过）
 - [x] 黑洞环真实数据触发（黄鹤楼与清明上河图·武汉相距约 1.1km，弹出 2 张卡片）
