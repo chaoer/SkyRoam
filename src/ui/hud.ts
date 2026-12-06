@@ -12,6 +12,7 @@ export interface HudHandlers {
 
 export class Hud {
   private readonly progressEl = document.getElementById('progress') as HTMLElement;
+  private readonly voyageFill = document.getElementById('voyage-fill') as SVGCircleElement | null;
   private readonly breadcrumbEl = document.getElementById('breadcrumb') as HTMLElement;
 
   constructor(private handlers: HudHandlers) {
@@ -20,6 +21,14 @@ export class Hud {
 
   setProgress(visited: number, total: number): void {
     this.progressEl.innerHTML = `已云游 <b>${visited}</b> / <b>${total}</b>`;
+    this.progressEl.classList.toggle('complete', total > 0 && visited >= total);
+    if (this.voyageFill) {
+      const radius = 15;
+      const circumference = 2 * Math.PI * radius;
+      const ratio = total > 0 ? Math.min(1, visited / total) : 0;
+      this.voyageFill.style.strokeDasharray = `${circumference.toFixed(2)}`;
+      this.voyageFill.style.strokeDashoffset = `${(circumference * (1 - ratio)).toFixed(2)}`;
+    }
   }
 
   setBreadcrumb(items: CrumbItem[]): void {

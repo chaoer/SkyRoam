@@ -1,5 +1,5 @@
 import './styles.css';
-import { CAMERA, TIMING, ZOOM_IN_DISTANCE } from './config';
+import { CAMERA, TIMING, ZOOM_IN_DISTANCE, heroDistance } from './config';
 import { Stage } from './core/stage';
 import { VisitStore } from './core/store';
 import { CameraRig } from './globe/camera';
@@ -21,6 +21,7 @@ import type {
 } from './data/types';
 import { Portal } from './portal/portal';
 import { Warp } from './transition/warp';
+import { Destinations } from './ui/destinations';
 import { Hud } from './ui/hud';
 import { Picker } from './ui/picker';
 import { SearchUI } from './ui/search';
@@ -72,12 +73,16 @@ async function boot(): Promise<void> {
 
   const rig = new CameraRig(stage.camera, stage.renderer.domElement);
   const globe = await createGlobe(stage.scene);
+  // 桌面端让整颗地球完整入画；窄屏按横向视场自动拉远，避免裁掉地球。
+  const hero = Math.max(3.35, heroDistance(window.innerWidth, window.innerHeight, 0.96));
+  let currentHero = hero;
 
   const fog = new FogLayer(stage.scene);
   const store = new VisitStore();
   const warp = new Warp(byId<HTMLCanvasElement>('warp'));
 
   const sceneMap = new Map(manifest.scenes.map((scene) => [scene.id, scene]));
+  let destinations: Destinations | null = null;
 
   let regionOutline: ReturnType<typeof createRegionOutline> = null;
 
@@ -90,6 +95,16 @@ async function boot(): Promise<void> {
     onClosed: () => {
       markersRoot.focus?.({ preventScroll: true });
     },
+  });
+
+  // 横竖屏切换 / 窗口缩放时，如果用户仍停在主屏构图距离，就重新把整颗地球装回画面。
+  window.addEventListener('resize', () => {
+    const nextHero = Math.max(3.35, heroDistance(window.innerWidth, window.innerHeight, 0.96));
+    if (!portal.isOpen && !rig.isFlying && Math.abs(rig.distance - currentHero) < 0.4) {
+      stage.camera.position.setLength(nextHero);
+      rig.controls.update();
+    }
+    currentHero = nextHero;
   });
 
   const picker = new Picker({
@@ -118,6 +133,7 @@ async function boot(): Promise<void> {
     store.mark(scene.id);
     updateFogVisited(true);
     setBreadcrumbForScene(scene);
+    destinations?.refresh();
   }
 
   function chainFor(target: RegionNode): RegionNode[] {
@@ -178,11 +194,19 @@ async function boot(): Promise<void> {
     onReset: () => {
       store.reset();
       updateFogVisited(false);
+      destinations?.refresh();
       showToast('探索进度已重置，迷雾重新聚拢');
     },
     onCrumb: (node) => {
       void focusRegion(node);
     },
+  });
+
+  destinations = new Destinations(manifest, {
+    onSelect: (scene) => {
+      void enterScene(scene, { fly: true });
+    },
+    isVisited: (id) => store.has(id),
   });
 
   function updateFogVisited(animate = false): void {
@@ -239,6 +263,9 @@ async function boot(): Promise<void> {
   const params = new URLSearchParams(window.location.search);
   const skipCinematic = params.get('intro') === 'off';
   if (params.get('fog') === 'off') fog.setEnabled(false);
+  if (params.get('sheet') === '1') {
+    window.setTimeout(() => destinations?.show(), 700);
+  }
   (window as Window & { __skyroam?: unknown }).__skyroam = {
     stage,
     rig,
@@ -253,6 +280,7 @@ async function boot(): Promise<void> {
 
   stage.onFrame((_dt, elapsed, now) => {
     rig.update(now);
+    globe.update(elapsed);
     fog.update(elapsed, rig.distance);
     markers.update(stage.camera, now);
   });
@@ -260,12 +288,13 @@ async function boot(): Promise<void> {
 
   if (skipCinematic) {
     intro.classList.add('done');
+    document.body.classList.add('ready');
     markersRoot.style.opacity = '1';
     rig.setPose(
       latLonToVector3(
         CAMERA.introTarget.lat,
         CAMERA.introTarget.lon,
-        CAMERA.introTarget.distance,
+        hero,
       ),
     );
     fog.setOpacity(1);
@@ -275,13 +304,17 @@ async function boot(): Promise<void> {
     const flight = rig.flyTo(
       CAMERA.introTarget.lat,
       CAMERA.introTarget.lon,
-      CAMERA.introTarget.distance,
+      hero,
       introDuration,
     );
     window.setTimeout(
       () => {
         intro.classList.add('done');
-        markersRoot.style.opacity = '1';
+        document.body.classList.add('ready');
+        // 等开场遮罩淡出后再让光点浮现，避免透过半透明开场层看到一团标记。
+        window.setTimeout(() => {
+          markersRoot.style.opacity = '1';
+        }, reduceMotion ? 120 : 950);
       },
       reduceMotion ? 180 : 700,
     );
@@ -292,6 +325,7 @@ async function boot(): Promise<void> {
       skipped = true;
       rig.skipFlight();
       intro.classList.add('done');
+      document.body.classList.add('ready');
       markersRoot.style.opacity = '1';
     };
     window.addEventListener('pointerdown', skipIntro, { once: true, passive: true });

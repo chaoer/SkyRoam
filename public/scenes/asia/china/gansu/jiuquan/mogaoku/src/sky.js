@@ -81,6 +81,41 @@ function makeLabelTexture(text, color, size = 150, seal = false) {
   return t;
 }
 
+function makeSealTexture(text) {
+  const W = 256, H = 300;
+  const c = canvas(W, H);
+  const x = c.getContext('2d');
+  x.clearRect(0, 0, W, H);
+  // 朱印底
+  x.fillStyle = 'rgba(156,44,30,.92)';
+  x.fillRect(46, 34, 164, 164);
+  x.strokeStyle = 'rgba(244,224,192,.5)';
+  x.lineWidth = 4;
+  x.strokeRect(54, 42, 148, 148);
+  // 印文
+  x.textAlign = 'center';
+  x.textBaseline = 'middle';
+  x.fillStyle = 'rgba(248,236,214,.96)';
+  x.font = '58px "AR PL UKai CN","KaiTi","STKaiti","Noto Serif CJK SC",serif';
+  const chars = [...text];
+  chars.forEach((ch, i) => {
+    x.fillText(ch, W / 2, 84 + i * 68);
+  });
+  // 印泥剥蚀
+  const r = mulberry32(77);
+  x.globalCompositeOperation = 'destination-out';
+  for (let i = 0; i < 40; i++) {
+    x.fillStyle = `rgba(0,0,0,${.08 + r() * .3})`;
+    x.beginPath();
+    x.arc(46 + r() * 164, 34 + r() * 164, .6 + r() * 2.6, 0, TAU);
+    x.fill();
+  }
+  x.globalCompositeOperation = 'source-over';
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
 function makeSkyDome() {
   const geo = new THREE.SphereGeometry(R_SKY, 48, 32);
   const mat = new THREE.ShaderMaterial({
@@ -93,13 +128,15 @@ function makeSkyDome() {
       uWarm: { value: new THREE.Color(0x8a4a2e) },
       uMilky: { value: new THREE.Color(0x7f92b5) },
       uBandN: { value: new THREE.Vector3(.42, .52, .74).normalize() },
+      uMoonDir: { value: new THREE.Vector3(.05, .30, -.952).normalize() },
+      uMoon: { value: 1 },
       uTime: { value: 0 }
     },
     vertexShader: `varying vec3 vDir; void main(){ vDir = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
     fragmentShader: `
       varying vec3 vDir;
-      uniform vec3 uZenith, uHorizon, uWarm, uMilky, uBandN;
-      uniform float uTime;
+      uniform vec3 uZenith, uHorizon, uWarm, uMilky, uBandN, uMoonDir;
+      uniform float uTime, uMoon;
       float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7))) * 43758.5453); }
       float vnoise(vec2 p){
         vec2 i=floor(p), f=fract(p);
@@ -123,10 +160,16 @@ function makeSkyDome() {
         col += uWarm * west * hz * 0.17;
         col += uWarm * 0.045 * hz;
         // 银河带
-        float band = exp(-pow(dot(d, uBandN) / 0.17, 2.0));
+        float band = exp(-pow(dot(d, uBandN) / 0.19, 2.0));
         float n = fbm(d.xz * 6.5 + d.y * 2.2);
         float n2 = fbm(d.xz * 20.0 - d.y * 6.0);
-        col += uMilky * band * (0.06 + 0.17 * n + 0.06 * n2);
+        col += uMilky * band * (0.09 + 0.23 * n + 0.08 * n2);
+        // 月亮：月盘 + 光晕 + 地平暖环
+        float md = dot(d, uMoonDir);
+        float disc = smoothstep(0.99972, 0.99992, md);
+        float glow = pow(max(md, 0.0), 420.0) * 0.24 + pow(max(md, 0.0), 24.0) * 0.05;
+        vec3 moonCol = vec3(1.0, 0.955, 0.86) * disc * 1.25 + vec3(0.6, 0.68, 0.84) * glow;
+        col += moonCol * uMoon;
         // 极暗的地平线以下
         col *= smoothstep(-0.12, 0.01, y) * 0.85 + 0.15;
         gl_FragColor = vec4(col, 1.0);
@@ -162,7 +205,7 @@ function makeStars() {
     d.multiplyScalar(R_STARS);
     pos.push(d.x, d.y, d.z);
     const bright = Math.pow(r(), 2.4);
-    size.push(1.0 + bright * 4.2);
+    size.push(1.15 + bright * 4.6);
     phase.push(r() * TAU);
     const warm = r();
     color.push(0.75 + warm * .25, 0.78 + warm * .18, 0.85 + (1 - warm) * .15);
@@ -181,7 +224,7 @@ function makeStars() {
       void main(){
         vec4 mv = modelViewMatrix * vec4(position,1.0);
         gl_Position = projectionMatrix * mv;
-        gl_PointSize = aSize * uPR * (360.0 / max(1.0, -mv.z));
+        gl_PointSize = aSize * uPR * (400.0 / max(1.0, -mv.z));
         vC = aColor;
         vTw = 0.72 + 0.28 * sin(uTime * (0.8 + fract(aPhase)*1.1) + aPhase*3.0);
       }`,
@@ -268,7 +311,7 @@ export function buildSky() {
   const lineGeo = new THREE.BufferGeometry();
   lineGeo.setAttribute('position', new THREE.Float32BufferAttribute(dashVerts, 3));
   const lineMat = new THREE.LineBasicMaterial({
-    color: 0xe6c795, transparent: true, opacity: 0, depthWrite: false, fog: false, blending: THREE.AdditiveBlending
+    color: 0xf0cf97, transparent: true, opacity: 0, depthWrite: false, fog: false, blending: THREE.AdditiveBlending
   });
   const lineCount = dashVerts.length / 3;
   lineGeo.setDrawRange(0, 0);
@@ -276,27 +319,28 @@ export function buildSky() {
   lines.frustumCulled = false;
   group.add(lines);
 
-  // 北斗题字
-  const labelTex = makeLabelTexture('北斗', '#c9432f', 168, false);
+  // 北斗题字（朱印）
+  const labelTex = makeSealTexture('北斗');
   const label = new THREE.Sprite(new THREE.SpriteMaterial({
     map: labelTex, transparent: true, depthWrite: false, fog: false, opacity: 0
   }));
-  const labelWorld = starWorld['天枢'].clone().add(new THREE.Vector3(-110, 52, 0));
+  const labelWorld = starWorld['天枢'].clone().add(new THREE.Vector3(-98, 64, 0));
   label.position.copy(labelWorld);
-  label.scale.set(64, 128, 1);
+  label.scale.set(42, 49, 1);
   group.add(label);
 
   const santaiTex = makeLabelTexture('三台', 'rgba(226,198,151,.85)', 96, false);
   const santaiLabel = new THREE.Sprite(new THREE.SpriteMaterial({
     map: santaiTex, transparent: true, depthWrite: false, fog: false, opacity: .0
   }));
-  const stCenter = starWorld['中台二'].clone().add(new THREE.Vector3(10, -58, 0));
+  const stCenter = starWorld['中台一'].clone().add(new THREE.Vector3(-42, -62, 0));
   santaiLabel.position.copy(stCenter);
   santaiLabel.scale.set(38, 76, 1);
   group.add(santaiLabel);
 
   function update(t) {
     domeMat.uniforms.uTime.value = t;
+    domeMat.uniforms.uMoon.value = 1 - smoothstep(45.5, 50.0, t) * .85;
     stars.mat.uniforms.uTime.value = t;
     const lineProg = smoothstep(52.2, 57.2, t);
     lineGeo.setDrawRange(0, Math.floor(lineCount * lineProg));

@@ -23,10 +23,36 @@ export class SearchUI {
       if (this.input.value.trim()) this.refresh();
     });
     this.input.addEventListener('keydown', (event) => this.onKeyDown(event));
+    document.addEventListener('keydown', this.onGlobalKeyDown);
     document.addEventListener('pointerdown', (event) => {
       if (!this.wrap.contains(event.target as Node)) this.close();
     });
   }
+
+  /** `/` 或 ⌘/Ctrl+K 快速聚焦搜索；有门户/选择器/目录打开时不抢占按键。 */
+  private onGlobalKeyDown = (event: KeyboardEvent): void => {
+    if (event.defaultPrevented) return;
+    const target = event.target as HTMLElement | null;
+    if (
+      target &&
+      (target.tagName === 'INPUT' ||
+        target.tagName === 'TEXTAREA' ||
+        target.tagName === 'SELECT' ||
+        target.isContentEditable)
+    ) {
+      return;
+    }
+    const isSlash = event.key === '/';
+    const isCommandK = (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k';
+    if (!isSlash && !isCommandK) return;
+    for (const id of ['portal', 'picker', 'destinations']) {
+      const overlay = document.getElementById(id);
+      if (overlay && !overlay.classList.contains('hidden')) return;
+    }
+    event.preventDefault();
+    this.input.focus({ preventScroll: true });
+    this.input.select();
+  };
 
   private refresh(): void {
     const query = this.input.value.trim();

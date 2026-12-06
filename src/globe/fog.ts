@@ -11,45 +11,82 @@ vec3 linearToSrgb(vec3 c) {
 
 const VERTEX = /* glsl */ `
   varying vec2 vUv;
+  varying vec3 vWorldPos;
   void main() {
     vUv = uv;
-    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    vec4 wp = modelMatrix * vec4(position, 1.0);
+    vWorldPos = wp.xyz;
+    gl_Position = projectionMatrix * viewMatrix * wp;
   }
 `;
 
 const FRAGMENT = /* glsl */ `
   uniform sampler2D uCloud;
   uniform sampler2D uRegionMask;
+  uniform vec3 uSunDir;
   uniform float uTime;
   uniform float uOpacity;
+  uniform float uBase;
   uniform float uRegionReveal;
   varying vec2 vUv;
+  varying vec3 vWorldPos;
   ${LINEAR_TO_SRGB}
 
   void main() {
-    float drift = uTime * 0.0024;
+    float drift = uTime * 0.0021;
     vec2 uv1 = vec2(vUv.x + drift, vUv.y);
-    vec2 uv2 = vec2(vUv.x - drift * 0.68 + 0.37, vUv.y * 0.94 + 0.03);
+    vec2 uv2 = vec2(vUv.x * 1.73 - drift * 0.62 + 0.37, vUv.y * 1.61 + 0.11);
+    vec2 uv3 = vec2(vUv.x * 3.05 + drift * 0.34 + 0.71, vUv.y * 2.87 - 0.07);
 
-    float cloudA = texture2D(uCloud, uv1).r;
-    float cloudB = texture2D(uCloud, uv2).r;
-    float detailSample = texture2D(uCloud, uv2).g;
+    float base = texture2D(uCloud, uv1).r;
+    float detail = texture2D(uCloud, uv2).g;
+    float wisp = texture2D(uCloud, uv3).r;
 
-    float density = cloudA * 0.66 + cloudB * 0.34;
-    float cloud = smoothstep(0.22, 0.58, density);
-    float detail = smoothstep(0.28, 0.68, detailSample);
+    // 三层不同尺度叠出团块与拉丝；阴影采样让云层有厚度。
+    float density = base * 0.62 + wisp * 0.24 + detail * 0.14;
+    float cloud = smoothstep(0.36, 0.6, density);
+    float filigree = smoothstep(0.3, 0.64, detail);
+    float shadow = texture2D(uCloud, uv1 + vec2(0.0065, 0.0042)).r;
+    float thickness = clamp((density - shadow * 0.55) * 2.4 + 0.35, 0.0, 1.0);
 
-    float regionClear = texture2D(uRegionMask, vUv).r;
-    float clearAmount = clamp(regionClear * 0.97 * uRegionReveal, 0.0, 0.99);
+    // 散雾遮罩必须采样在「视线与地表的交点」，而不是更高的雾壳上；
+    // 否则斜视角下散雾区域会相对金色省界产生视差，清到海面上。
+    vec3 ro = cameraPosition;
+    vec3 rd = normalize(vWorldPos - ro);
+    float b = dot(ro, rd);
+    float c = dot(ro, ro) - 1.0;
+    float disc = b * b - c;
+    float regionClear = 0.0;
+    if (disc > 0.0) {
+      float t = -b - sqrt(disc);
+      vec3 hit = ro + rd * t;
+      float hitLon = atan(-hit.z, hit.x);
+      float hitLat = asin(clamp(hit.y, -1.0, 1.0));
+      vec2 maskUv = vec2(
+        (hitLon + 3.14159265) / 6.28318531,
+        (hitLat + 1.57079633) / 3.14159265
+      );
+      regionClear = texture2D(uRegionMask, maskUv).r;
+    }
+    float clearAmount = clamp(regionClear * 0.985 * uRegionReveal, 0.0, 1.0);
+
     float alpha =
-      (0.62 + 0.26 * cloud) *
-      (0.78 + 0.22 * detail) *
+      (uBase + (1.0 - uBase) * cloud) *
+      (0.6 + 0.4 * filigree) *
       (1.0 - clearAmount) *
       uOpacity;
     if (alpha < 0.004) discard;
 
-    vec3 col = mix(vec3(0.64, 0.72, 0.79), vec3(0.95, 0.98, 1.0), detail);
-    gl_FragColor = vec4(linearToSrgb(col), alpha);
+    vec3 n = normalize(vWorldPos);
+    float sun = clamp(dot(n, uSunDir) * 0.5 + 0.5, 0.0, 1.0);
+    vec3 shade = vec3(0.52, 0.6, 0.68);
+    vec3 lit = vec3(1.0, 0.995, 0.98);
+    vec3 warm = vec3(1.0, 0.9, 0.76);
+    vec3 col = mix(shade, lit, filigree * 0.75 + thickness * 0.25);
+    col = mix(col, warm, pow(sun, 2.0) * (1.0 - thickness) * 0.16);
+    col *= 0.9 + 0.1 * sun;
+
+    gl_FragColor = vec4(linearToSrgb(col), clamp(alpha, 0.0, 0.97));
   }
 `;
 
@@ -59,8 +96,10 @@ export class FogLayer {
   private uniforms: {
     uCloud: { value: THREE.Texture | null };
     uRegionMask: { value: THREE.Texture | null };
+    uSunDir: { value: THREE.Vector3 };
     uTime: { value: number };
     uOpacity: { value: number };
+    uBase: { value: number };
     uRegionReveal: { value: number };
   };
   private enabled = true;
@@ -69,15 +108,17 @@ export class FogLayer {
   private regionRevealPending = false;
 
   constructor(scene: THREE.Scene) {
-    const geometry = new THREE.SphereGeometry(FOG.shellRadius, 96, 64);
+    const geometry = new THREE.SphereGeometry(FOG.shellRadius, 128, 80);
     this.fallback = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1, THREE.RGBAFormat);
     this.fallback.needsUpdate = true;
 
     this.uniforms = {
       uCloud: { value: this.fallback },
       uRegionMask: { value: this.fallback },
+      uSunDir: { value: new THREE.Vector3(3.4, 2.8, 7.4).normalize() },
       uTime: { value: 0 },
       uOpacity: { value: 0 },
+      uBase: { value: 0.14 },
       uRegionReveal: { value: 0 },
     };
 
@@ -160,10 +201,11 @@ export class FogLayer {
       if (t >= 1) this.regionRevealStart = null;
     }
 
-    this.targetOpacity = this.enabled
-      ? 0.82 + 0.18 * smoothstep(1.15, 1.35, cameraDistance)
-      : 0;
+    // 近景保留明显底雾；拉远到整球时让云团与陆地都透出来。
+    const near = smoothstep(1.6, 3.2, cameraDistance);
+    this.uniforms.uBase.value = 0.05 + 0.27 * (1 - near);
+    this.targetOpacity = this.enabled ? 0.9 + 0.06 * near : 0;
     const current = this.uniforms.uOpacity.value;
-    this.uniforms.uOpacity.value = current + (this.targetOpacity - current) * 0.12;
+    this.uniforms.uOpacity.value = current + (this.targetOpacity - current) * 0.1;
   }
 }

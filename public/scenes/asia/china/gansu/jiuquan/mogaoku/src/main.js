@@ -17,6 +17,8 @@ const params = new URLSearchParams(location.search);
 const isRender = params.get('render') === '1';
 const T_END = 60;
 
+const prog = (v) => { try { window.__skyroamProgress && window.__skyroamProgress(v); } catch (e) {} };
+
 if (isRender) document.documentElement.classList.add('render');
 document.documentElement.classList.add('loading-now');
 
@@ -44,9 +46,9 @@ let lastSub = null;
 // ——— 镜头关键帧 ———
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
 const EXT = [
-  { t: 0, p: V3(46, 20, 124), q: V3(4, 19, -30), fov: 53 },
-  { t: 6, p: V3(35, 15, 96), q: V3(2, 17, -20), fov: 51 },
-  { t: 12, p: V3(21, 9.5, 58), q: V3(0, 10, 0), fov: 49 },
+  { t: 0, p: V3(58, 30, 205), q: V3(0, 29, -20), fov: 50 },
+  { t: 6, p: V3(44, 22, 142), q: V3(0, 22, -16), fov: 49 },
+  { t: 12, p: V3(23, 10.5, 62), q: V3(0, 10, 0), fov: 48 },
   { t: 17, p: V3(7.5, 5, 28), q: V3(0, 4, 0), fov: 47 },
   { t: 21, p: V3(0.2, 2.35, 6.5), q: V3(0, 1.9, 0), fov: 46 }
 ];
@@ -130,14 +132,15 @@ const GradeShader = {
     }`
 };
 
-function initScene() {
+async function initScene() {
+  prog(12);
   renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: isRender });
   renderer.setPixelRatio(isRender ? 1 : Math.min(window.devicePixelRatio || 1, 2));
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.24;
+  renderer.toneMappingExposure = 1.3;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.domElement.id = 'gl';
   document.getElementById('stage').appendChild(renderer.domElement);
@@ -170,12 +173,18 @@ function initScene() {
   const amb = new THREE.AmbientLight(0x3a2b22, .16);
   scene.add(amb);
 
+  await tick();
+  prog(34);
   const T = buildTextures();
   window.__tex = T;
+  await tick();
+  prog(58);
   sky = buildSky();
   scene.add(sky.group);
   cliff = buildCliff(T);
   scene.add(cliff.group);
+  await tick();
+  prog(76);
   cave = buildCave(T);
   scene.add(cave.group);
   apsaras = buildApsaras();
@@ -195,7 +204,19 @@ function initScene() {
 
   window.addEventListener('resize', onResize);
   setupUI();
+  prog(92);
+  await tick();
   ready = true;
+}
+
+function tick() {
+  // iframe 或后台页里 rAF 可能被节流，用定时器兜底，保证 ready 不会卡住
+  return new Promise(r => {
+    let done = false;
+    const fin = () => { if (!done) { done = true; r(); } };
+    requestAnimationFrame(fin);
+    setTimeout(fin, 60);
+  });
 }
 
 function onResize() {
@@ -380,7 +401,7 @@ function renderFrame(t) {
 
 function loop(now) {
   requestAnimationFrame(loop);
-  const dt = Math.min(.05, (now - lastFrame) / 1000);
+  const dt = Math.min(.05, Math.max(0, (now - lastFrame) / 1000));
   lastFrame = now;
   if (isRender) return;
   if (mode === 'film' && playing) {
@@ -410,13 +431,24 @@ window.getFilmTime = () => time;
 
 async function boot() {
   const loading = document.getElementById('loading');
+  const t0 = performance.now();
   loading.classList.add('show');
   await new Promise(r => setTimeout(r, 60));
   try {
-    initScene();
-    loading.classList.remove('show');
-    document.documentElement.classList.remove('loading-now');
+    await initScene();
+    renderFrame(0);
+    prog(100);
     window.__ready = true;
+    const minShow = isRender ? 0 : 1300;
+    const wait = Math.max(0, minShow - (performance.now() - t0));
+    if (wait) await new Promise(r => setTimeout(r, wait));
+    document.documentElement.classList.remove('loading-now');
+    if (isRender) {
+      loading.classList.remove('show');
+    } else {
+      loading.style.opacity = '0';
+      setTimeout(() => loading.classList.remove('show'), 760);
+    }
   } catch (err) {
     loading.innerHTML = `<div class="loadfail">开窟失败</div><pre>${String(err && err.stack || err)}</pre>`;
     console.error(err);

@@ -76,6 +76,11 @@ export class Portal {
     this.loadingText.textContent = '正在穿越…';
     this.titleEl.textContent = `${scene.name.zh} · ${scene.adminNames.zh[1] ?? ''}`;
     this.iframe.title = scene.name.zh;
+    // 过场期间先把 iframe 换成深色空白页：场景的 src 要等 warp 结束才设置，
+    // 避免重场景脚本拖慢星线，也避免 about:blank 的白底闪一下。
+    this.iframe.onload = null;
+    this.iframe.srcdoc =
+      '<!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:#05070c}</style>';
 
     const frameUrl = scene.embed?.origin ? scene.entry : assetUrl(scene.entryPath);
     if (!scene.embed?.origin) {
@@ -93,10 +98,6 @@ export class Portal {
       }
     }
 
-    this.bindFrameEvents();
-    this.iframe.src = frameUrl;
-    this.startTimers();
-
     if (options.pushHistory) {
       const hash = `#/scene/${scene.id}`;
       if (window.location.hash !== hash) {
@@ -107,7 +108,16 @@ export class Portal {
     await this.deps.warp.play('in', this.reduceMotion ? 220 : TIMING.warpIn);
     this.deps.warp.clear();
     if (epoch !== this.epoch) return;
+    // 先播完过场再加载场景：重场景的脚本会占用主线程，若在 warp 期间加载，
+    // rAF 会被拖住，星线会短暂停住。过场结束后宿主遮罩立即退场，
+    // 由场景自己的加载页接管。
+    this.loadingEl.classList.add('hidden');
     this.root.classList.add('visible');
+    this.bindFrameEvents();
+    // srcdoc 的优先级高于 src；必须先移除，否则场景永远不会导航。
+    this.iframe.removeAttribute('srcdoc');
+    this.iframe.src = frameUrl;
+    this.startTimers();
     this.focusFrame();
     this.deps.onOpened?.(scene);
   }
@@ -134,6 +144,7 @@ export class Portal {
     this.root.classList.add('hidden');
     this.loadingEl.classList.add('hidden');
     this.errorEl.classList.add('hidden');
+    this.iframe.removeAttribute('srcdoc');
     this.iframe.src = 'about:blank';
 
     this.deps.stage.resume();
@@ -155,14 +166,18 @@ export class Portal {
     const base = this.current.embed?.origin ? this.current.entry : assetUrl(this.current.entryPath);
     const sep = base.includes('?') ? '&' : '?';
     this.bindFrameEvents();
+    this.iframe.removeAttribute('srcdoc');
     this.iframe.src = `${base}${sep}retry=${Date.now()}`;
+    // 重试时同样让场景自己的加载页接管，宿主遮罩立即退场。
+    this.loadingEl.classList.add('hidden');
   }
 
   private bindFrameEvents(): void {
     this.iframe.onload = () => {
       if (!this.current) return;
       this.frameLoaded = true;
-      // 场景首帧可能仍在计算/编译，等待 ready；progress 会续期，旧场景 6 秒后回退。
+      // 场景文档已进入 iframe，让它自己的加载页接管；宿主不再用全屏遮罩盖住。
+      this.hideLoading();
       this.scheduleReadyFallback();
     };
   }
@@ -178,10 +193,9 @@ export class Portal {
     this.clearTimers();
     this.readyTimer = window.setTimeout(() => {
       if (!this.current || this.frameLoaded) return;
-      if (!this.loadingEl.classList.contains('hidden')) {
-        this.loadingEl.classList.add('hidden');
-        this.errorEl.classList.remove('hidden');
-      }
+      // 即使宿主过渡层已被 1.2s 兜底收起，iframe 始终没 load 时仍要给出错误态。
+      this.loadingEl.classList.add('hidden');
+      this.errorEl.classList.remove('hidden');
     }, 15000);
   }
 
@@ -219,7 +233,8 @@ export class Portal {
     }
     if (data.skyroam === 'progress' && typeof data.label === 'string') {
       this.loadingText.textContent = data.label;
-      if (!this.loadingEl.classList.contains('hidden')) this.scheduleReadyFallback();
+      // 场景自己的加载页已经在推进，宿主全屏遮罩立即退场。
+      this.hideLoading();
     }
     if (data.skyroam === 'exit') this.close();
   };

@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>藻井星河</title>
 <meta name="description" content="敦煌莫高窟 · 一座覆斗顶石窟的夜与星空">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23120c08'/%3E%3Ccircle cx='32' cy='27' r='9' fill='none' stroke='%23d9b478' stroke-width='2'/%3E%3Cpath d='M32 18v18M23 27h18M25 20l14 14M39 20L25 34' stroke='%23d9b478' stroke-width='1.2'/%3E%3Crect x='20' y='42' width='24' height='12' fill='none' stroke='%23a83a2b' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="./style.css">
 <script type="importmap">
 {
@@ -47,7 +48,7 @@
 </div>
 
 <div id="explorebar">
-  <div class="hint">拖动转头 · 滚轮改视角</div>
+  <div class="hint">拖动转头<span class="wheel"> · 滚轮改视角</span></div>
   <div class="presets">
     <button data-preset="藻井" class="btn on">藻井</button>
     <button data-preset="佛龛" class="btn">佛龛</button>
@@ -58,10 +59,118 @@
 </div>
 
 <div id="loading">
+  <div class="load-art" aria-hidden="true">
+    <svg viewBox="0 0 640 300" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="lsky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#070a14"/>
+          <stop offset=".55" stop-color="#101320"/>
+          <stop offset="1" stop-color="#2a1a13"/>
+        </linearGradient>
+        <radialGradient id="lglow" cx=".5" cy=".5" r=".5">
+          <stop offset="0" stop-color="#ffd9a0" stop-opacity=".85"/>
+          <stop offset=".25" stop-color="#ffab5e" stop-opacity=".28"/>
+          <stop offset="1" stop-color="#ff8b3d" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="lcliff" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#3d2c20"/>
+          <stop offset=".5" stop-color="#4a3526"/>
+          <stop offset="1" stop-color="#21160f"/>
+        </linearGradient>
+        <linearGradient id="ldune" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#4b3a29"/>
+          <stop offset="1" stop-color="#120d09"/>
+        </linearGradient>
+        <linearGradient id="lfade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#000" stop-opacity="0"/>
+          <stop offset=".85" stop-color="#000" stop-opacity=".55"/>
+          <stop offset="1" stop-color="#000" stop-opacity=".9"/>
+        </linearGradient>
+        <filter id="lblur" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="4"/>
+        </filter>
+      </defs>
+      <rect width="640" height="300" fill="url(#lsky)"/>
+      <g fill="#e9dcc0">
+        <circle cx="46" cy="34" r="1.1" opacity=".7"/><circle cx="96" cy="20" r=".8" opacity=".5"/>
+        <circle cx="150" cy="48" r="1.3" opacity=".8"/><circle cx="205" cy="26" r=".9" opacity=".55"/>
+        <circle cx="258" cy="58" r="1" opacity=".65"/><circle cx="316" cy="30" r="1.4" opacity=".85"/>
+        <circle cx="372" cy="52" r=".8" opacity=".5"/><circle cx="428" cy="22" r="1.1" opacity=".7"/>
+        <circle cx="492" cy="58" r="1" opacity=".6"/><circle cx="548" cy="34" r="1.3" opacity=".8"/>
+        <circle cx="596" cy="62" r=".9" opacity=".55"/><circle cx="122" cy="76" r=".7" opacity=".4"/>
+        <circle cx="286" cy="84" r=".7" opacity=".4"/><circle cx="466" cy="82" r=".8" opacity=".45"/>
+      </g>
+      <!-- 银河 -->
+      <ellipse cx="330" cy="70" rx="300" ry="34" fill="#8fa4c8" opacity=".12" filter="url(#lblur)"/>
+      <ellipse cx="360" cy="62" rx="190" ry="18" fill="#cdd8e8" opacity=".10" filter="url(#lblur)"/>
+      <!-- 月 -->
+      <g class="load-moon">
+        <circle cx="468" cy="58" r="34" fill="#f4dcae" opacity=".12" filter="url(#lblur)"/>
+        <circle cx="468" cy="58" r="9" fill="#f6e6c2"/>
+        <circle cx="465" cy="55" r="7" fill="#fdf4dc" opacity=".7"/>
+      </g>
+      <!-- 沙丘 -->
+      <path d="M0 236 C 90 214 150 224 226 234 C 320 246 420 218 640 232 L640 300 L0 300 Z" fill="url(#ldune)" opacity=".9"/>
+      <path d="M0 262 C 110 244 210 262 330 262 C 450 262 540 246 640 258 L640 300 L0 300 Z" fill="#0c0806" opacity=".85"/>
+      <!-- 崖面 -->
+      <path d="M56 118 L84 112 L92 104 L588 104 L596 114 L600 232 L56 232 Z" fill="#000" opacity=".28" filter="url(#lblur)"/>
+      <path d="M60 120 L88 114 L96 106 L584 106 L592 116 L596 228 L60 228 Z" fill="url(#lcliff)"/>
+      <!-- 崖面层理 -->
+      <g stroke="#241810" stroke-width="1" opacity=".55">
+        <path d="M60 132 H596"/><path d="M60 150 H596"/><path d="M60 170 H596"/><path d="M60 192 H596"/><path d="M60 212 H596"/>
+      </g>
+      <!-- 窟口灯火 -->
+      <g class="load-mouths" fill="#ffb463">
+        <path d="M104 206 v-8 a4 4 0 0 1 8 0 v8 z" opacity=".9"/>
+        <path d="M128 198 v-6 a3.4 3.4 0 0 1 6.8 0 v6 z" opacity=".65"/>
+        <path d="M164 210 v-10 a4.4 4.4 0 0 1 8.8 0 v10 z" opacity=".85"/>
+        <path d="M208 200 v-7 a3.6 3.6 0 0 1 7.2 0 v7 z" opacity=".55"/>
+        <path d="M262 212 v-9 a4 4 0 0 1 8 0 v9 z" opacity=".8"/>
+        <path d="M300 198 v-6 a3.2 3.2 0 0 1 6.4 0 v6 z" opacity=".5"/>
+        <path d="M352 206 v-8 a3.8 3.8 0 0 1 7.6 0 v8 z" opacity=".7"/>
+        <path d="M398 196 v-7 a3.5 3.5 0 0 1 7 0 v7 z" opacity=".55"/>
+        <path d="M452 210 v-9 a4.2 4.2 0 0 1 8.4 0 v9 z" opacity=".8"/>
+        <path d="M520 202 v-7 a3.6 3.6 0 0 1 7.2 0 v7 z" opacity=".6"/>
+        <path d="M556 208 v-8 a3.8 3.8 0 0 1 7.6 0 v8 z" opacity=".5"/>
+      </g>
+      <g class="load-mouth-glow" fill="url(#lglow)">
+        <ellipse cx="108" cy="200" rx="16" ry="13"/><ellipse cx="168" cy="203" rx="18" ry="15"/>
+        <ellipse cx="266" cy="205" rx="16" ry="13"/><ellipse cx="356" cy="199" rx="15" ry="12"/>
+        <ellipse cx="456" cy="203" rx="18" ry="14"/>
+      </g>
+      <!-- 九层楼 -->
+      <g class="load-pagoda">
+        <rect x="506" y="104" width="3" height="16" fill="#d8b57c"/>
+        <g fill="#241812">
+          <rect x="494" y="118" width="31" height="10"/><rect x="492" y="139" width="35" height="10"/>
+          <rect x="490" y="160" width="39" height="10"/><rect x="488" y="181" width="43" height="10"/>
+          <rect x="486" y="202" width="47" height="11"/><rect x="484" y="224" width="51" height="8"/>
+        </g>
+        <g fill="#ffbe74">
+          <rect x="503" y="121" width="4" height="4"/><rect x="512" y="121" width="4" height="4"/>
+          <rect x="501" y="142" width="4" height="4"/><rect x="511" y="142" width="4" height="4"/>
+          <rect x="499" y="163" width="4" height="4"/><rect x="510" y="163" width="4" height="4"/>
+          <rect x="497" y="184" width="4" height="4"/><rect x="509" y="184" width="4" height="4"/>
+          <rect x="495" y="205" width="4" height="4"/><rect x="507" y="205" width="4" height="4"/>
+        </g>
+        <g stroke="#4b3624" stroke-width="2" fill="none">
+          <path d="M490 128 h39"/><path d="M488 149 h43"/><path d="M486 170 h47"/><path d="M484 191 h51"/><path d="M482 212 h55"/>
+        </g>
+      </g>
+      <!-- 门前灯 -->
+      <g>
+        <circle cx="336" cy="226" r="12" fill="#ffad5e" opacity=".25" filter="url(#lblur)"/>
+        <rect x="328" y="220" width="16" height="10" fill="#2a1a12"/>
+        <rect x="331" y="222" width="10" height="7" fill="#ffc077"/>
+      </g>
+      <rect width="640" height="300" fill="url(#lfade)"/>
+    </svg>
+  </div>
   <div class="load-seal">藻井</div>
   <div class="load-title">开窟</div>
-  <div class="load-sub">正在绘制壁画与星图</div>
+  <div class="load-sub">鸣沙山 · 崖面灯火 · 覆斗顶藻井</div>
   <div class="load-line"><span></span></div>
+  <div class="load-pct"><b>0</b><i>%</i></div>
 </div>
 
 <noscript><div class="noscript">需要启用 JavaScript。</div></noscript>
@@ -69,9 +178,16 @@
 <script>
 /* SkyRoam 宿主桥：就绪与退出协议 */
 (function () {
-  var post = function (type) {
+  var post = function (type, extra) {
     if (window.parent === window) return;
-    window.parent.postMessage({ skyroam: type, id: 'mogaoku' }, '*');
+    window.parent.postMessage(Object.assign({ skyroam: type, id: 'mogaoku' }, extra || {}), '*');
+  };
+  window.__skyroamProgress = function (v) {
+    var b = document.querySelector('#loading .load-pct b');
+    if (b) b.textContent = String(Math.max(0, Math.min(100, Math.round(v))));
+    var bar = document.querySelector('#loading .load-line span');
+    if (bar) bar.style.width = Math.max(6, Math.min(100, v)) + '%';
+    post('progress', { value: Math.max(0, Math.min(100, Math.round(v))) });
   };
   window.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') post('exit');

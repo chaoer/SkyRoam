@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>西湖景区 3D 数字孪生 · 精雕典藏版</title>
+  <title>西湖 · 湖山塔影 | West Lake</title>
+  <meta name="description" content="西湖三维漫游：湖山塔影、长堤画舫与晨昏四季，可环视、打卡与乘舟游湖。" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2212%22 fill=%22%230b1a15%22/%3E%3Ctext x=%2232%22 y=%2244%22 font-size=%2234%22 text-anchor=%22middle%22 fill=%22%23e9cf96%22%3E%E8%A5%BF%3C/text%3E%3C/svg%3E" />
   <script src="vendor/tailwind.js"></script>
   <script src="vendor/three.min.js"></script>
   <script src="vendor/lucide.min.js"></script>
@@ -81,92 +83,372 @@
     .custom-scroll::-webkit-scrollbar-track { background: transparent; }
     .custom-scroll::-webkit-scrollbar-thumb { background: rgba(110, 231, 183, 0.25); border-radius: 999px; }
     input[type="range"] { accent-color: #34d399; }
+
+    /* =====================================================================
+       SkyRoam 云游 · 西湖主题层  ink / jade / gold
+       ===================================================================== */
+    :root {
+      --sx-ink: #07110e;
+      --sx-ink-2: #0b1a15;
+      --sx-jade: #2f6f5e;
+      --sx-jade-2: #3f8a72;
+      --sx-jade-l: #8fc2ac;
+      --sx-gold: #c9a45c;
+      --sx-gold-l: #e9cf96;
+      --sx-paper: #f2ecdf;
+      --sx-line: rgba(201, 164, 92, .28);
+      --sx-glass: linear-gradient(160deg, rgba(10, 25, 20, .87), rgba(6, 15, 12, .93));
+      --sx-serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "SimSun", serif;
+      --sx-sans: "Inter", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    }
+    #sx-vignette {
+      position: fixed; inset: 0; z-index: 4; pointer-events: none;
+      background:
+        radial-gradient(130% 100% at 50% 38%, transparent 46%, rgba(4, 11, 8, .16) 76%, rgba(3, 8, 6, .48) 100%),
+        linear-gradient(to bottom, rgba(4, 11, 8, .28), transparent 22%, transparent 74%, rgba(4, 11, 8, .30));
+      mix-blend-mode: multiply;
+    }
+
+    /* ---------- 顶栏 ---------- */
+    .sx-top {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 30;
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+      padding: 18px 22px 34px; pointer-events: none;
+      background: linear-gradient(to bottom, rgba(4, 11, 8, .5), rgba(4, 11, 8, .1) 56%, transparent);
+    }
+    .sx-brand { display: flex; align-items: center; gap: 13px; pointer-events: auto; }
+    .sx-seal {
+      width: 48px; height: 48px; border-radius: 9px; display: grid; place-items: center;
+      background: linear-gradient(160deg, rgba(24, 52, 42, .92), rgba(8, 20, 16, .96));
+      border: 1px solid rgba(201, 164, 92, .55);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, .38), inset 0 0 0 1px rgba(233, 207, 150, .12), inset 0 0 22px rgba(63, 138, 114, .18);
+    }
+    .sx-seal span {
+      writing-mode: vertical-rl; font-family: var(--sx-serif); font-size: 16px;
+      letter-spacing: .18em; color: var(--sx-gold-l); text-shadow: 0 0 12px rgba(201, 164, 92, .35);
+    }
+    .sx-title h1 {
+      margin: 0; font-family: var(--sx-serif); font-size: 30px; font-weight: 600;
+      letter-spacing: .22em; line-height: 1.05; color: #f6f1e4;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, .55), 0 1px 0 rgba(255, 255, 255, .08);
+    }
+    .sx-title .sx-title-row { display: flex; align-items: baseline; gap: 12px; }
+    .sx-title .sx-title-en { font-family: var(--sx-sans); font-size: 9.5px; letter-spacing: .42em; color: rgba(233, 207, 150, .82); }
+    .sx-title .sx-title-sub { margin: 5px 0 0; font-size: 10.5px; letter-spacing: .24em; color: rgba(228, 238, 231, .62); white-space: nowrap; }
+    .sx-progress { display: flex; align-items: center; gap: 6px; padding: 0 4px 0 2px; color: var(--sx-gold-l); font-family: var(--sx-sans); font-size: 11px; letter-spacing: .14em; }
+    .sx-progress svg { width: 14px; height: 14px; opacity: .9; }
+
+    .sx-tools { display: flex; flex-direction: column; align-items: flex-end; gap: 7px; pointer-events: auto; }
+    .sx-toolrow {
+      display: flex; align-items: center; gap: 5px; padding: 6px 7px; border-radius: 14px;
+      background: rgba(7, 18, 14, .58); border: 1px solid var(--sx-line);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, .32);
+      backdrop-filter: blur(16px) saturate(1.15); -webkit-backdrop-filter: blur(16px) saturate(1.15);
+    }
+    .sx-btn {
+      height: 32px; padding: 0 11px; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      border-radius: 9px; border: 1px solid transparent; background: transparent;
+      color: rgba(235, 242, 236, .76); font-family: var(--sx-sans); font-size: 12px; letter-spacing: .08em;
+      white-space: nowrap; transition: background .18s, color .18s, border-color .18s;
+    }
+    .sx-btn:hover { background: rgba(201, 164, 92, .12); color: #fff8ea; }
+    .sx-btn.active { background: rgba(201, 164, 92, .2); border-color: rgba(201, 164, 92, .5); color: var(--sx-gold-l); box-shadow: inset 0 0 16px rgba(201, 164, 92, .14); }
+    .sx-btn.sx-on { background: rgba(47, 111, 94, .4); border-color: rgba(143, 194, 172, .45); color: #dff5e8; }
+    .sx-iconbtn { width: 32px; padding: 0; }
+    .sx-iconbtn.sx-withlabel { width: auto; padding: 0 9px; }
+    .sx-btn svg { width: 15px; height: 15px; flex: none; }
+    .sx-seg { display: flex; gap: 2px; padding: 3px; border-radius: 10px; background: rgba(0, 0, 0, .3); border: 1px solid rgba(255, 255, 255, .05); }
+    .sx-seg .sx-btn { height: 26px; padding: 0 9px; letter-spacing: .06em; font-size: 11.5px; border-radius: 7px; }
+    .sx-vsep { width: 1px; height: 20px; background: rgba(255, 255, 255, .1); margin: 0 3px; }
+    .sx-solar { display: flex; align-items: center; gap: 7px; padding: 0 6px; }
+    .sx-solar svg { width: 13px; height: 13px; color: var(--sx-gold-l); }
+    #solar-time-label { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 10.5px; letter-spacing: .06em; color: rgba(235, 242, 236, .72); width: 36px; }
+    #solar-slider { width: 74px; height: 3px; accent-color: var(--sx-gold); cursor: pointer; }
+
+    /* ---------- 八景抽屉 ---------- */
+    #spots-sidebar {
+      top: 96px; left: 22px; bottom: auto; width: 248px; max-height: calc(100% - 190px);
+      border-radius: 15px; border: 1px solid var(--sx-line); background: var(--sx-glass);
+      box-shadow: 0 24px 54px rgba(0, 0, 0, .46);
+      backdrop-filter: blur(18px) saturate(1.1); -webkit-backdrop-filter: blur(18px) saturate(1.1);
+    }
+    #spots-sidebar > div:first-child { border-color: rgba(255, 255, 255, .07); padding: 12px 13px 10px; }
+    #spots-sidebar > div:first-child > span { font-family: var(--sx-serif); font-size: 12px; letter-spacing: .18em; color: var(--sx-gold-l); text-transform: none; }
+    .sx-drawer-sub { display: block; margin-top: 3px; font-size: 8.5px; letter-spacing: .24em; color: rgba(228, 238, 231, .4); }
+    #spots-sidebar .custom-scroll { padding: 7px 6px 8px; }
+    .spot-list-item { border-radius: 9px !important; padding: 8px 9px !important; background: transparent !important; border: 1px solid transparent !important; border-left: 2px solid transparent !important; }
+    .spot-list-item:hover { background: rgba(201, 164, 92, .08) !important; border-left-color: rgba(201, 164, 92, .6) !important; }
+    .spot-list-item.active { background: rgba(47, 111, 94, .28) !important; border-left-color: var(--sx-gold) !important; }
+    #spots-sidebar .spot-list-item .text-xs { color: #edf4ee !important; font-family: var(--sx-serif); font-weight: 600; letter-spacing: .06em; font-size: 12.5px; }
+    #spots-sidebar .spot-list-item .text-\[10px\] { color: rgba(214, 228, 220, .52) !important; letter-spacing: .04em; }
+    #spots-sidebar .spot-check-badge { color: rgba(201, 164, 92, .45); }
+    #spots-sidebar > div:last-child { background: rgba(0, 0, 0, .18); border-color: rgba(255, 255, 255, .07); color: rgba(214, 228, 220, .55); }
+    #spots-sidebar > div:last-child .text-emerald-400\/80 { color: rgba(201, 164, 92, .6) !important; }
+    #spots-sidebar > div:last-child button { background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .06); color: rgba(228, 238, 231, .66); }
+    #spots-sidebar > div:last-child button.active { background: rgba(47, 111, 94, .4); border-color: rgba(143, 194, 172, .4); color: #dff5e8; }
+
+    /* ---------- 景点卡片 ---------- */
+    #spot-card {
+      width: 344px; border-radius: 16px; border: 1px solid var(--sx-line); background: var(--sx-glass);
+      box-shadow: 0 26px 60px rgba(0, 0, 0, .5);
+      backdrop-filter: blur(18px) saturate(1.1); -webkit-backdrop-filter: blur(18px) saturate(1.1);
+    }
+    #spot-card h2 { font-family: var(--sx-serif); letter-spacing: .14em; font-weight: 600; color: #f7f2e6; }
+    #card-tag { background: rgba(201, 164, 92, .14) !important; color: var(--sx-gold-l) !important; border-color: rgba(201, 164, 92, .4) !important; letter-spacing: .08em; }
+    #card-coords { color: rgba(143, 194, 172, .75) !important; font-size: 10px !important; }
+    #card-desc { color: rgba(236, 243, 237, .78) !important; line-height: 1.75 !important; }
+    #card-metrics > div { background: rgba(0, 0, 0, .22) !important; border-color: rgba(255, 255, 255, .06) !important; }
+    #card-metrics > div > div:first-child { color: rgba(201, 164, 92, .7) !important; letter-spacing: .08em; }
+    #card-metrics > div > div:last-child { color: #f2f6ee !important; }
+    #btn-spot-action { background: linear-gradient(180deg, var(--sx-gold-l), var(--sx-gold)) !important; color: #152319 !important; letter-spacing: .08em; box-shadow: 0 6px 18px rgba(201, 164, 92, .22); }
+    #btn-spot-action:hover { filter: brightness(1.06); }
+    #btn-checkin { background: rgba(47, 111, 94, .22) !important; color: #cdeadd !important; border-color: rgba(143, 194, 172, .3) !important; }
+    #btn-checkin:hover { background: rgba(47, 111, 94, .38) !important; }
+    #btn-close-card, #btn-close-sidebar { color: rgba(228, 238, 231, .55); }
+    #btn-close-card:hover, #btn-close-sidebar:hover { background: rgba(255, 255, 255, .08) !important; color: #fff; }
+
+    /* ---------- 底栏与提示 ---------- */
+    footer { bottom: 16px !important; left: 22px !important; right: 22px !important; }
+    footer > div:first-child {
+      background: rgba(7, 18, 14, .5) !important; border: 1px solid rgba(255, 255, 255, .08) !important;
+      border-radius: 999px !important; padding: 6px 12px !important; color: rgba(214, 228, 220, .66) !important;
+      font-size: 10px !important; letter-spacing: .04em; backdrop-filter: blur(10px); box-shadow: none !important;
+    }
+    #toast-msg { background: rgba(9, 22, 18, .85) !important; border: 1px solid var(--sx-line) !important; color: var(--sx-gold-l) !important; border-radius: 999px !important; }
+
+    /* ---------- 三维标注 ---------- */
+    .pin-pill { background: rgba(7, 20, 16, .72); border: 1px solid rgba(201, 164, 92, .4); color: #eef4ec; font-weight: 500; font-size: 11px; letter-spacing: .08em; padding: 4px 9px; box-shadow: 0 6px 18px rgba(0, 0, 0, .34); }
+    .pin-dot { width: 5px; height: 5px; background: var(--sx-gold); }
+    .pin-stem { background: linear-gradient(to bottom, rgba(201, 164, 92, .7), rgba(201, 164, 92, .02)); }
+    .pin-marker.active .pin-pill { background: linear-gradient(180deg, var(--sx-gold-l), var(--sx-gold)); border-color: #f6e6bd; color: #16251b; box-shadow: 0 0 22px rgba(201, 164, 92, .5); }
+    .pin-marker.checked .pin-dot { background: #f2d99b; box-shadow: 0 0 6px #f2d99b; }
+
+    /* ---------- 管线弹窗 ---------- */
+    #pipeline-modal > div { background: var(--sx-glass) !important; border-color: var(--sx-line); }
+    #pipeline-modal h3 { font-family: var(--sx-serif); letter-spacing: .08em; }
+    #pipeline-modal .text-emerald-300 { color: var(--sx-gold-l) !important; }
+    #pipeline-modal .text-emerald-400 { color: var(--sx-jade-l) !important; }
+    #pipeline-modal .bg-black\/30, #pipeline-modal .bg-black\/40 { background: rgba(0, 0, 0, .28) !important; }
+
+    /* ---------- 载入页 ---------- */
+    #sx-loader {
+      position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; overflow: hidden;
+      background: radial-gradient(80% 65% at 50% 38%, #173a30 0%, #0b1a15 52%, #050b09 100%);
+      transition: opacity .9s ease .1s, visibility .9s;
+    }
+    #sx-loader.sx-done { opacity: 0; visibility: hidden; pointer-events: none; }
+    .sx-ink { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 46vh; opacity: .92; }
+    .sx-loader-inner { position: relative; z-index: 2; text-align: center; transform: translateY(-3vh); }
+    .sx-loader-seal {
+      width: 54px; height: 54px; margin: 0 auto 22px; border-radius: 10px; display: grid; place-items: center;
+      border: 1px solid rgba(201, 164, 92, .6); color: var(--sx-gold-l);
+      font-family: var(--sx-serif); font-size: 15px; letter-spacing: .1em; writing-mode: vertical-rl;
+      background: linear-gradient(160deg, rgba(25, 54, 44, .85), rgba(8, 20, 16, .95));
+      box-shadow: inset 0 0 24px rgba(63, 138, 114, .25), 0 0 40px rgba(0, 0, 0, .4);
+    }
+    .sx-loader-inner h1 {
+      margin: 0; font-family: var(--sx-serif); font-weight: 500;
+      font-size: clamp(34px, 6vw, 52px); letter-spacing: .42em; text-indent: .42em;
+      color: #f4efe2; text-shadow: 0 2px 30px rgba(0, 0, 0, .6);
+    }
+    .sx-loader-sub { margin: 16px 0 0; font-size: 11px; letter-spacing: .4em; color: rgba(233, 207, 150, .78); }
+    .sx-loader-rule { width: 172px; height: 1px; margin: 26px auto 14px; background: rgba(255, 255, 255, .12); overflow: hidden; }
+    .sx-loader-rule i { display: block; width: 46%; height: 100%; background: linear-gradient(90deg, transparent, var(--sx-gold-l), transparent); animation: sx-sweep 1.8s ease-in-out infinite; }
+    .sx-loader-status { margin: 0; font-size: 10px; letter-spacing: .24em; color: rgba(214, 228, 220, .5); }
+    .sx-loader-foot { position: absolute; bottom: 26px; left: 0; right: 0; text-align: center; font-size: 9px; letter-spacing: .3em; color: rgba(214, 228, 220, .32); z-index: 2; }
+    @keyframes sx-sweep { 0% { transform: translateX(-100%); } 100% { transform: translateX(300%); } }
+    @media (prefers-reduced-motion: reduce) { .sx-loader-rule i { animation: none; } }
+
+    /* ---------- 响应式 ---------- */
+    @media (max-width: 1100px) {
+      .sx-toolrow { flex-wrap: wrap; justify-content: flex-end; }
+    }
+    @media (max-width: 900px) {
+      .sx-title .sx-title-sub, .sx-title .sx-title-en { display: none; }
+      .sx-title h1 { font-size: 25px; }
+      .sx-seal { width: 42px; height: 42px; }
+      .sx-top { padding: 14px 14px 26px; }
+      #spots-sidebar { top: 80px; left: 14px; }
+      footer { left: 14px !important; right: 14px !important; }
+      #spot-card { width: 320px; }
+    }
+    @media (max-width: 640px) {
+      .sx-top { flex-wrap: wrap; gap: 8px; padding: 12px 12px 24px; }
+      .sx-brand { gap: 9px; width: 100%; }
+      .sx-title h1 { font-size: 22px; letter-spacing: .18em; }
+      .sx-title .sx-title-sub { display: block; font-size: 8.5px; letter-spacing: .14em; margin-top: 2px; }
+      .sx-seal { width: 36px; height: 36px; border-radius: 8px; }
+      .sx-seal span { font-size: 12px; }
+      .sx-progress { margin-left: auto; padding-right: 2px; font-size: 10px; }
+      .sx-tools { width: 100%; align-items: stretch; }
+      .sx-toolrow { width: 100%; justify-content: space-between; gap: 3px; padding: 5px; border-radius: 12px; }
+      .sx-btn { height: 34px; padding: 0 8px; }
+      .sx-btn .sx-label { display: none; }
+      .sx-iconbtn { width: 34px; }
+      .sx-iconbtn.sx-withlabel { width: auto; padding: 0 8px; }
+      .sx-seg { flex: 1; justify-content: space-between; padding: 2px; }
+      .sx-seg .sx-btn { flex: 1; padding: 0 5px; font-size: 11px; }
+      .sx-solar { display: none; }
+      #spots-sidebar { top: 104px; left: 10px; right: 10px; width: auto; max-height: calc(100% - 210px); }
+      #spot-card { left: 10px; right: 10px; bottom: 62px; width: auto; }
+      footer { left: 10px !important; right: 10px !important; bottom: 10px !important; }
+      footer > div:first-child { font-size: 9px !important; padding: 5px 9px !important; }
+    }
   </style>
 </head>
 <body>
   <div id="canvas-container"></div>
   <div id="pins-layer" class="fixed inset-0 pointer-events-none overflow-hidden z-10"></div>
 
-  <!-- Top Navigation & Atmosphere Bar -->
-  <header class="fixed top-3 left-3 right-3 z-30 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
-    <div class="glass-panel rounded-2xl px-3.5 py-2 flex items-center gap-3 pointer-events-auto">
-      <button id="btn-toggle-sidebar" title="展开/收起景点导航" class="px-2.5 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-200 border border-emerald-400/25 flex items-center gap-1.5 text-xs font-medium transition">
-        <i data-lucide="map" class="w-3.5 h-3.5"></i>
-        <span>景点导航</span>
-      </button>
-      <div class="leading-tight">
-        <div class="flex items-center gap-2">
-          <h1 class="text-sm sm:text-base font-bold tracking-wide text-emerald-50">西湖 3D 数字孪生</h1>
-          <span class="hidden sm:inline-block text-[10px] font-medium px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/25">精雕典藏 · 6.39 km²</span>
+  <!-- 西湖 · 载入页 -->
+  <div id="sx-loader" role="status" aria-live="polite">
+    <svg class="sx-ink" viewBox="0 0 1200 460" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="sxRidgeFar" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#2f6050" stop-opacity=".34" />
+          <stop offset="1" stop-color="#123026" stop-opacity=".9" />
+        </linearGradient>
+        <linearGradient id="sxRidgeNear" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#0f2a21" stop-opacity=".92" />
+          <stop offset="1" stop-color="#06100c" stop-opacity="1" />
+        </linearGradient>
+        <radialGradient id="sxMoon" cx=".5" cy=".5" r=".5">
+          <stop offset="0" stop-color="#f4e2b4" stop-opacity=".42" />
+          <stop offset=".5" stop-color="#e9cf96" stop-opacity=".12" />
+          <stop offset="1" stop-color="#e9cf96" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <circle cx="838" cy="146" r="92" fill="url(#sxMoon)" />
+      <circle cx="838" cy="146" r="19" fill="#f2e2b6" opacity=".32" />
+      <path d="M0 306 C 96 274 168 300 252 282 C 340 262 404 292 490 278 C 576 264 640 292 726 280 C 812 268 878 294 964 284 C 1044 274 1114 288 1200 276 L1200 460 L0 460 Z" fill="url(#sxRidgeFar)" />
+      <path d="M0 356 C 90 328 156 350 244 336 C 332 322 398 350 486 338 C 574 326 640 352 728 340 C 800 330 856 350 918 346 L918 460 L0 460 Z" fill="url(#sxRidgeNear)" />
+      <path d="M800 460 C 866 384 934 334 1004 330 C 1084 326 1146 344 1200 362 L1200 460 Z" fill="url(#sxRidgeNear)" />
+      <g fill="#06100c" opacity=".95">
+        <rect x="1007" y="198" width="4" height="24" />
+        <path d="M993 224 L1025 224 L1031 232 L987 232 Z" />
+        <rect x="998" y="232" width="22" height="12" />
+        <path d="M986 244 L1036 244 L1044 253 L978 253 Z" />
+        <rect x="992" y="253" width="34" height="13" />
+        <path d="M977 266 L1051 266 L1061 276 L967 276 Z" />
+        <rect x="984" y="276" width="50" height="14" />
+        <path d="M966 290 L1068 290 L1080 301 L954 301 Z" />
+        <rect x="973" y="301" width="70" height="15" />
+        <path d="M951 316 L1091 316 L1104 328 L938 328 Z" />
+        <rect x="960" y="328" width="96" height="16" />
+        <path d="M932 344 L1116 344 L1130 352 L918 352 Z" />
+      </g>
+      <g fill="#e9cf96" opacity=".38">
+        <rect x="1001" y="256" width="4" height="5" />
+        <rect x="1014" y="256" width="4" height="5" />
+        <rect x="994" y="280" width="4" height="5" />
+        <rect x="1008" y="280" width="4" height="5" />
+        <rect x="1022" y="280" width="4" height="5" />
+        <rect x="985" y="304" width="4" height="5" />
+        <rect x="1000" y="304" width="4" height="5" />
+        <rect x="1015" y="304" width="4" height="5" />
+        <rect x="1030" y="304" width="4" height="5" />
+      </g>
+      <g fill="none" stroke="#c9a45c" stroke-opacity=".20" stroke-width="1">
+        <path d="M0 376 C 210 368 336 384 520 376 C 700 368 880 386 1200 374" />
+        <path d="M120 398 C 310 392 430 406 610 398 C 790 390 940 406 1120 396" />
+      </g>
+      <g fill="#e9cf96" opacity=".07">
+        <ellipse cx="430" cy="392" rx="220" ry="9" />
+        <ellipse cx="880" cy="410" rx="230" ry="10" />
+      </g>
+    </svg>
+    <div class="sx-loader-inner">
+      <div class="sx-loader-seal">西湖</div>
+      <h1>西湖</h1>
+      <p class="sx-loader-sub">湖山塔影 · 晨昏四季</p>
+      <div class="sx-loader-rule"><i></i></div>
+      <p class="sx-loader-status">正在铺展湖山与长堤…</p>
+    </div>
+    <div class="sx-loader-foot">杭州 · 西湖十景 · 世界文化遗产</div>
+  </div>
+  <div id="sx-vignette"></div>
+
+  <!-- 顶栏 -->
+  <header class="sx-top">
+    <div class="sx-brand">
+      <div class="sx-seal" aria-hidden="true"><span>西湖</span></div>
+      <div class="sx-title">
+        <div class="sx-title-row">
+          <h1>西湖</h1>
+          <span class="sx-title-en">WEST LAKE</span>
         </div>
-        <p class="text-[11px] text-emerald-200/70 hidden md:block">零穿模精雕古建 · 真水陆桥洞 · 雕花画舫与 8 大打卡点</p>
+        <p class="sx-title-sub">湖山塔影 · 晨昏四季 · 杭州</p>
       </div>
-      <div class="h-6 w-px bg-emerald-200/15 hidden sm:block"></div>
-      <div class="flex items-center gap-1.5 text-xs font-medium text-amber-300" title="已打卡景点进度">
-        <i data-lucide="award" class="w-4 h-4"></i>
+      <button id="btn-toggle-sidebar" title="展开/收起西湖八景" aria-label="展开或收起景点导航" class="sx-btn">
+        <i data-lucide="map"></i><span class="sx-label">八景</span>
+      </button>
+      <div class="sx-progress" title="已打卡景点进度">
+        <i data-lucide="award"></i>
         <span id="checkin-counter">0 / 8</span>
       </div>
     </div>
 
-    <div class="glass-panel rounded-2xl px-2.5 py-1.5 flex items-center gap-1.5 pointer-events-auto flex-wrap">
-      <div class="flex items-center bg-black/30 rounded-xl p-0.5 gap-0.5" id="time-preset-group">
-        <button data-preset="morning" class="preset-btn px-2.5 py-1 rounded-lg text-xs font-medium text-emerald-100/80 hover:text-white transition">晨雾</button>
-        <button data-preset="noon" class="preset-btn px-2.5 py-1 rounded-lg text-xs font-medium text-emerald-100/80 hover:text-white transition">晴午</button>
-        <button data-preset="sunset" class="preset-btn px-2.5 py-1 rounded-lg text-xs font-medium bg-emerald-500/30 text-emerald-100 transition">夕照</button>
-        <button data-preset="night" class="preset-btn px-2.5 py-1 rounded-lg text-xs font-medium text-emerald-100/80 hover:text-white transition">夜色</button>
+    <div class="sx-tools">
+      <div class="sx-toolrow">
+        <div class="sx-seg" id="time-preset-group">
+          <button data-preset="morning" class="sx-btn">晨雾</button>
+          <button data-preset="noon" class="sx-btn">晴午</button>
+          <button data-preset="sunset" class="sx-btn active">夕照</button>
+          <button data-preset="night" class="sx-btn">夜色</button>
+        </div>
+
+        <div class="sx-solar hidden lg:flex">
+          <i data-lucide="sun"></i>
+          <input id="solar-slider" type="range" min="5" max="23" step="0.1" value="17.3" />
+          <span id="solar-time-label">17:18</span>
+        </div>
+
+        <i class="sx-vsep"></i>
+
+        <button id="btn-snow" title="切换断桥残雪/冬季模式" class="sx-btn sx-iconbtn sx-withlabel">
+          <i data-lucide="snowflake"></i><span class="sx-label">残雪</span>
+        </button>
+
+        <button id="btn-boat" title="雕花画舫沿湖巡游视角" class="sx-btn sx-iconbtn sx-withlabel">
+          <i data-lucide="ship"></i><span class="sx-label">摇橹船</span>
+        </button>
+
+        <button id="btn-audio" title="环境音效与南屏钟声" class="sx-btn sx-iconbtn">
+          <i data-lucide="volume-x" id="icon-audio"></i>
+        </button>
+
+        <button id="btn-reset-view" title="重置全景视角" class="sx-btn sx-iconbtn">
+          <i data-lucide="compass"></i>
+        </button>
+
+        <button id="btn-pipeline-modal" title="Blender / QGIS 资产接入规范" class="sx-btn sx-iconbtn sx-withlabel">
+          <i data-lucide="layers"></i><span class="sx-label">管线</span>
+        </button>
       </div>
-
-      <div class="hidden lg:flex items-center gap-2 px-2">
-        <i data-lucide="sun" class="w-3.5 h-3.5 text-amber-300"></i>
-        <input id="solar-slider" type="range" min="5" max="23" step="0.1" value="17.3" class="w-20 h-1.5 cursor-pointer" />
-        <span id="solar-time-label" class="text-[11px] font-mono text-emerald-100 w-10">17:18</span>
-      </div>
-
-      <div class="h-5 w-px bg-emerald-200/15 hidden sm:block"></div>
-
-      <button id="btn-snow" title="切换断桥残雪/冬季模式" class="px-2.5 py-1.5 rounded-xl text-xs font-medium bg-white/5 hover:bg-white/15 text-emerald-100 flex items-center gap-1.5 transition">
-        <i data-lucide="snowflake" class="w-3.5 h-3.5"></i>
-        <span class="hidden sm:inline">残雪</span>
-      </button>
-
-      <button id="btn-boat" title="雕花画舫沿湖巡游视角" class="px-2.5 py-1.5 rounded-xl text-xs font-medium bg-white/5 hover:bg-white/15 text-emerald-100 flex items-center gap-1.5 transition">
-        <i data-lucide="ship" class="w-3.5 h-3.5"></i>
-        <span class="hidden sm:inline">摇橹船</span>
-      </button>
-
-      <button id="btn-audio" title="环境音效与南屏钟声" class="p-1.5 rounded-xl bg-white/5 hover:bg-white/15 text-emerald-100 transition">
-        <i data-lucide="volume-x" id="icon-audio" class="w-4 h-4"></i>
-      </button>
-
-      <button id="btn-reset-view" title="重置全景视角" class="p-1.5 rounded-xl bg-white/5 hover:bg-white/15 text-emerald-100 transition">
-        <i data-lucide="compass" class="w-4 h-4"></i>
-      </button>
-
-      <button id="btn-pipeline-modal" title="Blender / QGIS 资产替换指南" class="px-2.5 py-1.5 rounded-xl text-xs font-medium bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-200 border border-emerald-400/25 flex items-center gap-1.5 transition">
-        <i data-lucide="layers" class="w-3.5 h-3.5"></i>
-        <span class="hidden md:inline">Blender 管线</span>
-      </button>
     </div>
   </header>
 
-  <!-- Left Collapsible Scenic Spots Drawer -->
+  <!-- 西湖八景抽屉 -->
   <aside id="spots-sidebar" class="fixed top-20 left-3 bottom-16 w-64 max-w-[80vw] glass-panel rounded-2xl z-20 flex flex-col overflow-hidden transition-transform duration-300">
     <div class="px-3.5 py-2.5 border-b border-emerald-200/10 flex items-center justify-between">
-      <span class="text-xs font-semibold uppercase tracking-wider text-emerald-300">精雕打卡景点 (8)</span>
-      <button id="btn-close-sidebar" class="p-1 rounded-lg hover:bg-white/10 text-emerald-200/70">
+      <div>
+        <span class="text-xs font-semibold uppercase tracking-wider text-emerald-300">西湖八景</span>
+        <span class="sx-drawer-sub">EIGHT VIEWS</span>
+      </div>
+      <button id="btn-close-sidebar" aria-label="收起八景" class="p-1 rounded-lg hover:bg-white/10 text-emerald-200/70">
         <i data-lucide="x" class="w-3.5 h-3.5"></i>
       </button>
     </div>
     <div id="spots-list" class="flex-1 overflow-y-auto custom-scroll p-2 space-y-1.5"></div>
     <div class="p-2.5 border-t border-emerald-200/10 bg-black/20 text-[11px] text-emerald-200/75 space-y-1.5">
       <div class="flex items-center justify-between">
-        <span>图层控制</span>
-        <span class="text-[10px] text-emerald-400/80">GIS Debug</span>
+        <span>图层 · 光影</span>
+        <span class="text-[10px] text-emerald-400/80">LAYERS</span>
       </div>
       <div class="grid grid-cols-3 gap-1">
         <button id="toggle-dem" class="py-1 px-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-[11px] transition">DEM 线框</button>
-        <button id="toggle-city" class="py-1 px-1.5 rounded-lg bg-emerald-500/25 text-emerald-200 text-[11px] transition">东岸城区</button>
-        <button id="toggle-pins" class="py-1 px-1.5 rounded-lg bg-emerald-500/25 text-emerald-200 text-[11px] transition">3D 标注</button>
+        <button id="toggle-city" class="py-1 px-1.5 rounded-lg active text-[11px] transition">东岸城区</button>
+        <button id="toggle-pins" class="py-1 px-1.5 rounded-lg active text-[11px] transition">3D 标注</button>
       </div>
     </div>
   </aside>
@@ -204,7 +486,7 @@
     </div>
   </section>
 
-  <!-- Bottom GIS Telemetry Bar -->
+  <!-- 底栏 -->
   <footer class="fixed bottom-3 left-3 right-3 z-20 flex items-center justify-between gap-2 pointer-events-none">
     <div class="glass-panel rounded-xl px-3 py-1.5 text-[11px] font-mono text-emerald-200/90 flex items-center gap-3 pointer-events-auto">
       <span class="flex items-center gap-1.5">
@@ -212,7 +494,7 @@
         <span id="telemetry-coords">30.2469°N, 120.1442°E · 海拔 10.0m</span>
       </span>
       <span class="hidden md:inline text-emerald-200/40">|</span>
-      <span class="hidden md:inline text-emerald-200/70">左键旋转 · 右键平移 · 滚轮缩放</span>
+      <span class="hidden md:inline text-emerald-200/70">拖拽环视 · 滚轮远近 · 点击八景</span>
     </div>
     <div id="toast-msg" class="glass-panel rounded-xl px-3 py-1.5 text-xs text-amber-200 opacity-0 transition-opacity duration-300 pointer-events-none"></div>
   </footer>
@@ -835,17 +1117,23 @@
         void main() {
           vec3 dir = normalize(vWorldPos);
           float h = dir.y;
-          vec3 col = mix(uHorizonColor, uTopColor, pow(max(h, 0.0), 0.52));
+          vec3 col = mix(uHorizonColor, uTopColor, pow(max(h, 0.0), 0.46));
           col = mix(uBottomColor, col, smoothstep(-0.15, 0.03, h));
 
           float sunDot = max(dot(dir, normalize(uSunDir)), 0.0);
-          col += uSunColor * pow(sunDot, 14.0) * 0.48;
-          col += uSunColor * smoothstep(0.995, 0.9992, sunDot) * 1.5;
+          col += uSunColor * pow(sunDot, 14.0) * 0.20;
+          col += uSunColor * pow(sunDot, 120.0) * 0.18;
+          col += uSunColor * smoothstep(0.9990, 0.99965, sunDot) * 1.15;
+          // 贴近地平线的暖霞带
+          float band = smoothstep(0.34, 0.02, h) * smoothstep(-0.08, 0.04, h);
+          col = mix(col, uSunColor, band * 0.10);
 
           if (uNightFactor > 0.2 && h > 0.05) {
-            vec3 grid = floor(dir * 260.0);
-            float star = step(0.9965, hash(grid));
-            col += vec3(0.9, 0.95, 1.0) * star * uNightFactor * smoothstep(0.05, 0.35, h) * 0.85;
+            vec3 sp = dir * 460.0;
+            vec3 cell = floor(sp);
+            vec3 f = fract(sp) - 0.5;
+            float star = step(0.9975, hash(cell));
+            col += vec3(0.9, 0.95, 1.0) * star * smoothstep(0.36, 0.0, length(f)) * uNightFactor * smoothstep(0.05, 0.35, h) * 1.7;
           }
           gl_FragColor = vec4(col, 1.0);
         }
@@ -941,14 +1229,14 @@
     };
 
     const waterMat = new THREE.ShaderMaterial({
-      transparent: true,
       uniforms: waterUniforms,
       vertexShader: `
         uniform float uTime;
         varying vec3 vWorldPos;
         void main() {
           vec4 wp = modelMatrix * vec4(position, 1.0);
-          wp.y += sin(wp.x * 0.25 + uTime * 1.4) * 0.025 + cos(wp.z * 0.22 + uTime * 1.1) * 0.025;
+          wp.y += sin(wp.x * 0.16 + wp.z * 0.11 + uTime * 0.55) * 0.035
+                + sin(wp.x * 0.09 - wp.z * 0.14 + uTime * 0.42) * 0.03;
           vWorldPos = wp.xyz;
           gl_Position = projectionMatrix * viewMatrix * wp;
         }
@@ -965,34 +1253,49 @@
         uniform float uNightFactor;
         varying vec3 vWorldPos;
 
+        float waves(vec2 p, float detail) {
+          float h = 0.0;
+          h += sin(p.x * 0.16 + p.y * 0.11 + uTime * 0.55) * 0.30;
+          h += sin(p.x * 0.09 - p.y * 0.14 + uTime * 0.42) * 0.24;
+          h += sin((p.x + p.y) * 0.055 + uTime * 0.30) * 0.16;
+          h += (sin(p.x * 0.62 + p.y * 0.36 + uTime * 1.50)
+              + sin(p.x * 0.41 - p.y * 0.58 + uTime * 1.15) * 0.8) * 0.10 * detail;
+          return h;
+        }
+
         void main() {
           vec2 p = vWorldPos.xz;
-          float n1 = sin(p.x * 0.5 + uTime * 1.6) * cos(p.y * 0.46 - uTime * 1.2);
-          float n2 = sin((p.x * 0.85 - p.y * 0.72) + uTime * 2.2) * 0.45;
-          vec3 normal = normalize(vec3((n1 + n2) * 0.08, 1.0, (n1 - n2) * 0.08));
+          float dist = length(cameraPosition - vWorldPos);
+          // 远景衰减高频波纹，消除斜向摩尔纹与棋盘格
+          float detail = 1.0 - smoothstep(45.0, 210.0, dist);
+          float e = 0.55;
+          float hx = waves(p + vec2(e, 0.0), detail) - waves(p - vec2(e, 0.0), detail);
+          float hz = waves(p + vec2(0.0, e), detail) - waves(p - vec2(0.0, e), detail);
+          vec3 normal = normalize(vec3(-hx * 0.5, 2.0 * e, -hz * 0.5));
 
           vec3 viewDir = normalize(cameraPosition - vWorldPos);
-          float fresnel = pow(1.0 - max(dot(viewDir, normal), 0.0), 3.0);
+          float fresnel = pow(1.0 - max(dot(viewDir, normal), 0.0), 3.4);
 
           float distCenter = length((p + vec2(14.0, 4.0)) / vec2(146.0, 152.0));
-          vec3 baseCol = mix(uDeepColor, uShallowColor, smoothstep(0.35, 1.0, distCenter));
-          vec3 waterCol = mix(baseCol, uSkyColor, clamp(fresnel * 0.74 + 0.12, 0.0, 0.86));
+          vec3 baseCol = mix(uDeepColor, uShallowColor, smoothstep(0.20, 1.02, distCenter));
+          baseCol *= 0.96 + 0.06 * sin(p.x * 0.035 + p.y * 0.028 + uTime * 0.2);
+          vec3 waterCol = mix(baseCol, uSkyColor, clamp(fresnel * 0.88 + 0.05, 0.0, 0.92));
 
           vec3 halfVec = normalize(normalize(uSunDir) + viewDir);
-          float spec = pow(max(dot(normal, halfVec), 0.0), 88.0);
-          waterCol += uSunColor * spec * (1.25 - uNightFactor * 0.45);
+          float spec = pow(max(dot(normal, halfVec), 0.0), 220.0);
+          float glitter = pow(max(dot(normal, halfVec), 0.0), 26.0) * 0.10 * detail;
+          waterCol += uSunColor * (spec * 1.85 + glitter) * (1.0 - uNightFactor * 0.4);
 
           if (uNightFactor > 0.25) {
-            float dSantan = length(p - vec2(-37.2, 91.0));
-            float glow = exp(-dSantan * 0.05) * (0.7 + 0.3 * sin(uTime * 3.0 + p.x));
-            waterCol += vec3(1.0, 0.8, 0.35) * glow * uNightFactor * 0.65;
+            float dSantan = length(p - vec2(-37.2, 68.1));
+            float glow = exp(-dSantan * 0.055) * (0.7 + 0.3 * sin(uTime * 3.0 + p.x));
+            waterCol += vec3(1.0, 0.8, 0.35) * glow * uNightFactor * 0.55;
           }
 
-          float dist = length(cameraPosition - vWorldPos);
           float fogFactor = 1.0 - exp(-pow(dist * uFogDensity, 2.0));
           waterCol = mix(waterCol, uFogColor, clamp(fogFactor, 0.0, 1.0));
 
-          gl_FragColor = vec4(waterCol, 0.90);
+          gl_FragColor = vec4(waterCol, 1.0);
         }
       `
     });
@@ -2049,22 +2352,47 @@
     const clouds = [];
     function buildStylizedClouds() {
       const cloudMat = new THREE.MeshStandardMaterial({
-        color: 0xffffff,
+        color: 0xfff6e8,
         transparent: true,
-        opacity: 0.5,
-        roughness: 1.0
+        opacity: 0.3,
+        roughness: 1.0,
+        depthWrite: false
       });
-      for (let i = 0; i < 12; i++) {
+      for (let i = 0; i < 14; i++) {
         const cg = new THREE.Group();
         for (let p = 0; p < 4; p++) {
-          const puff = new THREE.Mesh(new THREE.SphereGeometry(7 + p * 2.2, 10, 8), cloudMat);
-          puff.position.set((p - 1.5) * 8, (p % 2) * 2.2, (p % 3 - 1) * 3.5);
-          puff.scale.set(1.6, 0.45, 1.0);
+          const puff = new THREE.Mesh(new THREE.SphereGeometry(8 + p * 2.6, 12, 8), cloudMat);
+          puff.position.set((p - 1.5) * 10, (p % 2) * 2.6, (p % 3 - 1) * 4.2);
+          puff.scale.set(2.0, 0.42, 1.2);
           cg.add(puff);
         }
-        cg.position.set((hash2(i, 11.2) - 0.5) * 460, 56 + (i % 4) * 9, (hash2(i, 19.7) - 0.5) * 460);
+        cg.position.set((hash2(i, 11.2) - 0.5) * 520, 104 + (i % 4) * 15, (hash2(i, 19.7) - 0.5) * 520);
         scene.add(cg);
-        clouds.push({ group: cg, speed: 0.04 + (i % 3) * 0.025 });
+        clouds.push({ group: cg, speed: 0.03 + (i % 3) * 0.02 });
+      }
+    }
+
+    // 湖面薄雾：贴水漂移的柔光雾带，拉开层次、柔化远岸
+    const lakeMist = [];
+    function buildLakeMist() {
+      const c = document.createElement('canvas');
+      c.width = 128; c.height = 64;
+      const ctx = c.getContext('2d');
+      const g = ctx.createRadialGradient(64, 32, 2, 64, 32, 62);
+      g.addColorStop(0, 'rgba(255,246,232,0.55)');
+      g.addColorStop(0.55, 'rgba(245,238,224,0.20)');
+      g.addColorStop(1, 'rgba(245,238,224,0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 128, 64);
+      const tex = new THREE.CanvasTexture(c);
+      for (let i = 0; i < 7; i++) {
+        const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, fog: false });
+        mat.opacity = 0.10 + (i % 3) * 0.035;
+        const sp = new THREE.Sprite(mat);
+        sp.position.set(-150 + i * 58, 2.6 + (i % 3) * 1.4, -120 + ((i * 47) % 260));
+        sp.scale.set(150 + (i % 4) * 42, 26 + (i % 3) * 8, 1);
+        scene.add(sp);
+        lakeMist.push({ sprite: sp, speed: 0.012 + (i % 3) * 0.008 });
       }
     }
 
@@ -2157,7 +2485,20 @@
     }
     const snowGeo = new THREE.BufferGeometry();
     snowGeo.setAttribute('position', new THREE.BufferAttribute(snowPos, 3));
-    const snowPoints = new THREE.Points(snowGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 1.2, transparent: true, opacity: 0.88 }));
+    const snowTexCanvas = document.createElement('canvas');
+    snowTexCanvas.width = snowTexCanvas.height = 32;
+    const snowCtx = snowTexCanvas.getContext('2d');
+    const snowGrad = snowCtx.createRadialGradient(16, 16, 0, 16, 16, 16);
+    snowGrad.addColorStop(0, 'rgba(255,255,255,0.95)');
+    snowGrad.addColorStop(0.45, 'rgba(255,255,255,0.55)');
+    snowGrad.addColorStop(1, 'rgba(255,255,255,0)');
+    snowCtx.fillStyle = snowGrad;
+    snowCtx.fillRect(0, 0, 32, 32);
+    const snowTex = new THREE.CanvasTexture(snowTexCanvas);
+    const snowPoints = new THREE.Points(snowGeo, new THREE.PointsMaterial({
+      map: snowTex, color: 0xffffff, size: 1.0, transparent: true, opacity: 0.85,
+      depthWrite: false, alphaTest: 0.02
+    }));
     snowPoints.visible = false;
     scene.add(snowPoints);
 
@@ -2170,19 +2511,21 @@
     buildEastCitySkyline();
     buildStylizedVegetation();
     buildStylizedClouds();
+    buildLakeMist();
 
     // =========================================================================
     // 13. 丝滑轨道相机控制器
     // =========================================================================
+    const sxCompact = window.innerWidth < 700;
     const orbit = {
-      target: new THREE.Vector3(-12, 2, 12),
-      desiredTarget: new THREE.Vector3(-12, 2, 12),
-      theta: 0.42,
-      desiredTheta: 0.42,
-      phi: 1.04,
-      desiredPhi: 1.04,
-      radius: 245,
-      desiredRadius: 245,
+      target: new THREE.Vector3(-4, sxCompact ? 3 : 5, sxCompact ? 24 : 34),
+      desiredTarget: new THREE.Vector3(-4, sxCompact ? 3 : 5, sxCompact ? 24 : 34),
+      theta: sxCompact ? 0.33 : 0.62,
+      desiredTheta: sxCompact ? 0.33 : 0.62,
+      phi: sxCompact ? 1.30 : 1.36,
+      desiredPhi: sxCompact ? 1.30 : 1.36,
+      radius: sxCompact ? 280 : 218,
+      desiredRadius: sxCompact ? 280 : 218,
       isDragging: false,
       dragMode: 'rotate',
       lastX: 0,
@@ -2190,6 +2533,23 @@
       pinchDist: 0,
       flyAnim: null
     };
+    if (sxCompact) {
+      camera.fov = 48;
+      camera.updateProjectionMatrix();
+    }
+
+    // 验收辅助：?cam=theta,phi,radius,tx,ty,tz 精确复现取景
+    (function () {
+      const q = new URLSearchParams(location.search).get('cam');
+      if (!q) return;
+      const a = q.split(',').map(Number);
+      if (a.length !== 6 || !a.every(isFinite)) return;
+      orbit.theta = orbit.desiredTheta = a[0];
+      orbit.phi = orbit.desiredPhi = Math.max(0.15, Math.min(1.48, a[1]));
+      orbit.radius = orbit.desiredRadius = Math.max(8, Math.min(480, a[2]));
+      orbit.target.set(a[3], a[4], a[5]);
+      orbit.desiredTarget.copy(orbit.target);
+    })();
 
     function flyCameraTo(targetVec, camPosVec, duration = 1200) {
       state.boatFollowMode = false;
@@ -2312,8 +2672,10 @@
       const sunDir = new THREE.Vector3(
         Math.cos(sunAngle) * 0.85,
         Math.max(0.08, Math.abs(elevation) * 0.9),
-        0.38
+        -0.42
       ).normalize();
+      // 夜色时把低垂的月轮安放在湖山之上，形成湖面月影
+      if (nightFactor > 0.7) sunDir.set(-0.52, 0.13, -0.84).normalize();
       sunLight.position.copy(sunDir).multiplyScalar(320);
 
       let topC, horC, botC, fogC, sunC, deepW, shalW, fogDens, sunInt, hemiInt;
@@ -2323,8 +2685,8 @@
         sunC = 0xcbd5e1; deepW = 0x041921; shalW = 0x0c343d; fogDens = 0.0013;
         sunInt = 0.45; hemiInt = 0.36;
       } else if (hour < 8.5) {
-        topC = 0x4b79a1; horC = 0xdbeafe; botC = 0x64748b; fogC = 0xcbd5e1;
-        sunC = 0xffedd5; deepW = 0x134e4a; shalW = 0x2dd4bf; fogDens = 0.0020;
+        topC = 0x4b79a1; horC = 0xdbeafe; botC = 0x64748b; fogC = 0xcfd9d6;
+        sunC = 0xffedd5; deepW = 0x114a48; shalW = 0x2f9e8a; fogDens = 0.0020;
         sunInt = 1.22; hemiInt = 0.82;
       } else if (hour < 15.8) {
         topC = 0x1d4ed8; horC = 0xbae6fd; botC = 0x334155; fogC = 0xbfdcf0;
@@ -2365,6 +2727,12 @@
           item.emissiveIntensity = 0.16 + nightFactor * 1.45;
         }
       });
+
+      // 湖面薄雾随时辰调色，避免夜间泛白
+      lakeMist.forEach((m, i) => {
+        m.sprite.material.color.setHex(nightFactor > 0.45 ? 0x9db6c8 : 0xf6ead7);
+        m.sprite.material.opacity = (0.10 + (i % 3) * 0.035) * (1 - nightFactor * 0.72);
+      });
     }
 
     function setAtmospherePreset(preset) {
@@ -2372,11 +2740,8 @@
       const presetHours = { morning: 7.2, noon: 12.5, sunset: 17.3, night: 21.0 };
       applySolarAtmosphere(presetHours[preset] || 17.3);
 
-      document.querySelectorAll('.preset-btn').forEach(btn => {
-        const active = btn.dataset.preset === preset;
-        btn.className = active
-          ? 'preset-btn px-2.5 py-1 rounded-lg text-xs font-medium bg-emerald-500/35 text-emerald-50 transition'
-          : 'preset-btn px-2.5 py-1 rounded-lg text-xs font-medium text-emerald-100/75 hover:text-white transition';
+      document.querySelectorAll('#time-preset-group .sx-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.preset === preset);
       });
     }
 
@@ -2462,7 +2827,7 @@
       SCENIC_SPOTS.forEach((spot, idx) => {
         const item = document.createElement('button');
         item.dataset.spotId = spot.id;
-        item.className = 'spot-list-item w-full text-left px-3 py-2 rounded-xl bg-white/5 hover:bg-emerald-500/20 border border-transparent hover:border-emerald-400/30 transition flex items-center justify-between gap-2';
+        item.className = 'spot-list-item w-full text-left flex items-center justify-between gap-2';
         item.innerHTML = `
           <div class="min-w-0">
             <div class="text-xs font-semibold text-emerald-50 truncate">${idx + 1}. ${spot.name}</div>
@@ -2535,9 +2900,7 @@
       card.classList.remove('translate-y-6', 'opacity-0', 'pointer-events-none');
 
       document.querySelectorAll('.spot-list-item').forEach(el => {
-        const isAct = el.dataset.spotId === spotId;
-        el.classList.toggle('bg-emerald-500/25', isAct);
-        el.classList.toggle('border-emerald-400/40', isAct);
+        el.classList.toggle('active', el.dataset.spotId === spotId);
       });
       Object.entries(pinElements).forEach(([id, el]) => {
         el.classList.toggle('active', id === spotId);
@@ -2610,15 +2973,13 @@
       colAttr.array.set(state.snowEnabled ? snowColors : baseColors);
       colAttr.needsUpdate = true;
       const btn = document.getElementById('btn-snow');
-      btn.classList.toggle('bg-sky-400/30', state.snowEnabled);
-      btn.classList.toggle('text-white', state.snowEnabled);
+      btn.classList.toggle('sx-on', state.snowEnabled);
       showToast(state.snowEnabled ? '断桥残雪冬季覆雪模式已开启' : '已恢复江南青绿地貌');
     }
 
     function updateBoatButtonUI() {
       const btn = document.getElementById('btn-boat');
-      btn.classList.toggle('bg-emerald-500/35', state.boatFollowMode);
-      btn.classList.toggle('text-white', state.boatFollowMode);
+      btn.classList.toggle('sx-on', state.boatFollowMode);
     }
 
     function toggleBoatMode() {
@@ -2661,7 +3022,7 @@
     // =========================================================================
     // 17. 事件绑定
     // =========================================================================
-    document.querySelectorAll('.preset-btn').forEach(btn => {
+    document.querySelectorAll('#time-preset-group .sx-btn').forEach(btn => {
       btn.addEventListener('click', () => setAtmospherePreset(btn.dataset.preset));
     });
 
@@ -2674,16 +3035,16 @@
     document.getElementById('btn-audio').addEventListener('click', toggleAudio);
 
     document.getElementById('btn-reset-view').addEventListener('click', () => {
-      flyCameraTo(new THREE.Vector3(-12, 2, 12), new THREE.Vector3(102, 122, 215), 1100);
-      showToast('已重置至西湖全景俯瞰视角');
+      flyCameraTo(new THREE.Vector3(-4, 5, 34), new THREE.Vector3(120, 51, 208), 1100);
+      showToast('已回到湖山塔影全景');
     });
 
     const sidebar = document.getElementById('spots-sidebar');
-    let sidebarOpen = window.innerWidth >= 480;
+    let sidebarOpen = false;
     function syncSidebar() {
       sidebar.style.transform = sidebarOpen ? 'translateX(0)' : 'translateX(-115%)';
       const toggleBtn = document.getElementById('btn-toggle-sidebar');
-      if (toggleBtn) toggleBtn.classList.toggle('bg-emerald-500/35', sidebarOpen);
+      if (toggleBtn) toggleBtn.classList.toggle('active', sidebarOpen);
     }
     syncSidebar();
 
@@ -2719,22 +3080,19 @@
     document.getElementById('toggle-dem').addEventListener('click', e => {
       state.demWireframe = !state.demWireframe;
       demWireMesh.visible = state.demWireframe;
-      e.currentTarget.classList.toggle('bg-emerald-500/25', state.demWireframe);
-      e.currentTarget.classList.toggle('text-emerald-200', state.demWireframe);
+      e.currentTarget.classList.toggle('active', state.demWireframe);
     });
 
     document.getElementById('toggle-city').addEventListener('click', e => {
       state.showCityBlocks = !state.showCityBlocks;
       cityGroup.visible = state.showCityBlocks;
-      e.currentTarget.classList.toggle('bg-emerald-500/25', state.showCityBlocks);
-      e.currentTarget.classList.toggle('text-emerald-200', state.showCityBlocks);
+      e.currentTarget.classList.toggle('active', state.showCityBlocks);
     });
 
     document.getElementById('toggle-pins').addEventListener('click', e => {
       state.showPins = !state.showPins;
       pinsLayer.style.display = state.showPins ? 'block' : 'none';
-      e.currentTarget.classList.toggle('bg-emerald-500/25', state.showPins);
-      e.currentTarget.classList.toggle('text-emerald-200', state.showPins);
+      e.currentTarget.classList.toggle('active', state.showPins);
     });
 
     const modal = document.getElementById('pipeline-modal');
@@ -2770,6 +3128,17 @@
       const t = performance.now() * 0.001;
       waterUniforms.uTime.value = t;
 
+      // 首帧渲染完成：收起载入页，并对外广播
+      if (!state._firstFrame) {
+        state._firstFrame = true;
+        window.__sxFirstFrame = true;
+        setTimeout(() => {
+          const loader = document.getElementById('sx-loader');
+          if (loader) loader.classList.add('sx-done');
+          window.dispatchEvent(new Event('skyroam:firstframe'));
+        }, 260);
+      }
+
       // 1. 雕花画舫巡游与船桨摇动
       boatT = (boatT + 0.00026) % 1;
       const bPos = boatCurve.getPointAt(boatT);
@@ -2778,10 +3147,14 @@
       boatObj.group.lookAt(bNext.x, 0.05, bNext.z);
       boatObj.oar.rotation.y = Math.sin(t * 3.2) * 0.36;
 
-      // 2. 漂浮云雾
+      // 2. 漂浮云雾与湖面薄雾
       clouds.forEach(c => {
         c.group.position.x += c.speed;
-        if (c.group.position.x > 260) c.group.position.x = -260;
+        if (c.group.position.x > 300) c.group.position.x = -300;
+      });
+      lakeMist.forEach(m => {
+        m.sprite.position.x += m.speed;
+        if (m.sprite.position.x > 220) m.sprite.position.x = -210;
       });
 
       // 3. 湖滨多环音乐喷泉粒子
@@ -2864,12 +3237,13 @@
           const pz = spot.id === 'hubin' ? fountainCenter.z : (spot.id === 'huagang' ? 165.0 : (spot.id === 'duanqiao' ? DUANQIAO_POS.z : spot.pos.z));
           const h = Math.max(0.3, getTerrainHeight(px, pz)) + (spot.id === 'leifeng' ? 14.5 : (spot.id === 'baoshu' ? 11.2 : 4.0));
           projVec.set(px, h, pz).project(camera);
-          if (projVec.z > 1) {
+          const sx = (projVec.x * halfW) + halfW;
+          const sy = -(projVec.y * halfH) + halfH;
+          const off = projVec.z > 1 || sx < 58 || sx > window.innerWidth - 58 || sy < 14 || sy > window.innerHeight - 14;
+          if (off) {
             el.style.opacity = '0';
             el.style.pointerEvents = 'none';
           } else {
-            const sx = (projVec.x * halfW) + halfW;
-            const sy = -(projVec.y * halfH) + halfH;
             el.style.left = `${sx}px`;
             el.style.top = `${sy}px`;
             el.style.opacity = '1';
@@ -2909,13 +3283,18 @@
           }
         } catch (e) {}
       }
+      var sentReady = false;
+      function ready() {
+        if (sentReady) return;
+        sentReady = true;
+        send('ready');
+      }
       function announce() {
         send('progress', '正在渲染西湖场景…');
-        requestAnimationFrame(function () {
-          requestAnimationFrame(function () {
-            send('ready');
-          });
-        });
+        if (window.__sxFirstFrame) ready();
+        else window.addEventListener('skyroam:firstframe', ready, { once: true });
+        // 兜底：首帧事件异常时仍按时告知主站
+        setTimeout(ready, 8000);
       }
       send('progress', '正在加载西湖场景资源…');
       if (document.readyState === 'complete') announce();

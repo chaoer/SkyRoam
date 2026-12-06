@@ -204,11 +204,11 @@ export function buildApsaras() {
     // 飘带
     const dt = .042;
     ribbons.forEach(rb => {
-      rb.mat.uniforms.uOpacity.value = ribbonOn * (rb.k === 0 ? .62 : .45);
+      rb.mat.uniforms.uOpacity.value = ribbonOn * (rb.k === 0 ? .4 : .28);
       if (ribbonOn <= .001) { rb.mesh.visible = false; return; }
       rb.mesh.visible = true;
       const posAttr = rb.geo.attributes.position;
-      const width0 = rb.k === 0 ? .09 : .065;
+      const width0 = rb.k === 0 ? .07 : .048;
       for (let s = 0; s <= NSEG; s++) {
         const ts = t - s * dt * (rb.k === 0 ? 1 : .82);
         const p = pathPos(rb.i, Math.max(START, ts));

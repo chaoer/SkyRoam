@@ -95,7 +95,7 @@ export function buildWorld(scene, renderer) {
     }),
     flower: new THREE.MeshStandardMaterial({ color: 0xb9a6e4, roughness: 0.85, flatShading: true }),
     glass: new THREE.MeshPhysicalMaterial({
-      color: 0xd6e4e2, roughness: 0.06, metalness: 0, transparent: true, opacity: 0.16,
+      color: 0xd9e6e4, roughness: 0.05, metalness: 0, transparent: true, opacity: 0.2,
       side: THREE.DoubleSide, depthWrite: false,
     }),
     lattice: new THREE.MeshStandardMaterial({ color: 0x4a3d30, roughness: 0.72 }),
@@ -133,12 +133,66 @@ export function buildWorld(scene, renderer) {
   trees2.rotation.y = Math.PI / 2;
   scene.add(trees2);
 
+  // 墙外树冠：让墙头不再是一条硬边
+  const crownTex = T.texFrom(T.treeCrownTexture());
+  const crownMat = new THREE.MeshBasicMaterial({
+    map: crownTex, transparent: true, depthWrite: false, side: THREE.DoubleSide,
+    opacity: .8, color: 0xc9d4c4, fog: true
+  });
+  const crowns = [
+    [-16.5, 41.5, 11.8, 8.4], [-11.0, 41.6, 11.5, 7.2], [-5.2, 41.8, 11.4, 7.4],
+    [1.0, 41.7, 11.2, 6.8], [7.4, 41.5, 11.9, 8.0], [17.8, 41.6, 12.3, 9.0],
+    [-21.6, 24.0, 10.8, 7.2], [-21.4, 33.8, 11.2, 7.8],
+  ];
+  for (const [x, z, y, s] of crowns) {
+    const g = new THREE.Group();
+    g.position.set(x, y, z);
+    for (const ry of [0, Math.PI / 2]) {
+      const p = new THREE.Mesh(new THREE.PlaneGeometry(s, s), crownMat);
+      p.rotation.y = ry;
+      g.add(p);
+    }
+    scene.add(g);
+  }
+
   /* ================= 地面 ================= */
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(160, 160), M.pave);
   ground.rotation.x = -Math.PI / 2;
   ground.position.set(0, 0, 20);
   ground.receiveShadow = true;
   scene.add(ground);
+
+  // 墙脚渐暗，压住白墙的飘浮感
+  {
+    const washMat = new THREE.MeshBasicMaterial({
+      map: T.texFrom(T.wallWashTexture(), { linear: true }), transparent: true,
+      depthWrite: false, opacity: .52, fog: true
+    });
+    const wash = (w, h, x, y, z, ry) => {
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), washMat);
+      m.position.set(x, y, z);
+      m.rotation.y = ry;
+      scene.add(m);
+    };
+    wash(39, 2.6, 0, 1.3, 39.23, Math.PI);
+    wash(20, 2.0, 3.17, 1.0, 4, -Math.PI / 2);
+    wash(20, 2.0, -3.17, 1.0, 4, Math.PI / 2);
+    wash(14, 1.8, -15.77, .9, 12, Math.PI / 2);
+  }
+
+  // 粉墙题字：以壁为纸，以石为绘
+  {
+    const insc = new THREE.Mesh(
+      new THREE.PlaneGeometry(1.9, 3.8),
+      new THREE.MeshBasicMaterial({
+        map: T.texFrom(T.inscriptionTexture()), transparent: true,
+        depthWrite: false, opacity: .86
+      })
+    );
+    insc.position.set(7.2, 4.45, 39.24);
+    insc.rotation.y = Math.PI;
+    scene.add(insc);
+  }
 
   /* ================= 工具 ================= */
   const boxCache = new THREE.BoxGeometry(1, 1, 1);
@@ -308,9 +362,20 @@ export function buildWorld(scene, renderer) {
           new THREE.Vector3(x, -0.12, L.z + T.rr(-0.04, 0.04)), q, new THREE.Vector3(1, 1, 1)
         );
         geo.applyMatrix4(mtx);
-        const col = new THREE.Color().setHSL(0.55, 0.05, T.rr(0.62, 0.92));
-        const ca = new Float32Array(geo.attributes.position.count * 3);
-        for (let k = 0; k < ca.length; k += 3) { ca[k] = col.r; ca[k + 1] = col.g; ca[k + 2] = col.b; }
+        // 墨色渐变：山脚沉、峰头亮，像宣纸上的浓淡
+        const posAttr = geo.attributes.position;
+        const ca = new Float32Array(posAttr.count * 3);
+        const hue = 0.55 + T.rr(-0.014, 0.014);
+        const sat = 0.055 + T.rr(-0.015, 0.02);
+        const baseL = T.rr(0.58, 0.7);
+        const cTmp = new THREE.Color();
+        for (let k = 0; k < posAttr.count; k++) {
+          const yy = posAttr.getY(k);
+          const hi = THREE.MathUtils.clamp((yy + 0.12) / 5.2, 0, 1);
+          const l = THREE.MathUtils.clamp(baseL + hi * 0.22 + T.rr(-0.025, 0.025), 0.5, 0.98);
+          cTmp.setHSL(hue, sat, l);
+          ca[k * 3] = cTmp.r; ca[k * 3 + 1] = cTmp.g; ca[k * 3 + 2] = cTmp.b;
+        }
         geo.setAttribute('color', new THREE.BufferAttribute(ca, 3));
         slabs.push(geo);
       }
@@ -323,27 +388,62 @@ export function buildWorld(scene, renderer) {
     box(29, 0.35, 0.5, M.dark, 0, 0.1, 39.28);
   }
 
+  /* ================= 石脚苔草 ================= */
+  {
+    const shrubM = new THREE.MeshStandardMaterial({ color: 0x41533b, roughness: 1 });
+    const shrubGeo = new THREE.IcosahedronGeometry(1, 1);
+    const spots = [
+      [-10.2, 38.0, .34], [-9.0, 37.6, .22], [-6.2, 38.4, .38], [-2.4, 38.9, .3],
+      [1.6, 38.75, .36], [4.2, 38.5, .28], [5.6, 37.9, .24], [-12.4, 38.4, .42],
+      [-15.2, 38.6, .5], [7.2, 38.2, .26],
+    ];
+    const shrub = new THREE.InstancedMesh(shrubGeo, shrubM, spots.length);
+    const mtx = new THREE.Matrix4();
+    const q = new THREE.Quaternion();
+    const s = new THREE.Vector3();
+    spots.forEach(([x, z, r], i) => {
+      q.setFromEuler(new THREE.Euler(T.rr(-.2, .2), T.rr(0, 6.28), T.rr(-.2, .2)));
+      s.set(r * T.rr(.9, 1.35), r * T.rr(.55, .8), r * T.rr(.9, 1.3));
+      mtx.compose(new THREE.Vector3(x, .18 + r * .2, z), q, s);
+      shrub.setMatrixAt(i, mtx);
+      shrub.setColorAt(i, new THREE.Color().setHSL(T.rr(.25, .31), T.rr(.18, .32), T.rr(.2, .3)));
+    });
+    shrub.castShadow = true;
+    shrub.receiveShadow = true;
+    scene.add(shrub);
+  }
+
   /* ================= 薄雾（米氏云山） ================= */
   {
+    const mistTex = T.texFrom(T.mistTexture());
     const mistMat = new THREE.MeshBasicMaterial({
-      map: T.texFrom(T.mistTexture()), transparent: true, opacity: 0.55,
-      depthWrite: false, fog: false,
+      map: mistTex, transparent: true, opacity: 0.55, depthWrite: false, fog: false,
+      color: 0xdde6e1,
     });
     const mist = [];
-    for (let i = 0; i < 5; i++) {
-      const m = new THREE.Mesh(new THREE.PlaneGeometry(15 + i * 2.6, 4.2), mistMat.clone());
-      m.position.set(-7 + i * 3.2, 0.9 + (i % 2) * 0.45, 37.0 - i * 0.28);
-      m.material.opacity = 0.22 + T.rr(0, 0.14);
+    for (let i = 0; i < 7; i++) {
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(13 + i * 2.4, 4.2), mistMat.clone());
+      m.position.set(-8.6 + i * 2.5, 0.82 + (i % 3) * 0.42, 37.15 - i * 0.2);
+      m.material.opacity = 0.2 + T.rr(0, 0.12);
       m.userData.ph = T.rr(0, 6.28);
       m.userData.base = m.position.x;
+      m.userData.op = m.material.opacity;
       scene.add(m);
       mist.push(m);
     }
+    // 水面薄雾
+    const wm = new THREE.Mesh(new THREE.PlaneGeometry(19.4, 17.6), mistMat.clone());
+    wm.rotation.x = -Math.PI / 2;
+    wm.position.set(0, 0.2, 29.8);
+    wm.material.opacity = 0.1;
+    wm.material.color.set(0xd7e2df);
+    scene.add(wm);
     world.animate.push((t) => {
       for (const m of mist) {
-        m.position.x = m.userData.base + Math.sin(t * 0.08 + m.userData.ph) * 1.6;
-        m.material.opacity = 0.16 + 0.12 * (0.5 + 0.5 * Math.sin(t * 0.12 + m.userData.ph));
+        m.position.x = m.userData.base + Math.sin(t * 0.075 + m.userData.ph) * 1.7;
+        m.material.opacity = m.userData.op * (0.78 + 0.3 * Math.sin(t * 0.11 + m.userData.ph));
       }
+      wm.material.opacity = 0.07 + 0.04 * (0.5 + 0.5 * Math.sin(t * 0.09));
     });
   }
 
@@ -617,6 +717,67 @@ export function buildWorld(scene, renderer) {
     scene.add(pads);
   }
 
+  /* ================= 荷花 ================= */
+  {
+    const petalParts = [];
+    for (let i = 0; i < 7; i++) {
+      const a = i / 7 * Math.PI * 2;
+      const g = new THREE.SphereGeometry(.1, 7, 5);
+      g.scale(.6, .3, 1.35);
+      g.translate(0, 0, .085);
+      g.rotateX(-0.55);
+      g.rotateY(a);
+      petalParts.push(g);
+    }
+    const petalGeo = mergeGeometries(petalParts);
+    const petalM = new THREE.MeshStandardMaterial({ color: 0xf2dbe0, roughness: .8, side: THREE.DoubleSide });
+    const spots = [
+      [-6.8, 23.2, .95], [-7.9, 24.5, 1.12], [-6.0, 24.9, .82], [-8.2, 22.4, .7],
+      [6.2, 33.8, .96], [7.4, 34.9, 1.05], [6.8, 35.7, .84], [-6.1, 35.6, .9], [-7.3, 36.3, .8],
+    ];
+    const flowers = new THREE.InstancedMesh(petalGeo, petalM, spots.length);
+    const centerGeo = new THREE.SphereGeometry(.048, 8, 6);
+    const centerM = new THREE.MeshStandardMaterial({
+      color: 0xe4bd62, roughness: .7, emissive: 0x4a3410, emissiveIntensity: .45
+    });
+    const centers = new THREE.InstancedMesh(centerGeo, centerM, spots.length);
+    const mtx = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3();
+    spots.forEach(([x, z, sc], i) => {
+      q.setFromEuler(new THREE.Euler(0, T.rr(0, 6.28), 0));
+      s.setScalar(sc);
+      mtx.compose(new THREE.Vector3(x, .03, z), q, s);
+      flowers.setMatrixAt(i, mtx);
+      mtx.compose(new THREE.Vector3(x, .03 + .085 * sc, z), new THREE.Quaternion(), new THREE.Vector3(1, 1, 1));
+      centers.setMatrixAt(i, mtx);
+    });
+    flowers.castShadow = true;
+    scene.add(flowers);
+    scene.add(centers);
+  }
+
+  /* ================= 紫藤落花 ================= */
+  {
+    const petalM = new THREE.MeshBasicMaterial({
+      map: T.texFrom(T.petalTexture()), transparent: true, depthWrite: false,
+      opacity: .82, side: THREE.DoubleSide, color: 0xd9cbe8
+    });
+    const n = 190;
+    const inst = new THREE.InstancedMesh(new THREE.PlaneGeometry(.075, .05), petalM, n);
+    const mtx = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3();
+    for (let i = 0; i < n; i++) {
+      const a = T.rr(0, 6.28);
+      const rad = T.rr(2.2, 5.4);
+      const x = LAYOUT.wisteria.x + Math.cos(a) * rad;
+      const z = LAYOUT.wisteria.z + Math.sin(a) * rad * .85;
+      q.setFromEuler(new THREE.Euler(-Math.PI / 2 + T.rr(-.15, .15), T.rr(0, 6.28), T.rr(0, 6.28)));
+      s.setScalar(T.rr(.7, 1.35));
+      mtx.compose(new THREE.Vector3(x, .018, z), q, s);
+      inst.setMatrixAt(i, mtx);
+    }
+    inst.receiveShadow = true;
+    scene.add(inst);
+  }
+
   /* ================= 玻璃殿 ================= */
   {
     const H = LAYOUT.hall;
@@ -650,6 +811,10 @@ export function buildWorld(scene, renderer) {
       gl.renderOrder = 3;
       scene.add(gl);
       for (let x = 17; x <= 29; x += 2) box(0.1, 1.05, 0.1, M.darkSmooth, x, H.h - 1.5, H.z1 - 0.21);
+      // 窗框：让竖梃落在框里
+      box(12.3, 0.14, 0.16, M.lattice, 23, H.h - 1.0, H.z1 - 0.22);
+      box(12.3, 0.14, 0.16, M.lattice, 23, H.h - 2.0, H.z1 - 0.22);
+      for (const x of [16.92, 29.08]) box(0.14, 1.16, 0.16, M.lattice, x, H.h - 1.5, H.z1 - 0.22);
     }
     // 南墙 + 横向长窗
     box(H.x1 - H.x0, H.h, t, M.plaster, (H.x0 + H.x1) / 2, H.h / 2, H.z0);
@@ -660,6 +825,9 @@ export function buildWorld(scene, renderer) {
       scene.add(gl);
       box(10.2, 0.12, 0.12, M.darkSmooth, 23, 4.6, H.z0 + 0.21);
       box(10.2, 0.12, 0.12, M.darkSmooth, 23, 3.2, H.z0 + 0.21);
+      box(10.4, 0.14, 0.16, M.lattice, 23, 4.62, H.z0 + 0.22);
+      box(10.4, 0.14, 0.16, M.lattice, 23, 3.18, H.z0 + 0.22);
+      for (const x of [18.0, 28.0]) box(0.14, 1.5, 0.16, M.lattice, x, 3.9, H.z0 + 0.22);
     }
     // 东墙（展厅）
     box(t, H.h, H.z1 - H.z0, M.plaster, H.x1, H.h / 2, (H.z0 + H.z1) / 2);
@@ -684,28 +852,47 @@ export function buildWorld(scene, renderer) {
     box(H.x1 - H.x0 + 0.5, 0.16, H.z1 - H.z0 + 0.5, M.darkSmooth, (H.x0 + H.x1) / 2, H.h + 0.36, (H.z0 + H.z1) / 2, 0, false);
     // 室内：长凳 + 展台 + 青瓷
     box(4.2, 0.45, 0.85, M.darkSmooth, 27.6, 0.225, 33.6);
+    box(3.9, 0.15, 0.78, new THREE.MeshStandardMaterial({ color: 0xe2d7c0, roughness: 1 }), 27.6, 0.525, 33.6);
     box(0.9, 0.62, 0.9, M.dark, 19.5, 0.34, 35.2);
+    let vaseGeo = null;
     {
       const pts = [];
       for (let i = 0; i <= 12; i++) {
         const t2 = i / 12;
         pts.push(new THREE.Vector2(0.02 + Math.sin(t2 * Math.PI) * 0.16 + (t2 > 0.9 ? 0.02 : 0), t2 * 0.62));
       }
-      const vase = new THREE.Mesh(new THREE.LatheGeometry(pts, 24), M.celadon);
+      vaseGeo = new THREE.LatheGeometry(pts, 24);
+      const vase = new THREE.Mesh(vaseGeo, M.celadon);
       vase.position.set(19.5, 0.65, 35.2);
       vase.castShadow = true;
       scene.add(vase);
     }
+    // 东墙北段：长条展台与三只青瓷
+    box(0.6, 1.1, 4.6, M.dark, H.x1 - 0.55, 0.55, 25.6);
+    box(0.72, 0.08, 4.8, M.darkSmooth, H.x1 - 0.55, 1.13, 25.6);
+    for (const z of [24.2, 25.6, 27.0]) {
+      const v = new THREE.Mesh(vaseGeo, M.celadon);
+      v.position.set(H.x1 - 0.55, 1.17, z);
+      v.scale.setScalar(z === 25.6 ? 1.15 : .9);
+      v.castShadow = true;
+      scene.add(v);
+    }
     // 东墙：水墨立轴
-    box(0.05, 4.9, 2.5, new THREE.MeshStandardMaterial({ color: 0x2e2a24, roughness: 0.8 }), H.x1 - 0.24, 4.5, 31.6);
+    box(0.05, 6.0, 3.1, new THREE.MeshStandardMaterial({ color: 0x2e2a24, roughness: 0.8 }), H.x1 - 0.24, 4.55, 31.6);
     {
       const scroll = new THREE.Mesh(
-        new THREE.PlaneGeometry(2.1, 4.5),
+        new THREE.PlaneGeometry(2.6, 5.5),
         new THREE.MeshStandardMaterial({ map: T.texFrom(T.inkScrollTexture()), roughness: 0.92 })
       );
       scroll.rotation.y = -Math.PI / 2;
-      scroll.position.set(H.x1 - 0.28, 4.5, 31.6);
+      scroll.position.set(H.x1 - 0.28, 4.55, 31.6);
       scene.add(scroll);
+    }
+    // 室内暖光：画灯与檐下补光
+    for (const [x, y, z, i2, d] of [[30.15, 6.1, 31.6, 2.6, 4], [30.15, 5.4, 25.6, 2.0, 3.6], [24, 6.8, 28, 4.5, 11], [24, 6.8, 35, 4.5, 11]]) {
+      const pl = new THREE.PointLight(0xffd6a6, i2, d, 2);
+      pl.position.set(x, y, z);
+      scene.add(pl);
     }
     // 玻璃展柜
     box(2.2, 0.9, 0.9, M.darkSmooth, 25.0, 0.45, 37.2);
@@ -717,6 +904,36 @@ export function buildWorld(scene, renderer) {
     collider(H.x0, H.z0 - 0.25, H.x1, H.z0 + 0.25);
     collider(H.x0, H.z1 - 0.25, H.x1, H.z1 + 0.25);
     collider(H.x1 - 0.25, H.z0, H.x1 + 0.25, H.z1);
+  }
+
+  /* ================= 殿内光尘 ================= */
+  {
+    const N = 160;
+    const pos = new Float32Array(N * 3);
+    const base = new Float32Array(N);
+    const seed = new Float32Array(N);
+    for (let i = 0; i < N; i++) {
+      pos[i * 3] = T.rr(16, 30.2);
+      pos[i * 3 + 1] = T.rr(0.6, 8.4);
+      pos[i * 3 + 2] = T.rr(23, 38.4);
+      base[i] = pos[i * 3 + 1];
+      seed[i] = T.rr(0, 6.28);
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    const pts = new THREE.Points(geo, new THREE.PointsMaterial({
+      color: 0xfff0d2, size: .022, transparent: true, opacity: .3,
+      blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true
+    }));
+    scene.add(pts);
+    world.animate.push((t) => {
+      const a = geo.attributes.position;
+      for (let i = 0; i < N; i++) {
+        a.setY(i, base[i] + Math.sin(t * .11 + seed[i]) * .55);
+        a.setX(i, pos[i * 3] + Math.sin(t * .07 + seed[i] * 2.1) * .35);
+      }
+      a.needsUpdate = true;
+    });
   }
 
   /* ================= 竹林投影（假 AO） ================= */
@@ -734,7 +951,7 @@ export function buildWorld(scene, renderer) {
   /* ================= 光照 ================= */
   const hemi = new THREE.HemisphereLight(0xcfe0ee, 0x6b6659, 0.34);
   scene.add(hemi);
-  const sun = new THREE.DirectionalLight(0xfff2df, 3.0);
+  const sun = new THREE.DirectionalLight(0xfff2df, 3.2);
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
   const sc = sun.shadow.camera;
@@ -746,6 +963,13 @@ export function buildWorld(scene, renderer) {
   scene.add(sun.target);
   sun.target.position.set(0, 0, 26);
 
+  // 南来的暖反弹光，托住背光面
+  const bounce = new THREE.DirectionalLight(0xffe0bf, .42);
+  bounce.position.set(-30, 16, 70);
+  scene.add(bounce);
+  scene.add(bounce.target);
+  bounce.target.position.set(0, 1, 30);
+
   const sunColor = new THREE.Color();
   function setHour(h) {
     const t = (h - 6) / 12;
@@ -754,12 +978,13 @@ export function buildWorld(scene, renderer) {
     const dist = 90;
     const dir = new THREE.Vector3(Math.sin(az) * Math.cos(el), Math.sin(el), -Math.cos(az) * Math.cos(el));
     sun.position.copy(sun.target.position).addScaledVector(dir, dist);
-    const warm = new THREE.Color(0xffc07a), noon = new THREE.Color(0xfff7ea);
+    const warm = new THREE.Color(0xffb877), noon = new THREE.Color(0xfff4e2);
     const k = THREE.MathUtils.smoothstep(el, 0.18, 0.85);
     sunColor.copy(warm).lerp(noon, k);
     sun.color.copy(sunColor);
-    sun.intensity = 1.5 + 1.5 * k;
-    hemi.intensity = 0.38 + 0.3 * k;
+    sun.intensity = 1.45 + 1.65 * k;
+    hemi.intensity = 0.34 + 0.26 * k;
+    bounce.intensity = 0.32 + 0.22 * k;
     hemi.color.copy(new THREE.Color(0xbcd2e4)).lerp(new THREE.Color(0xe6e2d6), 1 - k);
     // 雾 / 天光
     const fogC = new THREE.Color(0xdfe2dd).lerp(new THREE.Color(0xf6dfc2), (1 - k) * 0.55);

@@ -225,10 +225,10 @@ class App {
     this.scene.fog = new THREE.Fog(0xcfe2ea, 520, 3000);
 
     this.camera = new THREE.PerspectiveCamera(46, innerWidth / innerHeight, 0.6, 6000);
-    this.camera.position.set(-140, 94, 118);
+    this.camera.position.set(120, 88, 120);
 
     this.clock = new THREE.Clock();
-    this.timeKey = 'day';
+    this.timeKey = 'dusk';
     this.mode = 'orbit';
     this.poi = null;
     this.flying = false;
@@ -273,7 +273,7 @@ class App {
   _initControls() {
     this.orbit = new Orbit(this.camera, this.canvas);
     this.orbit.target.set(0, 72, 0);
-    this.orbit.spherical.set(176, Math.PI * 0.455, Math.PI * 0.32);
+    this.orbit.spherical.set(170, Math.PI * 0.47, Math.PI * 0.25);
     this.orbit.apply();
     this.flyer = new Flyer();
 
@@ -333,7 +333,7 @@ class App {
     this._initLabels();
     this._initMinimap();
     this._initUIList();
-    this.setTime('day', true);
+    this.setTime('dusk', true);
 
     // 调试参数：?time=dusk&cam=x,y,z,tx,ty,tz
     const q = new URLSearchParams(location.search);
@@ -355,6 +355,10 @@ class App {
     this.ready = true;
     this.clock.start();
     this._loop();
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      window.__yctReady = true;
+      window.dispatchEvent(new Event('skyroam:frame'));
+    }));
   }
 
   _collectGlow() {
@@ -456,6 +460,11 @@ class App {
     document.querySelectorAll('#poi-list li').forEach((li) => li.classList.toggle('active', li.dataset.id === id));
     this._showInfo(poi);
     if (fly) this.flyTo(poi.cam, poi.look, 1.7);
+    // 移动端：选中景点后收起抽屉，露出场景与信息卡
+    if (innerWidth <= 620) {
+      document.getElementById('sidebar').classList.add('collapsed');
+      document.getElementById('btn-poi-open').classList.remove('on');
+    }
   }
 
   _showInfo(poi) {
@@ -491,7 +500,7 @@ class App {
     });
     document.getElementById('btn-reset').addEventListener('click', () => {
       this.setMode('orbit');
-      this.flyTo([-140, 94, 118], [0, 72, 0], 1.8);
+      this.flyTo([120, 88, 120], [0, 72, 0], 1.8);
       document.getElementById('info').classList.remove('show');
     });
     document.querySelectorAll('#mode-group .dock-btn').forEach((b) => {
@@ -508,9 +517,17 @@ class App {
     document.getElementById('btn-help').addEventListener('click', () => {
       document.getElementById('help').classList.toggle('show');
     });
+    const sidebarEl = document.getElementById('sidebar');
+    const syncPoiBtn = () => document.getElementById('btn-poi-open').classList.toggle('on', !sidebarEl.classList.contains('collapsed'));
     document.getElementById('btn-poi-toggle').addEventListener('click', () => {
-      document.getElementById('sidebar').classList.toggle('collapsed');
+      sidebarEl.classList.toggle('collapsed');
+      syncPoiBtn();
     });
+    document.getElementById('btn-poi-open').addEventListener('click', () => {
+      sidebarEl.classList.toggle('collapsed');
+      syncPoiBtn();
+    });
+    syncPoiBtn();
 
     // 巡游控件
     document.getElementById('tour-prev').addEventListener('click', () => this.tourStep(-1));

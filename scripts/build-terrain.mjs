@@ -43,34 +43,46 @@ function valueNoise(x, y) {
   return lerp(lerp(a, b, u), lerp(c, d, u), v);
 }
 
-const LAT_STOPS = [
-  [0, [44, 98, 60]],
-  [12, [62, 116, 68]],
-  [24, [90, 138, 80]],
-  [36, [104, 148, 86]],
-  [48, [94, 130, 82]],
-  [58, [76, 104, 76]],
-  [66, [118, 128, 102]],
-  [72, [192, 208, 204]],
-  [82, [236, 243, 242]],
-];
-
-function latitudeColor(absLat) {
-  for (let i = 0; i < LAT_STOPS.length - 1; i++) {
-    const [latA, colorA] = LAT_STOPS[i];
-    const [latB, colorB] = LAT_STOPS[i + 1];
-    if (absLat <= latB) {
-      const t = (absLat - latA) / (latB - latA);
-      return mixColor(colorA, colorB, clamp01(t));
-    }
+function fbm(x, y, octaves = 4) {
+  let value = 0;
+  let amp = 0.5;
+  let fx = x;
+  let fy = y;
+  for (let i = 0; i < octaves; i++) {
+    value += amp * valueNoise(fx, fy);
+    fx = fx * 2.07 + 13.7;
+    fy = fy * 2.07 - 7.3;
+    amp *= 0.5;
   }
-  return LAT_STOPS[LAT_STOPS.length - 1][1];
+  return value;
 }
+
+/**
+ * 画家式地图配色：低地翡翠、旱区赭沙、山地岩灰、雪线冷白，
+ * 并叠加烘焙好的西北向山体阴影，让低多边形大陆也有体积感。
+ */
+const PALETTE = {
+  ocean: [12, 40, 58],
+  shallow: [30, 92, 100],
+  coast: [94, 128, 104],
+  beach: [206, 180, 128],
+  jungle: [52, 102, 62],
+  forest: [72, 112, 68],
+  meadow: [132, 146, 86],
+  steppe: [166, 156, 104],
+  sand: [208, 178, 122],
+  sandDeep: [186, 148, 94],
+  taiga: [62, 92, 72],
+  rock: [132, 120, 98],
+  rockLight: [172, 166, 152],
+  snow: [238, 244, 242],
+  ice: [220, 236, 238],
+};
 
 const DESERTS = [
   { lat: 23, lon: 12, rLat: 8, rLon: 24, strength: 1.0 }, // Sahara
   { lat: 23, lon: 46, rLat: 7, rLon: 10, strength: 0.95 }, // Arabian
-  { lat: 40, lon: 94, rLat: 8, rLon: 20, strength: 0.9 }, // Gobi / Taklamakan
+  { lat: 40, lon: 84, rLat: 8, rLon: 22, strength: 0.92 }, // Gobi / Taklamakan
   { lat: 43, lon: 66, rLat: 7, rLon: 14, strength: 0.75 }, // Central Asia
   { lat: 31, lon: 57, rLat: 6, rLon: 8, strength: 0.7 }, // Iran / Thar
   { lat: -24, lon: 133, rLat: 8, rLon: 13, strength: 0.95 }, // Australia
@@ -85,38 +97,53 @@ function desertFactor(lat, lon, n) {
   for (const desert of DESERTS) {
     const dLat = (lat - desert.lat) / desert.rLat;
     const dLon = (lon - desert.lon) / desert.rLon;
-    const d = Math.sqrt(dLat * dLat + dLon * dLon) + (n - 0.5) * 0.25;
-    const value = (1 - smoothstep(0.55, 1.05, d)) * desert.strength;
+    const d = Math.sqrt(dLat * dLat + dLon * dLon) + (n - 0.5) * 0.3;
+    const value = (1 - smoothstep(0.5, 1.0, d)) * desert.strength;
     if (value > best) best = value;
   }
   return best;
 }
 
-function pixelColor(lat, lon, elevation) {
+function pixelColor(lat, lon, elevation, relief) {
   const absLat = Math.abs(lat);
-  const n = valueNoise(lon * 0.09 + 17.3, lat * 0.09 - 4.1);
-  let color = latitudeColor(absLat);
+  const moisture = clamp01(
+    fbm(lon * 0.032 + 4.7, lat * 0.032 - 2.3, 5) * 0.72 +
+      valueNoise(lon * 0.11 + 31.1, lat * 0.11 + 9.4) * 0.28,
+  );
+  // 陆地网格只会采样陆地内部；不要用高程阈值把低海拔陆地误涂成海色。
+  // 真正的海洋由独立的海洋球体与海面 shader 表现，这里统一走陆地配色。
+  const grain = valueNoise(lon * 0.62 + 3.1, lat * 0.62 + 11.7) - 0.5;
+  const desert = desertFactor(lat, lon, moisture);
 
-  // 沙漠 / 干旱区
-  const desert = desertFactor(lat, lon, n);
-  color = mixColor(color, [196, 164, 112], desert * 0.92);
-  color = mixColor(color, [178, 142, 92], desert * 0.25 * n);
+  // 低地：湿润处翡翠森林，干旱处草甸 / 赭色沙地。
+  let color = mixColor(PALETTE.meadow, PALETTE.forest, smoothstep(0.25, 0.72, moisture));
+  color = mixColor(color, PALETTE.jungle, smoothstep(0.58, 0.86, moisture) * smoothstep(24, 0, absLat) * 0.8);
+  color = mixColor(color, PALETTE.steppe, smoothstep(0.12, 0.5, desert) * 0.62);
+  color = mixColor(color, PALETTE.sand, smoothstep(0.45, 0.92, desert));
+  color = mixColor(color, PALETTE.sandDeep, smoothstep(0.55, 0.95, desert) * grain * 0.8);
+  color = mixColor(color, PALETTE.taiga, smoothstep(46, 66, absLat) * 0.55);
 
-  // 海拔：丘陵 → 山地 → 高山岩 → 雪线
-  color = mixColor(color, [118, 106, 84], smoothstep(0.2, 0.5, elevation) * 0.72);
-  color = mixColor(color, [142, 136, 126], smoothstep(0.5, 0.78, elevation) * 0.75);
-  color = mixColor(color, [238, 243, 241], smoothstep(0.8, 0.94, elevation));
+  // 海拔：岩层、裸岩、雪线。源高程整体偏暗，阈值做了压缩。
+  color = mixColor(color, PALETTE.rock, smoothstep(0.2, 0.38, elevation) * 0.92);
+  color = mixColor(color, PALETTE.rockLight, smoothstep(0.38, 0.56, elevation) * 0.9);
+  color = mixColor(color, PALETTE.snow, smoothstep(0.56, 0.76, elevation));
+  color = mixColor(color, PALETTE.snow, smoothstep(0.4, 0.62, elevation) * smoothstep(66, 82, absLat));
 
-  // 极地冰盖（格陵兰、南极）
-  if (absLat > 70) color = mixColor(color, [238, 244, 243], smoothstep(70, 80, absLat));
+  // 极地冰盖与 Greenland。
+  color = mixColor(color, PALETTE.ice, smoothstep(64, 76, absLat));
   if (lat > 60 && lat < 84 && lon > -62 && lon < -20) {
-    color = mixColor(color, [234, 241, 240], smoothstep(0.18, 0.42, elevation + n * 0.1) * 0.9);
+    color = mixColor(color, PALETTE.ice, smoothstep(0.14, 0.34, elevation + moisture * 0.08) * 0.92);
   }
 
-  // 森林/草原细微色差
-  // 整体提亮，让被驱散迷雾的区域呈现鲜亮的地貌，而不是暗色补丁。
-  const shade = (n - 0.5) * 10;
-  return color.map((c) => Math.max(0, Math.min(255, Math.round(c * 1.3 + shade))));
+  // 海岸暖沙，给大陆描一圈浅色边。
+  color = mixColor(color, PALETTE.beach, (1 - smoothstep(0.0025, 0.035, elevation)) * 0.32);
+
+  // 山体阴影：西北光源，压缩后的高程梯度。
+  const shade = clamp01(0.5 + relief * 0.62);
+  const lit = 0.83 + shade * 0.34;
+  return color.map((c) =>
+    Math.max(0, Math.min(255, Math.round(c * lit + grain * 7))),
+  );
 }
 
 async function newerThan(file, reference) {
@@ -151,6 +178,13 @@ export async function buildTerrain(root) {
   const png = PNG.sync.read(await readFile(srcFile));
   const { width, height, data } = png;
   const pixels = new Uint8Array(WIDTH * HEIGHT * 4);
+  const reliefPixels = new Uint8Array(WIDTH * HEIGHT * 4);
+
+  const sample = (x, y) => {
+    const sx = Math.min(width - 1, Math.max(0, x));
+    const sy = Math.min(height - 1, Math.max(0, y));
+    return data[(sy * width + sx) * 4] / 255;
+  };
 
   for (let y = 0; y < HEIGHT; y++) {
     const lat = 90 - ((y + 0.5) / HEIGHT) * 180;
@@ -158,20 +192,35 @@ export async function buildTerrain(root) {
       const lon = ((x + 0.5) / WIDTH) * 360 - 180;
       const sx = Math.min(width - 1, Math.floor((x / WIDTH) * width));
       const sy = Math.min(height - 1, Math.floor((y / HEIGHT) * height));
-      const elevation = data[(sy * width + sx) * 4] / 255;
-      const [r, g, b] = pixelColor(lat, lon, elevation);
+      const elevation = sample(sx, sy);
+
+      // 以像素为单位的高程梯度，西北向打光。
+      const dx = sample(sx + 1, sy) - sample(sx - 1, sy);
+      const dy = sample(sx, sy + 1) - sample(sx, sy - 1);
+      const relief = Math.max(-1, Math.min(1, (-dx - dy) * 7.5));
+
+      const [r, g, b] = pixelColor(lat, lon, elevation, relief);
       const o = (y * WIDTH + x) * 4;
       pixels[o] = r;
       pixels[o + 1] = g;
       pixels[o + 2] = b;
       pixels[o + 3] = 255;
+
+      // 增强对比后的起伏图：低地压暗、山地提亮，让 bumpMap 真正起作用。
+      const reliefByte = Math.round(
+        clamp01(Math.pow(clamp01((elevation - 0.01) / 0.62), 0.72)) * 255,
+      );
+      reliefPixels[o] = reliefByte;
+      reliefPixels[o + 1] = reliefByte;
+      reliefPixels[o + 2] = reliefByte;
+      reliefPixels[o + 3] = 255;
     }
   }
 
   await mkdir(outDir, { recursive: true });
   await writeFile(colorFile, encodePng(WIDTH, HEIGHT, pixels));
-  await copyFile(srcFile, reliefFile);
-  console.log(`[terrain] 已生成 ${WIDTH}×${HEIGHT} 地貌配色与起伏贴图`);
+  await writeFile(reliefFile, encodePng(WIDTH, HEIGHT, reliefPixels));
+  console.log(`[terrain] 已生成 ${WIDTH}×${HEIGHT} 画家式地貌配色与增强起伏贴图`);
   return true;
 }
 

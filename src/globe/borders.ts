@@ -9,9 +9,9 @@ interface BorderLayer {
 }
 
 const LAYERS: BorderLayer[] = [
-  { file: 'data/geo/world-borders.bin', color: 0x3f5f51, opacity: 0.32, renderOrder: 4 },
-  { file: 'data/geo/china-provinces.bin', color: 0x2f5f4a, opacity: 0.62, renderOrder: 6 },
-  { file: 'data/geo/china-outline.bin', color: 0x0f402e, opacity: 0.95, renderOrder: 7 },
+  { file: 'data/geo/world-borders.bin', color: 0x2c4f48, opacity: 0.24, renderOrder: 4 },
+  { file: 'data/geo/china-provinces.bin', color: 0x244a3b, opacity: 0.5, renderOrder: 6 },
+  { file: 'data/geo/china-outline.bin', color: 0x0d3326, opacity: 0.92, renderOrder: 7 },
 ];
 
 async function loadLayer(layer: BorderLayer): Promise<THREE.LineSegments | null> {

@@ -704,13 +704,13 @@ function buildClouds() {
   const rnd = mulberry32(31);
   const list = [];
   for (let i = 0; i < 14; i++) {
-    const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, opacity: 0.72, depthWrite: false, fog: false });
+    const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, opacity: 0.32, depthWrite: false, fog: false });
     const s = new THREE.Sprite(mat);
     const ang = rnd() * Math.PI * 2;
     const rad = 500 + rnd() * 1800;
     s.position.set(Math.cos(ang) * rad + 100, 260 + rnd() * 260, Math.sin(ang) * rad - 100);
     const sc = 220 + rnd() * 380;
-    s.scale.set(sc, sc * 0.52, 1);
+    s.scale.set(sc, sc * 0.42, 1);
     group.add(s);
     list.push({ sprite: s, speed: 1.5 + rnd() * 2.5, startX: s.position.x, rad });
   }
@@ -806,9 +806,10 @@ function buildWorld(scene) {
     scene.fog.color.copy(env.fog);
     scene.background = null;
 
-    // 云色
+    // 云色与透明度随时辰衰减
     for (const c of clouds.userData.clouds) {
-      c.sprite.material.color.copy(env.sunColor).lerp(new THREE.Color(0xffffff), 0.55).lerp(env.fog, env.night * 0.4);
+      c.sprite.material.color.copy(env.sunColor).lerp(new THREE.Color(0xffffff), 0.28).lerp(env.fog, env.night * 0.4);
+      c.sprite.material.opacity = 0.32 * (1 - env.night * 0.68);
     }
   }
 

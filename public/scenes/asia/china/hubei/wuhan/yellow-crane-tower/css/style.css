@@ -312,13 +312,15 @@ kbd {
 
 /* ---------- loader ---------- */
 #loader {
-  position: fixed; inset: 0; z-index: 50; display: grid; place-items: center;
+  position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; overflow: hidden;
   background:
-    radial-gradient(80% 60% at 50% 35%, #2a1d13 0%, #160f0a 55%, #0b0805 100%);
+    radial-gradient(70% 52% at 66% 58%, rgba(178, 58, 44, .18), transparent 62%),
+    radial-gradient(90% 72% at 50% 30%, #1b2723 0%, #0e1613 55%, #060a08 100%);
   transition: opacity .9s ease, visibility .9s;
 }
 #loader.done { opacity: 0; visibility: hidden; }
-.loader-inner { text-align: center; color: #f4e6cd; }
+.ld-ink { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 54vh; opacity: .95; pointer-events: none; }
+.loader-inner { position: relative; z-index: 2; text-align: center; color: #f4e6cd; }
 .crane { width: 210px; height: auto; margin-bottom: -6px; opacity: .92; }
 .crane path { fill: none; stroke: #e8c47a; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .loader-title {
@@ -329,6 +331,7 @@ kbd {
 .loader-bar { width: 220px; height: 2px; margin: 22px auto 10px; background: rgba(255, 240, 210, .14); border-radius: 2px; overflow: hidden; }
 .loader-bar i { display: block; width: 0; height: 100%; background: linear-gradient(90deg, #b23a2c, #e6be6a); transition: width .35s ease; }
 .loader-status { font-size: 10px; letter-spacing: .22em; color: rgba(244, 230, 205, .5); }
+.loader-foot { position: absolute; z-index: 2; bottom: 24px; left: 0; right: 0; text-align: center; font-size: 9px; letter-spacing: .3em; color: rgba(244, 230, 205, .3); }
 
 #err {
   display: none; position: fixed; left: 12px; bottom: 12px; z-index: 99; max-width: 70%;
@@ -350,11 +353,22 @@ kbd {
   .walk-hud { font-size: 9px; gap: 8px; padding: 6px 10px; }
 }
 @media (max-width: 620px) {
-  .top-actions { display: none; }
-  #sidebar { display: none; }
+  .topbar { padding: 12px 14px 0; }
+  .top-actions { display: flex; }
+  .top-actions .chip:not(#btn-poi-open) { display: none; }
+  .brand-txt h1 { font-size: 17px; }
+  .seal { width: 40px; height: 40px; }
+  #sidebar {
+    display: flex; top: 74px; left: 12px; right: 12px; width: auto;
+    max-height: calc(100% - 188px); z-index: 13;
+  }
+  #sidebar.collapsed { display: none; }
   #minimap { display: none; }
   .compass { display: none; }
-  .info { bottom: 92px; }
+  .info {
+    bottom: 92px; max-height: 56vh; overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
   .tour-bar { bottom: 92px; }
   .brand-txt p { display: none; }
 }

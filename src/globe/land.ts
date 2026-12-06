@@ -48,8 +48,8 @@ export async function createLand(): Promise<LandPiece | null> {
 
     const material = new THREE.MeshStandardMaterial({
       color: COLORS.land,
-      roughness: 0.95,
-      metalness: 0,
+      roughness: 0.93,
+      metalness: 0.02,
       flatShading: true,
     });
 
@@ -57,7 +57,7 @@ export async function createLand(): Promise<LandPiece | null> {
     if (hasUv) {
       const loader = new THREE.TextureLoader();
       loader.load(
-        assetUrl('data/geo/land-color.png'),
+        assetUrl('data/geo/land-color.png?v=2'),
         (texture) => {
           texture.colorSpace = THREE.SRGBColorSpace;
           texture.wrapS = THREE.RepeatWrapping;
@@ -72,14 +72,14 @@ export async function createLand(): Promise<LandPiece | null> {
         (err) => console.warn('[land] 地貌配色加载失败', err),
       );
       loader.load(
-        assetUrl('data/geo/relief.png'),
+        assetUrl('data/geo/relief.png?v=2'),
         (texture) => {
           texture.colorSpace = THREE.NoColorSpace;
           texture.wrapS = THREE.RepeatWrapping;
           texture.wrapT = THREE.ClampToEdgeWrapping;
           texture.anisotropy = 2;
           material.bumpMap = texture;
-          material.bumpScale = 0.045;
+          material.bumpScale = 0.02;
           material.needsUpdate = true;
           textures.push(texture);
         },

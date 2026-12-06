@@ -90,7 +90,9 @@ export class Warp {
         const intensity =
           mode === 'in' ? smoothstep(0, 0.28, t) : 1 - smoothstep(0.55, 1, t);
         const flash =
-          mode === 'in' ? smoothstep(0.6, 0.9, t) * 0.92 : (1 - smoothstep(0.05, 0.42, t)) * 0.92;
+          mode === 'in'
+            ? smoothstep(0.6, 0.9, t) * 0.22
+            : (1 - smoothstep(0.05, 0.42, t)) * 0.18;
 
         const glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, maxR * 0.55);
         glow.addColorStop(0, `rgba(180, 246, 238, ${0.22 * intensity})`);
@@ -119,7 +121,7 @@ export class Warp {
         }
 
         if (flash > 0.002) {
-          ctx.fillStyle = `rgba(244, 255, 252, ${flash})`;
+          ctx.fillStyle = `rgba(214, 250, 244, ${flash})`;
           ctx.fillRect(0, 0, this.width, this.height);
         }
 
@@ -164,9 +166,9 @@ export class Warp {
       }, duration + 350);
       const frame = (now: number): void => {
         const t = Math.min(1, (now - start) / duration);
-        const alpha = Math.sin(t * Math.PI) * 0.55;
+        const alpha = Math.sin(t * Math.PI) * 0.18;
         this.ctx.clearRect(0, 0, this.width, this.height);
-        this.ctx.fillStyle = `rgba(240, 255, 252, ${alpha})`;
+        this.ctx.fillStyle = `rgba(214, 250, 244, ${alpha})`;
         this.ctx.fillRect(0, 0, this.width, this.height);
         if (t >= 1) {
           window.clearTimeout(this.settleTimer);

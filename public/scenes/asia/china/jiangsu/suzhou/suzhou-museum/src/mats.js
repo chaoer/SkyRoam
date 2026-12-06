@@ -193,7 +193,7 @@ export function inkScrollTexture() {
   }
   // 远山淡墨
   for (let k = 0; k < 4; k++) {
-    g.fillStyle = `rgba(58,66,72,${0.05 + k * 0.015})`;
+    g.fillStyle = `rgba(58,66,72,${0.10 + k * 0.028})`;
     g.beginPath();
     g.moveTo(0, H * (0.55 + k * 0.05));
     for (let x = 0; x <= W; x += 32) {
@@ -201,12 +201,23 @@ export function inkScrollTexture() {
     }
     g.lineTo(W, H * 0.8); g.lineTo(0, H * 0.8); g.closePath(); g.fill();
   }
+  // 中景皴擦
+  for (let k = 0; k < 3; k++) {
+    g.strokeStyle = `rgba(56,62,66,${0.14 + k * 0.05})`;
+    g.lineWidth = rr(2, 6);
+    g.beginPath();
+    g.moveTo(70 + k * 150, H * 0.62);
+    for (let x = 70 + k * 150; x < 250 + k * 150; x += 18) {
+      g.lineTo(x, H * 0.6 - Math.sin(x * 0.03 + k) * 22 - rr(0, 12));
+    }
+    g.stroke();
+  }
   // 竖向石峰
   const strokes = [[150, 250, 210], [250, 210, 300], [330, 300, 240], [400, 360, 190]];
   for (const [x, y, len] of strokes) {
     const gr = g.createLinearGradient(x, y, x + 26, y + len);
-    gr.addColorStop(0, 'rgba(44,50,55,0.55)');
-    gr.addColorStop(0.7, 'rgba(44,50,55,0.22)');
+    gr.addColorStop(0, 'rgba(44,50,55,0.72)');
+    gr.addColorStop(0.7, 'rgba(44,50,55,0.32)');
     gr.addColorStop(1, 'rgba(44,50,55,0)');
     g.strokeStyle = gr; g.lineWidth = rr(6, 14); g.lineCap = 'round';
     g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + rr(-20, 24), y + len * 0.6, x + rr(-12, 14), y + len); g.stroke();
@@ -220,7 +231,112 @@ export function inkScrollTexture() {
   return c;
 }
 
-/* ---------- 柔和圆形投影（假 AO） ---------- */
+/* ---------- 粉墙题字：以壁为纸，以石为绘 ---------- */
+export function inscriptionTexture() {
+  const W = 256, H = 512, c = canvas(W, H), g = c.getContext('2d');
+  g.clearRect(0, 0, W, H);
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  const font = '44px "AR PL UKai CN","KaiTi","STKaiti","Noto Serif CJK SC",serif';
+  g.font = font;
+  g.fillStyle = 'rgba(44,46,44,.66)';
+  g.shadowColor = 'rgba(44,46,44,.22)';
+  g.shadowBlur = 3;
+  const cols = [
+    { x: 178, text: '以壁为纸' },
+    { x: 108, text: '以石为绘' },
+  ];
+  for (const col of cols) {
+    [...col.text].forEach((ch, i) => g.fillText(ch, col.x, 74 + i * 62));
+  }
+  // 落款与朱印
+  g.shadowBlur = 0;
+  g.fillStyle = 'rgba(44,46,44,.42)';
+  g.font = '20px "AR PL UKai CN","KaiTi",serif';
+  [...'片石山房'].forEach((ch, i) => g.fillText(ch, 214, 330 + i * 26));
+  g.fillStyle = 'rgba(156,51,35,.82)';
+  g.fillRect(196, 424, 34, 34);
+  g.fillStyle = 'rgba(246,240,228,.9)';
+  g.font = '17px "AR PL UKai CN","KaiTi",serif';
+  g.fillText('博', 213, 434);
+  g.fillText('物', 213, 452);
+  return c;
+}
+
+/* ---------- 墙外树冠（打破墙头天际线） ---------- */
+export function treeCrownTexture() {
+  const S = 512, c = canvas(S, S), g = c.getContext('2d');
+  g.clearRect(0, 0, S, S);
+  // 枝干
+  g.strokeStyle = 'rgba(52,48,38,.55)';
+  g.lineWidth = 5;
+  g.beginPath(); g.moveTo(256, 500); g.quadraticCurveTo(248, 380, 238, 300); g.stroke();
+  g.lineWidth = 2.6;
+  g.beginPath(); g.moveTo(244, 360); g.quadraticCurveTo(176, 306, 152, 232); g.stroke();
+  g.beginPath(); g.moveTo(246, 336); g.quadraticCurveTo(326, 284, 356, 214); g.stroke();
+  g.beginPath(); g.moveTo(240, 310); g.quadraticCurveTo(252, 220, 240, 150); g.stroke();
+  // 叶团：小簇密集，边缘留碎
+  const pts = [
+    [150, 216, 82], [206, 166, 92], [282, 148, 96], [348, 190, 86],
+    [382, 246, 74], [308, 226, 88], [238, 252, 84], [186, 284, 70],
+    [332, 286, 64], [252, 106, 68], [124, 268, 58], [396, 296, 54],
+    [252, 70, 62], [204, 356, 60], [336, 356, 56],
+  ];
+  for (const [x, y, r] of pts) {
+    for (let i = 0; i < 46; i++) {
+      const a = rr(0, 6.28), rad = Math.sqrt(rnd()) * r;
+      const px = x + Math.cos(a) * rad, py = y + Math.sin(a) * rad * .78;
+      const rr2 = rr(4, 12);
+      const l = rr(.18, .34);
+      g.save();
+      g.translate(px, py);
+      g.rotate(a);
+      const gr = g.createRadialGradient(0, 0, 0, 0, 0, rr2);
+      gr.addColorStop(0, `hsla(${rr(72, 100)},${rr(12, 26)}%,${l * 100}%,${rr(.6, .95)})`);
+      gr.addColorStop(.65, `hsla(${rr(76, 100)},18%,${l * 88}%,${rr(.4, .65)})`);
+      gr.addColorStop(1, 'hsla(92,18%,17%,0)');
+      g.fillStyle = gr;
+      g.beginPath(); g.ellipse(0, 0, rr2, rr2 * rr(.5, .78), 0, 0, 7); g.fill();
+      g.restore();
+    }
+  }
+  // 零星高光叶
+  g.fillStyle = 'rgba(206,216,186,.18)';
+  for (let i = 0; i < 220; i++) {
+    const a = rr(0, 6.28), rad = Math.sqrt(rnd()) * 240;
+    g.beginPath();
+    g.ellipse(256 + Math.cos(a) * rad, 236 + Math.sin(a) * rad * .7, rr(2, 5), rr(1, 2.6), rr(0, 6.28), 0, 7);
+    g.fill();
+  }
+  return c;
+}
+
+/* ---------- 墙脚渐暗（假 AO） ---------- */
+export function wallWashTexture() {
+  const W = 8, H = 256, c = canvas(W, H), g = c.getContext('2d');
+  const gr = g.createLinearGradient(0, 0, 0, H);
+  gr.addColorStop(0, 'rgba(60,56,46,0)');
+  gr.addColorStop(.55, 'rgba(60,56,46,.10)');
+  gr.addColorStop(1, 'rgba(46,43,35,.46)');
+  g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  return c;
+}
+
+/* ---------- 地面落花（紫藤） ---------- */
+export function petalTexture() {
+  const S = 64, c = canvas(S, S), g = c.getContext('2d');
+  g.clearRect(0, 0, S, S);
+  const gr = g.createRadialGradient(32, 26, 1, 32, 32, 30);
+  gr.addColorStop(0, 'rgba(216,200,236,1)');
+  gr.addColorStop(.6, 'rgba(172,150,204,.9)');
+  gr.addColorStop(1, 'rgba(150,128,184,0)');
+  g.fillStyle = gr;
+  g.beginPath();
+  g.ellipse(32, 32, 20, 11, .5, 0, 7);
+  g.fill();
+  return c;
+}
+
 export function aoTexture() {
   const S = 256, c = canvas(S, S), g = c.getContext('2d');
   const gr = g.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S / 2);

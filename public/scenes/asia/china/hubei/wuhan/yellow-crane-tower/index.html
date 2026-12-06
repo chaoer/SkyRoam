@@ -22,12 +22,13 @@
       </div>
     </div>
     <div class="top-actions">
+      <button id="btn-poi-open" class="chip" title="展开 / 收起景点导览">导览</button>
       <button id="btn-labels" class="chip" title="显示/隐藏景点标注">标注</button>
       <button id="btn-help" class="chip" title="操作说明">操作</button>
     </div>
   </header>
 
-  <aside id="sidebar" class="panel">
+  <aside id="sidebar" class="panel collapsed">
     <div class="panel-head">
       <h2>景点导览 <small>SCENIC SPOTS</small></h2>
       <button id="btn-poi-toggle" class="ghost" aria-label="收起">—</button>
@@ -46,8 +47,8 @@
     <i class="dock-sep"></i>
     <div class="dock-group" id="time-group">
       <button data-time="dawn" class="dock-btn" title="清晨"><b>晨</b><span>清晨</span></button>
-      <button data-time="day" class="dock-btn active" title="正午"><b>昼</b><span>正午</span></button>
-      <button data-time="dusk" class="dock-btn" title="黄昏"><b>暮</b><span>黄昏</span></button>
+      <button data-time="day" class="dock-btn" title="正午"><b>昼</b><span>正午</span></button>
+      <button data-time="dusk" class="dock-btn active" title="黄昏"><b>暮</b><span>黄昏</span></button>
       <button data-time="night" class="dock-btn" title="夜晚"><b>夜</b><span>夜色</span></button>
     </div>
     <i class="dock-sep"></i>
@@ -111,6 +112,48 @@
 </div>
 
 <div id="loader">
+  <svg class="ld-ink" viewBox="0 0 1200 420" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <radialGradient id="ldSun" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="#f0c987" stop-opacity=".55" />
+        <stop offset=".45" stop-color="#d9773f" stop-opacity=".22" />
+        <stop offset="1" stop-color="#b23a2c" stop-opacity="0" />
+      </radialGradient>
+      <linearGradient id="ldFar" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#345048" stop-opacity=".45" />
+        <stop offset="1" stop-color="#14251f" stop-opacity=".9" />
+      </linearGradient>
+      <linearGradient id="ldNear" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#0c1a16" stop-opacity=".95" />
+        <stop offset="1" stop-color="#050a08" stop-opacity="1" />
+      </linearGradient>
+    </defs>
+    <circle cx="826" cy="126" r="88" fill="url(#ldSun)" />
+    <circle cx="826" cy="126" r="20" fill="#e8c47a" opacity=".35" />
+    <path d="M0 300 C 110 268 196 292 292 274 C 390 256 466 286 560 272 C 656 258 734 288 828 278 C 920 268 1010 290 1100 278 C 1150 272 1180 274 1200 270 L1200 420 L0 420 Z" fill="url(#ldFar)" />
+    <path d="M0 344 C 96 320 172 336 268 326 C 364 316 444 340 540 332 C 634 324 712 344 808 338 C 900 332 980 348 1074 342 C 1130 338 1170 344 1200 340 L1200 420 L0 420 Z" fill="url(#ldNear)" />
+    <g fill="#050a08" opacity=".9">
+      <rect x="942" y="236" width="3" height="18" />
+      <path d="M930 254 h28 l5 7 h-38 z" />
+      <rect x="936" y="261" width="16" height="10" />
+      <path d="M924 271 h40 l6 7 h-52 z" />
+      <rect x="930" y="278" width="28" height="11" />
+      <path d="M916 289 h56 l7 8 h-70 z" />
+      <rect x="923" y="297" width="44" height="12" />
+      <path d="M908 309 h74 l8 9 h-90 z" />
+      <rect x="916" y="318" width="60" height="13" />
+      <path d="M898 331 h96 l9 8 h-114 z" />
+    </g>
+    <g fill="#e8c47a" opacity=".25">
+      <rect x="940" y="278" width="3" height="4" />
+      <rect x="949" y="278" width="3" height="4" />
+      <rect x="932" y="298" width="3" height="4" />
+      <rect x="942" y="298" width="3" height="4" />
+      <rect x="952" y="298" width="3" height="4" />
+    </g>
+    <path d="M0 356 C 260 342 420 372 640 358 C 850 344 1010 370 1200 352" fill="none" stroke="#c99a44" stroke-opacity=".18" />
+    <path d="M0 378 C 280 366 460 392 690 380 C 890 368 1040 390 1200 376" fill="none" stroke="#c99a44" stroke-opacity=".10" />
+  </svg>
   <div class="loader-inner">
     <svg class="crane" viewBox="0 0 240 150" aria-hidden="true">
       <path d="M28 96c22-4 38-16 52-34 10-13 24-23 45-23 8 0 15 2 21 5 5-8 13-13 23-13-3 5-4 10-3 14 9 4 16 12 18 22 2 10-2 18-9 24-9 8-23 11-39 9-14-2-27-8-39-17-13-10-25-14-41-13-10 1-19 5-28 12-1-1-1-3 0-6z"/>
@@ -122,6 +165,7 @@
     <div class="loader-bar"><i id="loader-fill"></i></div>
     <div class="loader-status" id="loader-status">正在铺陈蛇山地形…</div>
   </div>
+  <div class="loader-foot">蛇山 · 长江 · 武昌　|　YELLOW CRANE TOWER</div>
 </div>
 
 <div id="err"></div>
@@ -154,13 +198,18 @@
         }
       } catch (e) {}
     }
+    var sentReady = false;
+    function ready() {
+      if (sentReady) return;
+      sentReady = true;
+      send('ready');
+    }
     function announce() {
       send('progress', '正在渲染黄鹤楼场景…');
-      requestAnimationFrame(function () {
-        requestAnimationFrame(function () {
-          send('ready');
-        });
-      });
+      if (window.__yctReady) ready();
+      else window.addEventListener('skyroam:frame', ready, { once: true });
+      // 兜底：异常情况下仍告知主站，避免一直等待
+      setTimeout(ready, 45000);
     }
     send('progress', '正在加载黄鹤楼场景资源…');
     if (document.readyState === 'complete') announce();

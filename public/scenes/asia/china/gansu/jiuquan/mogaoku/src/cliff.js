@@ -273,12 +273,45 @@ function makeNineStory() {
   return g;
 }
 
+function makeSoftGlow() {
+  const S = 128;
+  const c = document.createElement('canvas'); c.width = S; c.height = S;
+  const x = c.getContext('2d');
+  const g = x.createRadialGradient(S / 2, S / 2, 1, S / 2, S / 2, S / 2);
+  g.addColorStop(0, 'rgba(255,232,190,.95)');
+  g.addColorStop(.32, 'rgba(255,178,96,.42)');
+  g.addColorStop(1, 'rgba(255,140,60,0)');
+  x.fillStyle = g; x.fillRect(0, 0, S, S);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+function makeHazeTexture() {
+  const W = 512, H = 128;
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d');
+  x.clearRect(0, 0, W, H);
+  const r = mulberry32(97);
+  for (let i = 0; i < 34; i++) {
+    const cx = 40 + r() * (W - 80), cy = H * (.35 + r() * .4), rad = 30 + r() * 90;
+    const g = x.createRadialGradient(cx, cy, 0, cx, cy, rad);
+    g.addColorStop(0, `rgba(196,214,236,${.05 + r() * .09})`);
+    g.addColorStop(1, 'rgba(196,214,236,0)');
+    x.fillStyle = g;
+    x.beginPath(); x.ellipse(cx, cy, rad, rad * .42, 0, 0, TAU); x.fill();
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
 function makeDunes(T) {
   const g = new THREE.Group();
   // 地面
   const groundGeo = new THREE.PlaneGeometry(700, 700, 1, 1);
   const ground = new THREE.Mesh(groundGeo, new THREE.MeshStandardMaterial({
-    map: T.sand, color: 0x6f5a42, roughness: 1
+    map: T.sand, color: 0xa08060, roughness: 1
   }));
   T.sand.repeat.set(80, 80);
   ground.rotation.x = -Math.PI / 2;
@@ -332,7 +365,7 @@ export function buildCliff(T) {
   group.add(mouth.mesh);
 
   // 崖面门洞石框与台阶
-  const stone = new THREE.MeshStandardMaterial({ color: 0x6b5240, roughness: .95 });
+  const stone = new THREE.MeshStandardMaterial({ color: 0x4e3b2c, roughness: .97 });
   const lintel = new THREE.Mesh(new THREE.BoxGeometry(2.6, .38, .5), stone);
   lintel.position.set(0, 2.9, .2);
   lintel.castShadow = true;
@@ -349,17 +382,25 @@ export function buildCliff(T) {
   platform.receiveShadow = true;
   group.add(platform);
   // 门侧小灯
-  const doorLight = new THREE.PointLight(0xffa05a, 6.5, 7.5, 2);
+  const doorLight = new THREE.PointLight(0xffa05a, 2.2, 7.5, 2);
   doorLight.position.set(0, 2.25, 1.5);
   group.add(doorLight);
   const lampGlow = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.9, .95, .4), toneMapped: false });
+  const glowTex = makeSoftGlow();
   for (const sgn of [-1, 1]) {
     const bracket = new THREE.Mesh(new THREE.BoxGeometry(.34, .06, .18), stone);
     bracket.position.set(sgn * 1.32, 2.16, .34);
     group.add(bracket);
-    const lantern = new THREE.Mesh(new THREE.BoxGeometry(.16, .24, .16), lampGlow);
-    lantern.position.set(sgn * 1.32, 2.02, .34);
-    group.add(lantern);
+    const core = new THREE.Mesh(new THREE.SphereGeometry(.065, 10, 8), lampGlow);
+    core.position.set(sgn * 1.32, 2.0, .36);
+    group.add(core);
+    const halo = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: glowTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+      opacity: .34, color: 0xffc07a, fog: false
+    }));
+    halo.position.set(sgn * 1.32, 2.0, .4);
+    halo.scale.set(.62, .62, 1);
+    group.add(halo);
   }
   // 崖脚碎石
   const r = mulberry32(71);
@@ -378,6 +419,38 @@ export function buildCliff(T) {
   group.add(nine);
   const dunes = makeDunes(T);
   group.add(dunes);
+
+  // 沙丘的冷月光与西侧暖边（只照 layer 0 的沙地）
+  const duneFill = new THREE.DirectionalLight(0x9db3d2, 3.1);
+  duneFill.position.set(30, 74, 120);
+  duneFill.target.position.set(0, 0, 10);
+  duneFill.layers.set(0);
+  sceneLightParent(group, duneFill);
+  const duneRim = new THREE.DirectionalLight(0x8a5a3a, .55);
+  duneRim.position.set(-90, 26, -140);
+  duneRim.target.position.set(0, 0, 20);
+  duneRim.layers.set(0);
+  sceneLightParent(group, duneRim);
+
+  // 崖前夜雾：把崖脚与沙地缝在一起
+  const hazeTex = makeHazeTexture();
+  const hazes = [];
+  const hazeDefs = [
+    [4.5, 1.7, 190, 9, .10],
+    [13, 1.1, 230, 13, .085],
+    [24, 2.3, 290, 18, .06],
+    [38, 1.4, 340, 22, .04]
+  ];
+  hazeDefs.forEach(([z, y, w, h, op], i) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({
+      map: hazeTex, transparent: true, opacity: op, depthWrite: false,
+      blending: THREE.AdditiveBlending, color: 0x7d93b0, fog: false
+    }));
+    m.position.set(0, y, z);
+    m.renderOrder = 1;
+    group.add(m);
+    hazes.push({ m, base: op, phase: i * 1.9, z });
+  });
 
   // 仅照外景的冷月光与西侧余晖（用 layer 1，避免提亮窟内）
   const fillA = new THREE.DirectionalLight(0x7188ab, 1.8);
@@ -404,8 +477,14 @@ export function buildCliff(T) {
     const prog = smoothstep(8.6, 19.2, t);
     if (shaderRef) shaderRef.uniforms.uProgress.value = prog;
     mouth.mat.uniforms.uProgress.value = prog;
-    nine.userData.light.intensity = .4 + 7.5 * smoothstep(9.5, 16.0, t);
+    nine.userData.light.intensity = .9 + 7.0 * smoothstep(9.5, 16.0, t);
     dunes.visible = t < 50.6;
+    const hazeFade = 1 - smoothstep(14.5, 19.5, t);
+    hazes.forEach(h => {
+      h.m.visible = t < 50.6 && hazeFade > .01;
+      h.m.position.x = Math.sin(t * .032 + h.phase) * 7;
+      h.m.material.opacity = h.base * hazeFade * (0.72 + 0.28 * Math.sin(t * .09 + h.phase));
+    });
   }
   update(0);
   return { group, update, cliffMat: mat, nine };

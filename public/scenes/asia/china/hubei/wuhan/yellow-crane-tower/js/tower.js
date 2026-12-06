@@ -178,6 +178,8 @@ function buildPlatform() {
     cheek.rotation.x = 0.42;
     g.add(cheek);
   }
+  // 西侧踏跺底座，封住踏步侧面/下方可能露出的缝隙
+  g.add(box(wid + 1.6, 0.3, steps * run, MAT.stone, -edge - steps * run / 2, -2.75, 0));
   // 东、南侧小踏跺
   for (const [rx, rz, ry] of [[edge, 0, -Math.PI / 2], [0, edge, 0]]) {
     const grp = new THREE.Group();
@@ -188,6 +190,13 @@ function buildPlatform() {
       const h = top + 2.6;
       grp.add(box(8, h, 0.4, MAT.marble, 0, top - h / 2, (i + 0.5) * 0.4));
     }
+    // 小踏跺也补上两侧垂带与底座，避免低机位看到台阶侧面缺口
+    for (const s of [-1, 1]) {
+      const cheek = box(0.8, 0.9, 9 * 0.4, MAT.marble, s * 4.4, -2.2, (9 * 0.4) / 2);
+      cheek.rotation.x = 0.42;
+      grp.add(cheek);
+    }
+    grp.add(box(8.8, 0.3, 3.8, MAT.stone, 0, -2.75, 1.9));
     g.add(grp);
   }
   return g;

@@ -33,12 +33,42 @@ interface ScenePoint {
   scene: SceneRecord;
 }
 
+interface PendingMarker {
+  key: string;
+  kind: 'cluster' | 'point';
+  x: number;
+  y: number;
+  alpha: number;
+  count: string;
+  label: string;
+  visited: boolean;
+  thumbUrl: string | null;
+  handler: () => void;
+  dotRadius: number;
+}
+
+interface Rect {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
 const LEVEL_ORDER: Record<string, number> = {
   continent: 0,
   country: 1,
   province: 2,
   city: 3,
 };
+
+function overlaps(a: Rect, b: Rect, pad: number): boolean {
+  return (
+    a.x < b.x + b.w + pad &&
+    a.x + a.w + pad > b.x &&
+    a.y < b.y + b.h + pad &&
+    a.y + a.h + pad > b.y
+  );
+}
 
 export class MarkerLayer {
   private levels: RegionNode[][] = [[], [], [], []];
@@ -86,6 +116,7 @@ export class MarkerLayer {
     const camDir = camera.position.clone().normalize();
     const horizon = horizonDot(distance);
     const used = new Set<string>();
+    const pending: PendingMarker[] = [];
 
     if (level < 4) {
       for (const node of this.levels[level]) {
@@ -97,23 +128,21 @@ export class MarkerLayer {
         const p = this.project(camera, pos, width, height);
         if (!p.visible) continue;
         used.add(key);
-        const marker = this.ensure(key, 'cluster');
         const visited = node.sceneIds.every((id) => this.isVisited(id));
         const firstScene = this.sceneById.get(node.sceneIds[0]);
-        const thumbUrl =
-          firstScene?.thumbPath ? assetUrl(firstScene.thumbPath) : null;
-        marker.handler = () => this.handlers.onRegion(node);
-        marker.el.onclick = () => marker.handler();
-        this.place(
-          marker,
-          p.x,
-          p.y,
+        pending.push({
+          key,
+          kind: 'cluster',
+          x: p.x,
+          y: p.y,
           alpha,
-          node.sceneCount > 1 ? String(node.sceneCount) : '',
-          node.name.zh,
+          count: node.sceneCount > 1 ? String(node.sceneCount) : '',
+          label: node.name.zh,
           visited,
-          thumbUrl,
-        );
+          thumbUrl: firstScene?.thumbPath ? assetUrl(firstScene.thumbPath) : null,
+          handler: () => this.handlers.onRegion(node),
+          dotRadius: 26,
+        });
       }
     } else {
       const points: ScenePoint[] = [];
@@ -137,27 +166,42 @@ export class MarkerLayer {
         const anchor = group[0];
         const alpha = Math.max(...group.map((p) => p.alpha));
         const multi = scenes.length > 1;
-        const marker = this.ensure(key, multi ? 'cluster' : 'point');
-        marker.handler = () => {
-          if (multi) this.handlers.onGroup(anchor.x, anchor.y, scenes);
-          else this.handlers.onScene(scenes[0]);
-        };
-        marker.el.onclick = () => marker.handler();
         const visited = scenes.some((s) => this.isVisited(s.id));
-        const thumbUrl =
-          scenes[0].thumbPath ? assetUrl(scenes[0].thumbPath) : null;
-        this.place(
-          marker,
-          anchor.x,
-          anchor.y,
+        pending.push({
+          key,
+          kind: multi ? 'cluster' : 'point',
+          x: anchor.x,
+          y: anchor.y,
           alpha,
-          multi ? String(scenes.length) : '',
-          multi ? `${scenes.length} 个景点` : scenes[0].name.zh,
+          count: multi ? String(scenes.length) : '',
+          label: multi ? `${scenes.length} 个景点` : scenes[0].name.zh,
           visited,
-          thumbUrl,
-        );
+          thumbUrl: scenes[0].thumbPath ? assetUrl(scenes[0].thumbPath) : null,
+          handler: () => {
+            if (multi) this.handlers.onGroup(anchor.x, anchor.y, scenes);
+            else this.handlers.onScene(scenes[0]);
+          },
+          dotRadius: multi ? 26 : 12,
+        });
       }
     }
+
+    for (const item of pending) {
+      const marker = this.ensure(item.key, item.kind);
+      marker.handler = item.handler;
+      marker.el.onclick = () => marker.handler();
+      this.place(
+        marker,
+        item.x,
+        item.y,
+        item.alpha,
+        item.count,
+        item.label,
+        item.visited,
+        item.thumbUrl,
+      );
+    }
+    this.placeLabels(pending);
 
     for (const [key, marker] of this.elements) {
       if (used.has(key)) {
@@ -169,6 +213,79 @@ export class MarkerLayer {
         marker.el.remove();
         this.elements.delete(key);
       }
+    }
+  }
+
+  /**
+   * 简单标签避让：下方 → 上方 → 右侧 → 左侧，全被占用则暂时收起，
+   * 悬停/聚焦时再显示。避免省层级在华东挤成一团。
+   */
+  private placeLabels(pending: PendingMarker[]): void {
+    const labelHeight = 22;
+    const pad = 6;
+    const dotRects = pending.map((item) => ({
+      x: item.x - item.dotRadius,
+      y: item.y - item.dotRadius,
+      w: item.dotRadius * 2,
+      h: item.dotRadius * 2,
+    }));
+    const usedRects: Rect[] = [];
+
+    for (let index = 0; index < pending.length; index += 1) {
+      const item = pending[index];
+      const marker = this.elements.get(item.key);
+      if (!marker) continue;
+      const width = Math.min(230, item.label.length * 13.5 + 24);
+      const offset = item.kind === 'cluster' ? 32 : 20;
+      const candidates: { cls: string; rect: Rect }[] = [
+        {
+          cls: '',
+          rect: { x: item.x - width / 2, y: item.y + offset, w: width, h: labelHeight },
+        },
+      ];
+      if (item.kind === 'cluster') {
+        candidates.push({
+          cls: 'label-top',
+          rect: { x: item.x - width / 2, y: item.y - offset - labelHeight, w: width, h: labelHeight },
+        });
+      }
+      candidates.push(
+        {
+          cls: 'label-right',
+          rect: {
+            x: item.x + item.dotRadius + 10,
+            y: item.y - labelHeight / 2,
+            w: width,
+            h: labelHeight,
+          },
+        },
+        {
+          cls: 'label-left',
+          rect: {
+            x: item.x - item.dotRadius - 10 - width,
+            y: item.y - labelHeight / 2,
+            w: width,
+            h: labelHeight,
+          },
+        },
+      );
+
+      marker.el.classList.remove('label-top', 'label-right', 'label-left', 'label-hide');
+      let chosen: { cls: string; rect: Rect } | null = null;
+      for (const candidate of candidates) {
+        const hitsDot = dotRects.some((rect, dotIndex) => dotIndex !== index && overlaps(candidate.rect, rect, pad));
+        const hitsLabel = usedRects.some((rect) => overlaps(candidate.rect, rect, pad));
+        if (!hitsDot && !hitsLabel) {
+          chosen = candidate;
+          break;
+        }
+      }
+      if (!chosen) {
+        marker.el.classList.add('label-hide');
+        continue;
+      }
+      if (chosen.cls) marker.el.classList.add(chosen.cls);
+      usedRects.push(chosen.rect);
     }
   }
 
@@ -205,16 +322,6 @@ export class MarkerLayer {
       dot.appendChild(thumb);
     }
     el.append(dot, label);
-    el.addEventListener('click', (event) => {
-      event.stopPropagation();
-      this.elements.get(key)?.handler();
-    });
-    el.addEventListener('keydown', (event) => {
-      if (event.key === 'Enter' || event.key === ' ') {
-        event.preventDefault();
-        this.elements.get(key)?.handler();
-      }
-    });
 
     this.container.appendChild(el);
     const marker: MarkerEl = {

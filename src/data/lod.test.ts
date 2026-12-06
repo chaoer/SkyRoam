@@ -3,18 +3,18 @@ import { levelIndexForDistance, mergeScreenPoints } from './lod';
 
 describe('levelIndexForDistance', () => {
   it('按距离映射到洲/国/省/市/点位', () => {
-    expect(levelIndexForDistance(3.2)).toBe(0);
-    expect(levelIndexForDistance(2.5)).toBe(1);
-    expect(levelIndexForDistance(1.8)).toBe(2);
-    expect(levelIndexForDistance(1.4)).toBe(3);
+    expect(levelIndexForDistance(4.5)).toBe(0);
+    expect(levelIndexForDistance(3.6)).toBe(1);
+    expect(levelIndexForDistance(2.5)).toBe(2);
+    expect(levelIndexForDistance(1.6)).toBe(3);
     expect(levelIndexForDistance(1.2)).toBe(4);
   });
 
   it('边界值归入更近的层级', () => {
-    expect(levelIndexForDistance(2.72)).toBe(1);
-    expect(levelIndexForDistance(2.08)).toBe(2);
-    expect(levelIndexForDistance(1.64)).toBe(3);
-    expect(levelIndexForDistance(1.3)).toBe(4);
+    expect(levelIndexForDistance(4.2)).toBe(1);
+    expect(levelIndexForDistance(3.2)).toBe(2);
+    expect(levelIndexForDistance(1.9)).toBe(3);
+    expect(levelIndexForDistance(1.32)).toBe(4);
   });
 });
 
