@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-06T12:07:19.059Z",
+  "generatedAt": "2026-12-06T13:32:15.090Z",
   "scenes": [
     {
       "schemaVersion": 1,
@@ -627,7 +627,7 @@
       ],
       "license": {
         "code": "CC-BY-4.0",
-        "attribution": "场景提供者 chaoer；卫星影像 Google/Esri，OSM 数据 ODbL，three.js r147 MIT",
+        "attribution": "场景提供者 chaoer；OSM 数据 ODbL，three.js r147 MIT",
         "sourceUrl": null
       },
       "credits": [
@@ -638,10 +638,6 @@
         {
           "role": "data",
           "name": "OpenStreetMap contributors (ODbL)"
-        },
-        {
-          "role": "imagery",
-          "name": "Google / Esri World Imagery (subject to their terms)"
         },
         {
           "role": "runtime",

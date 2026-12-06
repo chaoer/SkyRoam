@@ -171,24 +171,6 @@
   }
   const world = HW.buildWorld(scene, tex);
 
-  // 调试：把卫星影像精确铺在地面上用于对照（?sat=1）
-  let satPlane = null;
-  if (new URLSearchParams(location.search).get('sat')) {
-    const loader = new THREE.TextureLoader();
-    loader.load('annotator/campus_z19.jpg', (t) => {
-      t.encoding = THREE.sRGBEncoding;
-      const cx0 = 1300, cy0 = 1040, cx1 = 3760, cy1 = 4800;
-      const S = L.S;
-      const w = (cx1 - cx0) * S, h = (cy1 - cy0) * S;
-      const x = ((cx0 + cx1) / 2 - 2500) * S, z = ((cy0 + cy1) / 2 - 2700) * S;
-      const mat = new THREE.MeshBasicMaterial({ map: t });
-      satPlane = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
-      satPlane.rotation.x = -Math.PI / 2;
-      satPlane.position.set(x, 0.04, z);
-      scene.add(satPlane);
-    });
-  }
-
   /* ---------- 相机控制 ---------- */
   class Orbit {
     constructor(camera, dom) {

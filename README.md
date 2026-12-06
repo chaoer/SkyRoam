@@ -100,7 +100,7 @@ SkyRoam/
 
 - 西湖：场景提供者 chaoer；单文件 HTML，three.js r128 / Tailwind / Lucide 已本地 vendor 到场景目录（各自许可见 `vendor/`），运行时无外部请求。
 - 黄鹤楼：场景提供者 chaoer；自带本地 three.js r160 与全部静态资源，运行时无外部依赖。
-- 华为武汉研究所：由场景提供者 chaoer 提供（场景代码 CC-BY-4.0）；A/B 区建筑轮廓来自 OpenStreetMap contributors（ODbL），底图卫星影像来自 Google / Esri World Imagery，three.js r147（MIT）随页面本地 vendor，运行时无外部请求。该场景为建筑体量研究与可视化练习，**非官方模型，与华为公司无关**；卫星影像仅按相应服务条款用于自用标注与研究，公开部署前请自行确认影像授权。
+- 华为武汉研究所：由场景提供者 chaoer 提供（场景代码 CC-BY-4.0）；A/B 区建筑轮廓来自 OpenStreetMap contributors（ODbL），three.js r147（MIT）随页面本地 vendor，运行时无外部请求。该场景为建筑体量研究与可视化练习，**非官方模型，与华为公司无关**；建模时参考过公开卫星影像做体量与位置描摹，但成品不含任何第三方底图或影像切片，仓库与站点均未附带卫星截图。
 - 清明上河图·武汉、千里江山图：取自 [ALIGN 项目](https://github.com/wanshuiyin/ALIGN-Agentic-Loop-Image-GeneratioN) 的 `examples/qingming-wuhan` 与 `examples/qianli-process`（MIT，作者 Yang Ruofeng）；p5.js 1.9.4（LGPL-2.1）已本地 vendor 到各自场景目录；Ma Shan Zheng 笔触字体已按实际用字切分为本地 woff2 子集（`scenes/_shared/vendor/msz/`，SIL OFL-1.1），运行时无外部请求；页面打开即自动播放，当前版本保留镜头展卷与工序回看，不提供 WebM 录制/导出功能。
 - 苏州博物馆·片石假山、莫高窟·藻井星河：由场景提供者 chaoer 提供（CC-BY-4.0）；原页经 jsDelivr 引入的 three.js 0.160.0（MIT）已本地化到 `scenes/_shared/vendor/three-0.160/`，运行时无外部请求。
 - 清明上河·汴京：取自 [SilentFleetKK/qingming-bianjing](https://github.com/SilentFleetKK/qingming-bianjing) 的 `opus-5.5/qingming-bianjing.html`（作者未声明许可证，经项目方授权收录）；three.js 0.160.0 与字体随页面本地 vendor，运行时无外部请求；已移除页面内的分享卡片、canonical 外链、站外社交元信息与截图保存按钮。
