@@ -883,7 +883,7 @@ function buildPark() {
     group.add(br);
     // 石灯
     const sl = stoneLamp();
-    sl.position.set(-140.5, base + 0.25, 11.6);
+    sl.position.set(-140.5, heightAt(-140.5, 11.6) + 0.05, 11.6);
     group.add(sl);
 
     // 照壁：正对门洞，题“黄鹤归来”
@@ -898,7 +898,7 @@ function buildPark() {
     const yp = plaque('黄鹤归来', 3.4, 0.9, { w: 900, h: 230 });
     yp.position.set(0, 1.7, 0.29);
     ying.add(yp);
-    ying.position.set(-134.4, base, 8);
+    ying.position.set(-134.4, heightAt(-134.4, 8), 8);
     ying.rotation.y = -Math.PI / 2;
     group.add(ying);
 
