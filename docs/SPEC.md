@@ -112,7 +112,7 @@ SkyRoam 把全球景点放回真实经纬度，用一颗可探索的三维地球
 
 ### 7.4 3DGS 与网格查看器
 
-- **3DGS**：双后端。Spark（MIT，`_shared/vendor/spark/`）默认用于 `.spz` / `.ply` / `.splat` / `.ksplat`，支持 `paged` 流式；SuperSplat Viewer（MIT，`_shared/vendor/supersplat/`）作为 `.sog` 的原生解码器与回退。两者按需动态加载；`splat-viewer.js` 负责引擎选择、真实进度、海报淡入、错误态、重置视角与 `ready/progress/exit` 协议。外链数据优先 4–6 路 Range 并发下载（Hugging Face 单连接限速明显），失败回退单连接；`paged` 场景跳过整包下载交给 Spark。`hf-mirror.com` 无浏览器 CORS，只用于构建期下载。点云超过 20MB 时不在仓库内保存，通过 `assets.baseUrl` 外链（当前为 Hugging Face）；生产环境建议使用支持 CORS + Range 的对象存储。
+- **3DGS**：双后端。Spark（MIT，`_shared/vendor/spark/`）默认用于 `.spz` / `.ply` / `.splat` / `.ksplat`，支持 `paged` 流式；SuperSplat Viewer（MIT，`_shared/vendor/supersplat/`）作为 `.sog` 的原生解码器与回退。两者按需动态加载；`splat-viewer.js` 负责引擎选择、真实进度、海报淡入、错误态、重置视角与 `ready/progress/exit` 协议。外链数据只解析一次签名 CDN 地址，随后 3–4 路 8MB Range 分块下载（避免每个分块消耗 HF resolver 额度）、429/403 退避并回退单连接；`paged` 场景跳过整包下载交给 Spark；结果写入 Cache Storage，`?nocache=1` 可跳过。`hf-mirror.com` 无浏览器 CORS，429 时自动切换 CORS Worker（`workers/hf-proxy.js`，先 hf-mirror 再 HF）；部署后填 `HF_PROXY_DEFAULT` 或用 `?proxy=`。点云超过 20MB 时不在仓库内保存，通过 `assets.baseUrl` 外链（当前为 Hugging Face）；生产环境建议使用支持 CORS + Range 的对象存储。
 - **网格**：three.js `GLTFLoader` + `OrbitControls` + `MeshoptDecoder`（均已本地 vendor）；OBJ/USDZ 在构建期离线转 GLB（meshopt + 2048 WebP），运行时按包围盒自动取景，支持拖拽环绕、滚轮缩放、自动旋转与重置。
 - **嵌入场景**：SuperSplat 等第三方 3DGS 以 iframe 嵌入，不复制或再分发点云；加载层只做连接提示，由第三方查看器接管。
 

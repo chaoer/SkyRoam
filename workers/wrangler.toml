@@ -1,0 +1,14 @@
+name = "skyroam-hf-proxy"
+main = "hf-proxy.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+# 逗号分隔的 org/repo；org/* 表示整个组织。
+ALLOWED_REPOS = "FUNESWORLD/3dgs-cultural-heritage"
+
+# 可选：Cloudflare 原生 Rate Limiting binding（硬限流，是否可用取决于账号/计划）。
+# 使用前取消下面注释，并用 wrangler 部署：
+# [[ratelimits]]
+# name = "RATE_LIMITER"
+# namespace_id = "1001"
+# simple = { limit = 120, period = 60 }

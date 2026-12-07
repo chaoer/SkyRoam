@@ -231,9 +231,13 @@ my-3dgs-scene/
 - `engine: 'auto'`（默认）：`.sog` 优先 SuperSplat（原生解码器，实测更快），其余 Spark 原生格式优先 Spark；任一引擎失败自动回退另一个。`?engine=spark|supersplat` 可临时强制。
 - `paged: true` 用于 1 亿高斯级 `.spz` 流式场景：跳过整包分块下载，由 Spark 按块拉取；该模式只支持 Spark。
 - `stallTimeout`：Spark 无进展超时（默认 60s），超时后尝试回退 SuperSplat。
+- 进度：整包分块下载显示真实百分比与 MB；未知总大小或 `paged` 流式显示「约 X%」的渐近进度，真实进度到达后自动接管。
+- 运行时网络走浏览器 / 系统代理（Chrome / Edge 使用系统代理或 `--proxy-server`；浏览器不读取 `HTTP_PROXY` 环境变量，页面 JS 也无法指定代理）。
 - `contentUrl` 可以是本地相对路径或外链；>20MB 请放到对象存储 / Hugging Face，并在 `meta.json` 的 `assets.baseUrl` 写明来源。
-- 外链数据默认做 4–6 路 Range 并发下载（Hugging Face 单连接限速明显），失败自动回退单连接；可用 `parallel: false` 关闭。
-- `hf-mirror.com` 仅适合命令行 / 构建期下载：浏览器端没有 CORS，不能直接作为 `contentUrl`；生产环境建议把 `.sog` / `.spz` 放到支持 CORS + Range 的对象存储。
+- 外链数据只解析一次 Hugging Face 签名 CDN 地址，随后用 3–4 路 8MB Range 分块下载；429 / 403 会退避并回退原始 URL 重新签名，失败再回退单连接。
+- 下载结果写入 Cache Storage，二次进入直接命中；调试时可加 `?nocache=1` 跳过缓存。HF resolver 限流为 3000 次 / 5 分钟，不要把 `huggingface.co` 当作每个分块的地址。
+- `hf-mirror.com` 没有浏览器 CORS：页面 `fetch` 不能直接读。仓库提供 `workers/hf-proxy.js`（Cloudflare Worker）：服务端先试 hf-mirror、再试 HF，并补 CORS + Range；429 时前端自动切换。部署后把地址填入 `HF_PROXY_DEFAULT`，或运行时用 `?proxy=`。
+- 部署步骤见 `workers/README.md`；生产环境也可直接把数据放到支持 CORS + Range 的对象存储。
 - `camera` 强烈建议填写：部分扫描数据含离群高斯，自动取景可能过远；初始机位请与海报同一位姿。
 - 模板已处理 `progress` / `ready` / `exit`、海报淡入、错误态与重置视角，场景页无需重复实现。
 - 加载失败时模板给出可读提示和重试；宿主 15s 计时只覆盖 iframe load，不覆盖点云下载。

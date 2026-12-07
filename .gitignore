@@ -3,3 +3,5 @@ dist/
 .DS_Store
 *.local
 media-work/
+.wrangler/
+.dev.vars

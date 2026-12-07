@@ -79,7 +79,36 @@ function formatMB(bytes) {
 }
 
 const MIN_PARALLEL_BYTES = 16 * 1024 * 1024;
-const RANGE_CHUNK = 4 * 1024 * 1024;
+const RANGE_CHUNK = 8 * 1024 * 1024;
+const CACHE_NAME = 'skyroam-3dgs-v1';
+
+// 部署 Cloudflare Worker 后填这里，例如 'https://skyroam-hf.<subdomain>.workers.dev/'
+// 也可用 ?proxy= 在运行时覆盖。
+const HF_PROXY_DEFAULT = 'https://skyroam-hf-proxy.jiananhe2013.workers.dev/';
+
+async function readCachedBlob(url) {
+  if (!('caches' in window)) return null;
+  try {
+    const cache = await caches.open(CACHE_NAME);
+    const hit = await cache.match(url);
+    return hit ? await hit.blob() : null;
+  } catch {
+    return null;
+  }
+}
+
+async function writeCachedBlob(url, blob) {
+  if (!('caches' in window)) return;
+  try {
+    const cache = await caches.open(CACHE_NAME);
+    await cache.put(
+      url,
+      new Response(blob, { headers: { 'content-type': 'application/octet-stream' } }),
+    );
+  } catch {
+    /* 配额不足或隐私模式，忽略 */
+  }
+}
 
 const SPARK_EXTENSIONS = new Set(['spz', 'ply', 'splat', 'ksplat', 'sog']);
 const SUPERSPLAT_EXTENSIONS = new Set(['sog', 'ply', 'splat', 'spz', 'lcc2']);
@@ -142,22 +171,33 @@ async function fetchRange(url, start, end, signal) {
     signal,
     cache: 'no-store',
   });
-  if (res.status !== 206) throw new Error(`HTTP ${res.status}`);
+  if (res.status !== 206) {
+    const err = new Error(`HTTP ${res.status}`);
+    err.status = res.status;
+    err.retryAfter = Number(res.headers.get('retry-after') || 0);
+    throw err;
+  }
   const buf = await res.arrayBuffer();
   const want = end - start + 1;
   if (buf.byteLength !== want) throw new Error(`got ${buf.byteLength}, want ${want}`);
   return buf;
 }
 
-async function fetchRangeRetry(url, start, end, signal, attempts = 3) {
+async function fetchRangeRetry(url, start, end, signal, attempts = 4, fallbackUrl = url) {
+  let target = url;
   let last;
   for (let i = 0; i < attempts; i++) {
     try {
-      return await fetchRange(url, start, end, signal);
+      return await fetchRange(target, start, end, signal);
     } catch (err) {
       last = err;
       if (signal.aborted) throw err;
-      await new Promise((r) => setTimeout(r, 350 * (i + 1)));
+      // 签名 CDN 地址过期/无效时，回退到原始 URL 重新取签名。
+      if (err.status === 401 || err.status === 403) target = fallbackUrl;
+      const wait = err.retryAfter
+        ? Math.min(err.retryAfter * 1000, 8000)
+        : Math.min(8000, 500 * 2 ** i);
+      await new Promise((r) => setTimeout(r, wait));
     }
   }
   throw last;
@@ -167,16 +207,64 @@ async function fetchRangeRetry(url, start, end, signal, attempts = 3) {
  * Hugging Face 对单连接有明显限速，但支持 CORS + Range。
  * 分块并发下载能显著提升首屏速度；任一分块失败则整体回退单连接。
  */
-async function downloadByRanges(url, { signal, concurrency, onProgress }) {
-  const probe = await fetch(url, {
-    headers: { Range: 'bytes=0-0' },
-    signal,
-    cache: 'no-store',
-  });
-  if (probe.status !== 206) throw new Error(`no range support: HTTP ${probe.status}`);
+async function downloadByRanges(sources, { signal, concurrency, onProgress }) {
+  let probe = null;
+  let sourceUrl = sources[0];
+
+  // 依次尝试：HF 官方 → CORS Worker。429/404/网络错误都直接换下一个源。
+  for (const source of sources) {
+    try {
+      const candidate = await fetch(source, {
+        headers: { Range: 'bytes=0-0' },
+        signal,
+        cache: 'no-store',
+      });
+      probe = candidate;
+      if (candidate.status === 206) {
+        sourceUrl = source;
+        break;
+      }
+      candidate.body?.cancel?.().catch?.(() => {});
+    } catch (err) {
+      if (signal.aborted) throw err;
+    }
+  }
+
+  // 所有源都失败：对最后一个源（通常是 Worker）做两次退避重试。
+  if (!probe || probe.status !== 206) {
+    const last = sources[sources.length - 1];
+    for (let attempt = 0; attempt < 2; attempt++) {
+      await new Promise((r) => setTimeout(r, 600 * 2 ** attempt));
+      try {
+        const candidate = await fetch(last, {
+          headers: { Range: 'bytes=0-0' },
+          signal,
+          cache: 'no-store',
+        });
+        probe = candidate;
+        if (candidate.status === 206) {
+          sourceUrl = last;
+          break;
+        }
+        candidate.body?.cancel?.().catch?.(() => {});
+      } catch (err) {
+        if (signal.aborted) throw err;
+      }
+    }
+  }
+
+  if (!probe || probe.status !== 206) {
+    const err = new Error(`no range support: HTTP ${probe?.status ?? 'unknown'}`);
+    err.status = probe?.status;
+    throw err;
+  }
+
   const match = /\/(\d+)$/.exec(probe.headers.get('Content-Range') || '');
   const total = match ? Number(match[1]) : 0;
   if (!total) throw new Error('missing content total');
+  // 只解析一次：Hugging Face 会 302 到签名 CDN，后续 Range 直接走 CDN，
+  // 不再让每个分块都消耗 HF resolver 的限流额度；Worker 则直接稳定返回。
+  const resolvedUrl = probe.url || sourceUrl;
   await probe.arrayBuffer();
   if (total < MIN_PARALLEL_BYTES) return null;
 
@@ -193,7 +281,7 @@ async function downloadByRanges(url, { signal, concurrency, onProgress }) {
       const index = next++;
       if (index >= ranges.length) return;
       const [start, end] = ranges[index];
-      const buf = await fetchRangeRetry(url, start, end, signal);
+      const buf = await fetchRangeRetry(resolvedUrl, start, end, signal, 4, sourceUrl);
       parts[index] = buf;
       loaded += buf.byteLength;
       onProgress?.(loaded, total);
@@ -207,7 +295,7 @@ async function downloadByRanges(url, { signal, concurrency, onProgress }) {
   return {
     blob: new Blob(parts, { type: 'application/octet-stream' }),
     total,
-    filename: filenameFromUrl(url),
+    filename: filenameFromUrl(sources[0]),
   };
 }
 
@@ -443,6 +531,17 @@ export async function mountSplat(options) {
   const query = new URLSearchParams(location.search);
   const engineName = String(query.get('engine') || engineOption || 'auto').toLowerCase();
   const engine = ['auto', 'spark', 'supersplat'].includes(engineName) ? engineName : 'auto';
+  const noCache = query.has('nocache');
+
+  // 官方源失败（尤其 429）时的自动回退：CORS Worker。
+  // 部署后把 HF_PROXY_DEFAULT 改成 Worker 地址，或运行时用 ?proxy= 覆盖。
+  const proxyBase = String(options.proxyUrl || query.get('proxy') || HF_PROXY_DEFAULT || '').trim();
+  const proxyOnly = query.has('proxyonly') || query.get('source') === 'proxy';
+  const proxyUrl =
+    proxyBase && isHttpUrl(proxyBase) && isHttpUrl(contentUrl)
+      ? `${proxyBase}${proxyBase.includes('?') ? '&' : '?'}url=${encodeURIComponent(contentUrl)}`
+      : null;
+  const sources = proxyUrl ? (proxyOnly ? [proxyUrl] : [contentUrl, proxyUrl]) : [contentUrl];
 
   const overlay = document.createElement('div');
   overlay.className = 'sr-splat-overlay is-indeterminate';
@@ -496,10 +595,45 @@ export async function mountSplat(options) {
   let readySent = false;
   let progress = 0;
   let downloadAbort = null;
+  let approxTimer = 0;
+  let lastApproxAt = 0;
+
+  const stopApprox = () => {
+    if (approxTimer) {
+      clearInterval(approxTimer);
+      approxTimer = 0;
+    }
+  };
+
+  // 未知总大小或 paged 流式时给一个渐近的「大概进度」，真实进度到达后立即让位。
+  const startApprox = (label = '正在拉取点云') => {
+    if (approxTimer || readySent) return;
+    let last = performance.now();
+    approxTimer = setInterval(() => {
+      if (readySent) {
+        stopApprox();
+        return;
+      }
+      const now = performance.now();
+      const dt = Math.max(0.1, (now - last) / 1000);
+      last = now;
+      progress = Math.min(92, progress + (92 - progress) * (1 - Math.exp(-dt / 18)));
+      overlay.classList.remove('is-indeterminate');
+      bar.style.width = `${progress.toFixed(1)}%`;
+      if (now - lastApproxAt > 500) {
+        lastApproxAt = now;
+        status.textContent = `${label} · 约 ${Math.round(progress)}%${sizeLabel ? `（约 ${sizeLabel}）` : ''}`;
+        post('progress', `${label} 约 ${Math.round(progress)}%`);
+      }
+    }, 500);
+  };
 
   const markReady = () => {
     if (readySent) return;
     readySent = true;
+    stopApprox();
+    progress = 100;
+    bar.style.width = '100%';
     error.classList.remove('is-on');
     overlay.classList.add('is-done');
     reset.classList.add('is-on');
@@ -512,6 +646,7 @@ export async function mountSplat(options) {
   };
 
   const showError = (message) => {
+    stopApprox();
     overlay.classList.add('is-done');
     error.classList.add('is-on');
     if (message) error.querySelector('p').textContent = message;
@@ -570,35 +705,65 @@ export async function mountSplat(options) {
 
     // 流式（paged）场景交给 Spark 自己按块拉取，不做整包分块下载。
     if (parallel && !paged && isHttpUrl(contentUrl)) {
-      downloadAbort = new AbortController();
-      status.textContent = `正在分块下载点云${sizeLabel ? `（约 ${sizeLabel}）` : ''}…`;
-      post('progress', '正在分块下载高斯点云');
-      try {
-        const concurrency = window.matchMedia('(pointer: coarse)').matches ? 4 : 6;
-        const result = await downloadByRanges(contentUrl, {
-          signal: downloadAbort.signal,
-          concurrency,
-          onProgress: (loaded, total) => {
-            progress = Math.max(progress, Math.min(100, (loaded / total) * 100));
-            overlay.classList.remove('is-indeterminate');
-            bar.style.width = `${progress.toFixed(1)}%`;
-            const now = performance.now();
-            if (now - lastProgressAt > 320) {
-              lastProgressAt = now;
-              status.textContent = `正在分块下载点云 · ${formatMB(loaded)} / ${formatMB(total)}`;
-              post('progress', `正在下载高斯点云 ${Math.round((loaded / total) * 100)}%`);
-            }
-          },
-        });
-        if (result) {
-          payload = { url: null, filename: result.filename, blob: result.blob, posterUrl };
-          status.textContent = '点云已下载，正在排布高斯…';
-          post('progress', '点云已下载，正在排布高斯');
+      if (!noCache) {
+        status.textContent = '正在检查本地缓存…';
+        const cached = await readCachedBlob(contentUrl);
+        if (cached) {
+          payload = {
+            url: null,
+            filename: filenameFromUrl(contentUrl),
+            blob: cached,
+            posterUrl,
+          };
+          progress = 100;
+          bar.style.width = '100%';
+          overlay.classList.remove('is-indeterminate');
+          status.textContent = '已读取本地缓存点云，正在排布高斯…';
+          post('progress', '已读取本地缓存点云');
         }
-      } catch (err) {
-        if (!downloadAbort.signal.aborted) {
-          console.warn('[skyroam] 分块下载失败，回退单连接下载', err);
-          status.textContent = '分块下载失败，正在回退普通下载…';
+      }
+
+      if (!payload.blob) {
+        downloadAbort = new AbortController();
+        status.textContent = `正在分块下载点云${sizeLabel ? `（约 ${sizeLabel}）` : ''}…`;
+        post('progress', '正在分块下载高斯点云');
+        try {
+          const concurrency = window.matchMedia('(pointer: coarse)').matches ? 3 : 4;
+          const result = await downloadByRanges(sources, {
+            signal: downloadAbort.signal,
+            concurrency,
+            onProgress: (loaded, total) => {
+              stopApprox();
+              progress = Math.max(progress, Math.min(100, (loaded / total) * 100));
+              overlay.classList.remove('is-indeterminate');
+              bar.style.width = `${progress.toFixed(1)}%`;
+              const now = performance.now();
+              if (now - lastProgressAt > 320) {
+                lastProgressAt = now;
+                status.textContent = `正在分块下载点云 · ${formatMB(loaded)} / ${formatMB(total)}`;
+                post('progress', `正在下载高斯点云 ${Math.round((loaded / total) * 100)}%`);
+              }
+            },
+          });
+          if (result) {
+            payload = { url: null, filename: result.filename, blob: result.blob, posterUrl };
+            void writeCachedBlob(contentUrl, result.blob);
+            status.textContent = '点云已下载，正在排布高斯…';
+            post('progress', '点云已下载，正在排布高斯');
+          }
+        } catch (err) {
+          if (!downloadAbort.signal.aborted) {
+            console.warn('[skyroam] 分块下载失败，回退单连接下载', err);
+            if (proxyUrl) {
+              payload = { ...payload, url: proxyUrl };
+              status.textContent = '官方源失败，正在通过 Worker 代理下载…';
+              post('progress', '正在通过代理下载点云');
+            } else {
+              status.textContent = err?.status === 429
+                ? 'Hugging Face 限流（429），正在回退单连接…'
+                : '分块下载失败，正在回退普通下载…';
+            }
+          }
         }
       }
     }
@@ -606,6 +771,11 @@ export async function mountSplat(options) {
     const ext = extensionOf(payload.url || contentUrl, payload.filename);
     const order = engineOrder(engine, ext);
     let attempt = 0;
+
+    // 整包已下载时只需显示解析；否则（直链 / paged 流式）先给近似进度。
+    if (paged || !payload.blob) {
+      startApprox(paged ? '正在流式拉取点云' : '正在拉取点云');
+    }
 
     const resetFailTimer = () => {
       clearTimeout(failTimer);
@@ -617,12 +787,17 @@ export async function mountSplat(options) {
     const handleProgress = ({ percent, loaded = 0, total = 0 }) => {
       resetFailTimer();
       if (typeof percent === 'number' && Number.isFinite(percent)) {
+        stopApprox();
         updateProgress(
           percent,
           payload.blob ? '点云已下载，正在解析并排布高斯…' : undefined,
         );
       } else if (total > 0) {
+        stopApprox();
         updateProgress((loaded / total) * 100);
+      } else if (loaded > 0) {
+        status.textContent = `正在拉取点云 · 已接收 ${formatMB(loaded)}`;
+        post('progress', `正在拉取点云 已接收 ${formatMB(loaded)}`);
       }
     };
 
@@ -686,6 +861,7 @@ export async function mountSplat(options) {
   });
 
   window.addEventListener('pagehide', () => {
+    stopApprox();
     try {
       downloadAbort?.abort();
     } catch {
