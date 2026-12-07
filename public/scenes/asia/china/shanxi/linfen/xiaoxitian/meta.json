@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "id": "xiaoxitian",
+  "name": {
+    "zh": "小西天悬塑",
+    "en": "The Hanging Sculptures of the Xiaoxitian",
+    "pinyin": ["xiaoxitianxuansu", "xiaoxitian"],
+    "initials": ["xxtxs", "xxt"]
+  },
+  "aliases": ["小西天", "千佛庵", "隰县小西天"],
+  "type": "3dgs",
+  "coords": { "lat": 36.7018824, "lon": 110.9260551 },
+  "admin": {
+    "continent": "asia",
+    "countryISO": "CN",
+    "province": "山西省",
+    "city": "临汾市",
+    "county": "隰县"
+  },
+  "adminNames": {
+    "zh": ["亚洲", "中国", "山西省", "临汾市", "隰县"],
+    "en": ["Asia", "China", "Shanxi", "Linfen", "Xixian"]
+  },
+  "entry": "index.html",
+  "embed": null,
+  "thumbnail": "thumb.jpg",
+  "desc": {
+    "zh": "小西天千佛庵大雄宝殿的明代悬塑，满堂彩塑与天宫楼阁在 3DGS 点云中可自由环视。"
+  },
+  "tags": ["3DGS", "悬塑", "明代彩塑", "古建"],
+  "license": {
+    "code": "CC-BY-NC-4.0",
+    "attribution": "FUNES.WORLD",
+    "sourceUrl": "https://huggingface.co/datasets/FUNESWORLD/3dgs-cultural-heritage"
+  },
+  "credits": [{ "role": "data", "name": "FUNES.WORLD" }],
+  "generator": { "kind": "hand" },
+  "assets": {
+    "format": "sog",
+    "bytes": 84112629,
+    "baseUrl": "https://huggingface.co/datasets/FUNESWORLD/3dgs-cultural-heritage/resolve/main/scenes/the-hanging-sculptures-of-the-xiaoxitian.sog"
+  },
+  "status": "live"
+}

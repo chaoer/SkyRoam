@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>小西天悬塑 · SkyRoam</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #05070c; overflow: hidden; }
+    canvas { display: block; }
+  </style>
+</head>
+<body>
+<script type="module">
+  import { mountSplat } from '../../../../../_shared/splat/splat-viewer.js';
+
+  // ?content= 仅用于本地排查：指向本地 .sog 副本，避免反复下载 80MB 外链数据。
+  const contentUrl = new URLSearchParams(location.search).get('content')
+    ?? 'https://huggingface.co/datasets/FUNESWORLD/3dgs-cultural-heritage/resolve/main/scenes/the-hanging-sculptures-of-the-xiaoxitian.sog';
+
+  mountSplat({
+    id: 'xiaoxitian',
+    contentUrl,
+    posterUrl: './poster.jpg',
+    title: '小西天悬塑',
+    subtitle: '山西 · 临汾 · 隰县 · 千佛庵大雄宝殿',
+    attribution: '3DGS 数据：FUNES.WORLD · CC BY-NC 4.0',
+    sizeLabel: '80.2 MB',
+    camera: { position: [0, 2, 16], target: [0, 0, 0], fov: 60 },
+  });
+</script>
+</body>
+</html>

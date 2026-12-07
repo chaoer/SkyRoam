@@ -1,7 +1,135 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-06T13:32:15.090Z",
+  "generatedAt": "2026-12-07T08:40:36.039Z",
   "scenes": [
+    {
+      "schemaVersion": 1,
+      "id": "hall-of-prayer",
+      "name": {
+        "zh": "天坛祈年殿",
+        "en": "The Hall of Prayer for Good Harvests",
+        "pinyin": [
+          "qiniandian",
+          "tiantanqiniandian"
+        ],
+        "initials": [
+          "qnd",
+          "ttqnd"
+        ]
+      },
+      "aliases": [
+        "祈年殿",
+        "天坛",
+        "北京天坛"
+      ],
+      "type": "webgl",
+      "coords": {
+        "lat": 39.883621,
+        "lon": 116.4129785
+      },
+      "admin": {
+        "continent": "asia",
+        "countryISO": "CN",
+        "province": "北京市",
+        "city": "北京市",
+        "county": "东城区"
+      },
+      "adminNames": {
+        "zh": [
+          "亚洲",
+          "中国",
+          "北京市",
+          "北京市",
+          "东城区"
+        ],
+        "en": [
+          "Asia",
+          "China",
+          "Beijing",
+          "Beijing",
+          "Dongcheng"
+        ]
+      },
+      "entry": "index.html",
+      "embed": null,
+      "thumbnail": "thumb.jpg",
+      "desc": {
+        "zh": "明清两代皇家祭天祈谷的祈年殿，摄影测量网格保留了三重蓝瓦檐与鎏金宝顶。"
+      },
+      "tags": [
+        "摄影测量",
+        "天坛",
+        "明清建筑",
+        "古建"
+      ],
+      "license": {
+        "code": "CC-BY-NC-4.0",
+        "attribution": "FUNES.WORLD",
+        "sourceUrl": "https://funes.world/entities/the-hall-of-prayer-for-good-harvests/models/zyyzub5aw52h63a4ctvwglwn"
+      },
+      "credits": [
+        {
+          "role": "data",
+          "name": "FUNES.WORLD"
+        }
+      ],
+      "generator": {
+        "kind": "hand"
+      },
+      "assets": {
+        "format": "glb",
+        "bytes": 1615268,
+        "baseUrl": null
+      },
+      "status": "live",
+      "folder": "scenes/asia/china/beijing/beijing/hall-of-prayer",
+      "entryPath": "scenes/asia/china/beijing/beijing/hall-of-prayer/index.html",
+      "thumbPath": "scenes/asia/china/beijing/beijing/hall-of-prayer/thumb.jpg",
+      "searchKeys": [
+        "asia",
+        "beijing",
+        "beijingshi",
+        "beijingtiantan",
+        "bj",
+        "bjs",
+        "bjtt",
+        "china",
+        "dc",
+        "dcq",
+        "dongcheng",
+        "dongchengqu",
+        "gj",
+        "gujian",
+        "mingqingjianzhu",
+        "mqjz",
+        "qiniandian",
+        "qnd",
+        "sheyingceliang",
+        "sycl",
+        "thehallofprayerforgoodharvests",
+        "tiantan",
+        "tiantanqiniandian",
+        "tt",
+        "ttqnd",
+        "yazhou",
+        "yz",
+        "zg",
+        "zhongguo",
+        "东城",
+        "东城区",
+        "中国",
+        "亚洲",
+        "北京",
+        "北京天坛",
+        "北京市",
+        "古建",
+        "天坛",
+        "天坛祈年殿",
+        "摄影测量",
+        "明清建筑",
+        "祈年殿"
+      ]
+    },
     {
       "schemaVersion": 1,
       "id": "qianli-jiangshan",
@@ -1134,6 +1262,404 @@
     },
     {
       "schemaVersion": 1,
+      "id": "huashan",
+      "name": {
+        "zh": "华山",
+        "en": "Mount Hua",
+        "pinyin": [
+          "huashan"
+        ],
+        "initials": [
+          "hs"
+        ]
+      },
+      "aliases": [
+        "西岳",
+        "太华山",
+        "华山风景区"
+      ],
+      "type": "3dgs",
+      "coords": {
+        "lat": 34.483,
+        "lon": 110.083
+      },
+      "admin": {
+        "continent": "asia",
+        "countryISO": "CN",
+        "province": "陕西省",
+        "city": "渭南市",
+        "county": "华阴市"
+      },
+      "adminNames": {
+        "zh": [
+          "亚洲",
+          "中国",
+          "陕西省",
+          "渭南市",
+          "华阴市"
+        ],
+        "en": [
+          "Asia",
+          "China",
+          "Shaanxi",
+          "Weinan",
+          "Huayin"
+        ]
+      },
+      "entry": "index.html",
+      "embed": null,
+      "thumbnail": "thumb.jpg",
+      "desc": {
+        "zh": "SuperSplat 社区分享的华山 3DGS 场景，在花岗岩峰林与崖壁间自由环视。"
+      },
+      "tags": [
+        "3DGS",
+        "华山",
+        "西岳"
+      ],
+      "license": {
+        "code": "UNVERIFIED",
+        "attribution": "SuperSplat 社区（作者未标注）",
+        "sourceUrl": "https://superspl.at/scene/a4826a74"
+      },
+      "credits": [
+        {
+          "role": "source",
+          "name": "SuperSplat 社区"
+        }
+      ],
+      "generator": {
+        "kind": "hand"
+      },
+      "assets": {
+        "format": "sog",
+        "bytes": 0,
+        "baseUrl": "https://superspl.at/s?id=a4826a74"
+      },
+      "status": "preview",
+      "folder": "scenes/asia/china/shaanxi/weinan/huashan",
+      "entryPath": "scenes/asia/china/shaanxi/weinan/huashan/index.html",
+      "thumbPath": "scenes/asia/china/shaanxi/weinan/huashan/thumb.jpg",
+      "searchKeys": [
+        "3dgs",
+        "asia",
+        "china",
+        "hs",
+        "hsfj",
+        "hsfjq",
+        "huashan",
+        "huashanfengjing",
+        "huashanfengjingqu",
+        "huayin",
+        "huayinshi",
+        "hy",
+        "hys",
+        "mounthua",
+        "shaanxi",
+        "shanxi",
+        "shanxisheng",
+        "sx",
+        "sxs",
+        "taihuashan",
+        "ths",
+        "weinan",
+        "weinanshi",
+        "wn",
+        "wns",
+        "xiyue",
+        "xy",
+        "yazhou",
+        "yz",
+        "zg",
+        "zhongguo",
+        "中国",
+        "亚洲",
+        "华山",
+        "华山风景",
+        "华山风景区",
+        "华阴",
+        "华阴市",
+        "太华山",
+        "渭南",
+        "渭南市",
+        "西岳",
+        "陕西",
+        "陕西省"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "xiaoxitian",
+      "name": {
+        "zh": "小西天悬塑",
+        "en": "The Hanging Sculptures of the Xiaoxitian",
+        "pinyin": [
+          "xiaoxitianxuansu",
+          "xiaoxitian"
+        ],
+        "initials": [
+          "xxtxs",
+          "xxt"
+        ]
+      },
+      "aliases": [
+        "小西天",
+        "千佛庵",
+        "隰县小西天"
+      ],
+      "type": "3dgs",
+      "coords": {
+        "lat": 36.7018824,
+        "lon": 110.9260551
+      },
+      "admin": {
+        "continent": "asia",
+        "countryISO": "CN",
+        "province": "山西省",
+        "city": "临汾市",
+        "county": "隰县"
+      },
+      "adminNames": {
+        "zh": [
+          "亚洲",
+          "中国",
+          "山西省",
+          "临汾市",
+          "隰县"
+        ],
+        "en": [
+          "Asia",
+          "China",
+          "Shanxi",
+          "Linfen",
+          "Xixian"
+        ]
+      },
+      "entry": "index.html",
+      "embed": null,
+      "thumbnail": "thumb.jpg",
+      "desc": {
+        "zh": "小西天千佛庵大雄宝殿的明代悬塑，满堂彩塑与天宫楼阁在 3DGS 点云中可自由环视。"
+      },
+      "tags": [
+        "3DGS",
+        "悬塑",
+        "明代彩塑",
+        "古建"
+      ],
+      "license": {
+        "code": "CC-BY-NC-4.0",
+        "attribution": "FUNES.WORLD",
+        "sourceUrl": "https://huggingface.co/datasets/FUNESWORLD/3dgs-cultural-heritage"
+      },
+      "credits": [
+        {
+          "role": "data",
+          "name": "FUNES.WORLD"
+        }
+      ],
+      "generator": {
+        "kind": "hand"
+      },
+      "assets": {
+        "format": "sog",
+        "bytes": 84112629,
+        "baseUrl": "https://huggingface.co/datasets/FUNESWORLD/3dgs-cultural-heritage/resolve/main/scenes/the-hanging-sculptures-of-the-xiaoxitian.sog"
+      },
+      "status": "live",
+      "folder": "scenes/asia/china/shanxi/linfen/xiaoxitian",
+      "entryPath": "scenes/asia/china/shanxi/linfen/xiaoxitian/index.html",
+      "thumbPath": "scenes/asia/china/shanxi/linfen/xiaoxitian/thumb.jpg",
+      "searchKeys": [
+        "3dgs",
+        "asia",
+        "china",
+        "gj",
+        "gujian",
+        "lf",
+        "lfs",
+        "linfen",
+        "linfenshi",
+        "mdcs",
+        "mingdaicaisu",
+        "qfa",
+        "qianfoan",
+        "shanxi",
+        "shanxisheng",
+        "sx",
+        "sxs",
+        "thehangingsculpturesofthexiaoxitian",
+        "xi",
+        "xiaoxitian",
+        "xiaoxitianxuansu",
+        "xixian",
+        "xixianxiaoxitian",
+        "xs",
+        "xuansu",
+        "xx",
+        "xxt",
+        "xxtxs",
+        "xxxxt",
+        "yazhou",
+        "yz",
+        "zg",
+        "zhongguo",
+        "中国",
+        "临汾",
+        "临汾市",
+        "亚洲",
+        "千佛庵",
+        "古建",
+        "小西天",
+        "小西天悬塑",
+        "山西",
+        "山西省",
+        "悬塑",
+        "明代彩塑",
+        "隰",
+        "隰县",
+        "隰县小西天"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "shijia-pagoda",
+      "name": {
+        "zh": "应县木塔",
+        "en": "Shijia Pagoda of Fogong Monastery",
+        "pinyin": [
+          "yingxianmuta",
+          "shijiafogongsi"
+        ],
+        "initials": [
+          "yxmt",
+          "sjt"
+        ]
+      },
+      "aliases": [
+        "佛宫寺释迦塔",
+        "释迦塔",
+        "应县佛宫寺释迦塔"
+      ],
+      "type": "webgl",
+      "coords": {
+        "lat": 39.5665631,
+        "lon": 113.1892487
+      },
+      "admin": {
+        "continent": "asia",
+        "countryISO": "CN",
+        "province": "山西省",
+        "city": "朔州市",
+        "county": "应县"
+      },
+      "adminNames": {
+        "zh": [
+          "亚洲",
+          "中国",
+          "山西省",
+          "朔州市",
+          "应县"
+        ],
+        "en": [
+          "Asia",
+          "China",
+          "Shanxi",
+          "Shuozhou",
+          "Yingxian"
+        ]
+      },
+      "entry": "index.html",
+      "embed": null,
+      "thumbnail": "thumb.jpg",
+      "desc": {
+        "zh": "辽代木结构楼阁式塔的摄影测量网格，可环绕观察塔身、斗拱与副阶。"
+      },
+      "tags": [
+        "摄影测量",
+        "辽代",
+        "木塔",
+        "古建"
+      ],
+      "license": {
+        "code": "CC-BY-NC-4.0",
+        "attribution": "FUNES.WORLD",
+        "sourceUrl": "https://funes.world/entities/shijia-pagoda-of-fogong-monastery/models/mr8kb766hlhwwhgvs5gwuqmn"
+      },
+      "credits": [
+        {
+          "role": "data",
+          "name": "FUNES.WORLD"
+        }
+      ],
+      "generator": {
+        "kind": "hand"
+      },
+      "assets": {
+        "format": "glb",
+        "bytes": 2031040,
+        "baseUrl": null
+      },
+      "status": "live",
+      "folder": "scenes/asia/china/shanxi/shuozhou/shijia-pagoda",
+      "entryPath": "scenes/asia/china/shanxi/shuozhou/shijia-pagoda/index.html",
+      "thumbPath": "scenes/asia/china/shanxi/shuozhou/shijia-pagoda/thumb.jpg",
+      "searchKeys": [
+        "asia",
+        "china",
+        "fgssjt",
+        "fogongsishijiata",
+        "gj",
+        "gujian",
+        "ld",
+        "liaodai",
+        "mt",
+        "muta",
+        "shanxi",
+        "shanxisheng",
+        "sheyingceliang",
+        "shijiafogongsi",
+        "shijiapagodaoffogongmonastery",
+        "shijiata",
+        "shuozhou",
+        "shuozhoushi",
+        "sjt",
+        "sx",
+        "sxs",
+        "sycl",
+        "sz",
+        "szs",
+        "yazhou",
+        "ying",
+        "yingxian",
+        "yingxianfogongsishijiata",
+        "yingxianmuta",
+        "yx",
+        "yxfgssjt",
+        "yxmt",
+        "yz",
+        "zg",
+        "zhongguo",
+        "中国",
+        "亚洲",
+        "佛宫寺释迦塔",
+        "古建",
+        "山西",
+        "山西省",
+        "应",
+        "应县",
+        "应县佛宫寺释迦塔",
+        "应县木塔",
+        "摄影测量",
+        "朔州",
+        "朔州市",
+        "木塔",
+        "辽代",
+        "释迦塔"
+      ]
+    },
+    {
+      "schemaVersion": 1,
       "id": "west-lake",
       "name": {
         "zh": "西湖",
@@ -1282,8 +1808,8 @@
           "en": "Asia"
         },
         "centroid": {
-          "lat": 33.8253,
-          "lon": 113.9783
+          "lat": 35.0189,
+          "lon": 113.563
         },
         "bbox": {
           "minLat": 30.2489,
@@ -1291,8 +1817,9 @@
           "minLon": 94.8094,
           "maxLon": 120.625
         },
-        "sceneCount": 9,
+        "sceneCount": 13,
         "sceneIds": [
+          "hall-of-prayer",
           "qianli-jiangshan",
           "mogaoku",
           "qingming-bianjing",
@@ -1301,6 +1828,9 @@
           "qingming-wuhan",
           "yellow-crane-tower",
           "suzhou-museum",
+          "huashan",
+          "xiaoxitian",
+          "shijia-pagoda",
           "west-lake"
         ],
         "path": [
@@ -1321,8 +1851,8 @@
               "en": "China"
             },
             "centroid": {
-              "lat": 33.8253,
-              "lon": 113.9783
+              "lat": 35.0189,
+              "lon": 113.563
             },
             "bbox": {
               "minLat": 30.2489,
@@ -1330,8 +1860,9 @@
               "minLon": 94.8094,
               "maxLon": 120.625
             },
-            "sceneCount": 9,
+            "sceneCount": 13,
             "sceneIds": [
+              "hall-of-prayer",
               "qianli-jiangshan",
               "mogaoku",
               "qingming-bianjing",
@@ -1340,6 +1871,9 @@
               "qingming-wuhan",
               "yellow-crane-tower",
               "suzhou-museum",
+              "huashan",
+              "xiaoxitian",
+              "shijia-pagoda",
               "west-lake"
             ],
             "path": [
@@ -1361,17 +1895,18 @@
                   "en": "Beijing"
                 },
                 "centroid": {
-                  "lat": 39.9163,
-                  "lon": 116.3972
+                  "lat": 39.9,
+                  "lon": 116.4051
                 },
                 "bbox": {
-                  "minLat": 39.9163,
+                  "minLat": 39.8836,
                   "maxLat": 39.9163,
                   "minLon": 116.3972,
-                  "maxLon": 116.3972
+                  "maxLon": 116.413
                 },
-                "sceneCount": 1,
+                "sceneCount": 2,
                 "sceneIds": [
+                  "hall-of-prayer",
                   "qianli-jiangshan"
                 ],
                 "path": [
@@ -1396,17 +1931,18 @@
                       "en": "Beijing"
                     },
                     "centroid": {
-                      "lat": 39.9163,
-                      "lon": 116.3972
+                      "lat": 39.9,
+                      "lon": 116.4051
                     },
                     "bbox": {
-                      "minLat": 39.9163,
+                      "minLat": 39.8836,
                       "maxLat": 39.9163,
                       "minLon": 116.3972,
-                      "maxLon": 116.3972
+                      "maxLon": 116.413
                     },
-                    "sceneCount": 1,
+                    "sceneCount": 2,
                     "sceneIds": [
+                      "hall-of-prayer",
                       "qianli-jiangshan"
                     ],
                     "path": [
@@ -1730,6 +2266,157 @@
                 ]
               },
               {
+                "id": "shan-xi-sheng",
+                "level": "province",
+                "name": {
+                  "zh": "陕西省",
+                  "en": "Shaanxi"
+                },
+                "centroid": {
+                  "lat": 36.9242,
+                  "lon": 111.3639
+                },
+                "bbox": {
+                  "minLat": 34.483,
+                  "maxLat": 39.5666,
+                  "minLon": 110.083,
+                  "maxLon": 113.1892
+                },
+                "sceneCount": 3,
+                "sceneIds": [
+                  "huashan",
+                  "xiaoxitian",
+                  "shijia-pagoda"
+                ],
+                "path": [
+                  "亚洲",
+                  "中国",
+                  "陕西省"
+                ],
+                "searchKeys": [
+                  "shaanxi",
+                  "shanxi",
+                  "shanxisheng",
+                  "sx",
+                  "sxs",
+                  "陕西",
+                  "陕西省"
+                ],
+                "children": [
+                  {
+                    "id": "lin-fen-shi",
+                    "level": "city",
+                    "name": {
+                      "zh": "临汾市",
+                      "en": "Linfen"
+                    },
+                    "centroid": {
+                      "lat": 36.7019,
+                      "lon": 110.9261
+                    },
+                    "bbox": {
+                      "minLat": 36.7019,
+                      "maxLat": 36.7019,
+                      "minLon": 110.9261,
+                      "maxLon": 110.9261
+                    },
+                    "sceneCount": 1,
+                    "sceneIds": [
+                      "xiaoxitian"
+                    ],
+                    "path": [
+                      "亚洲",
+                      "中国",
+                      "陕西省",
+                      "临汾市"
+                    ],
+                    "searchKeys": [
+                      "lf",
+                      "lfs",
+                      "linfen",
+                      "linfenshi",
+                      "临汾",
+                      "临汾市"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "shuo-zhou-shi",
+                    "level": "city",
+                    "name": {
+                      "zh": "朔州市",
+                      "en": "Shuozhou"
+                    },
+                    "centroid": {
+                      "lat": 39.5666,
+                      "lon": 113.1892
+                    },
+                    "bbox": {
+                      "minLat": 39.5666,
+                      "maxLat": 39.5666,
+                      "minLon": 113.1892,
+                      "maxLon": 113.1892
+                    },
+                    "sceneCount": 1,
+                    "sceneIds": [
+                      "shijia-pagoda"
+                    ],
+                    "path": [
+                      "亚洲",
+                      "中国",
+                      "陕西省",
+                      "朔州市"
+                    ],
+                    "searchKeys": [
+                      "shuozhou",
+                      "shuozhoushi",
+                      "sz",
+                      "szs",
+                      "朔州",
+                      "朔州市"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "wei-nan-shi",
+                    "level": "city",
+                    "name": {
+                      "zh": "渭南市",
+                      "en": "Weinan"
+                    },
+                    "centroid": {
+                      "lat": 34.483,
+                      "lon": 110.083
+                    },
+                    "bbox": {
+                      "minLat": 34.483,
+                      "maxLat": 34.483,
+                      "minLon": 110.083,
+                      "maxLon": 110.083
+                    },
+                    "sceneCount": 1,
+                    "sceneIds": [
+                      "huashan"
+                    ],
+                    "path": [
+                      "亚洲",
+                      "中国",
+                      "陕西省",
+                      "渭南市"
+                    ],
+                    "searchKeys": [
+                      "weinan",
+                      "weinanshi",
+                      "wn",
+                      "wns",
+                      "渭南",
+                      "渭南市"
+                    ],
+                    "children": []
+                  }
+                ]
+              },
+              {
                 "id": "zhe-jiang-sheng",
                 "level": "province",
                 "name": {
@@ -1810,16 +2497,17 @@
     ],
     "countries": {
       "CN": {
-        "sceneCount": 9,
+        "sceneCount": 13,
         "nameZh": "中国"
       }
     }
   },
   "stats": {
-    "total": 9,
+    "total": 13,
     "byType": {
+      "webgl": 8,
       "html": 3,
-      "webgl": 6
+      "3dgs": 2
     }
   }
 }

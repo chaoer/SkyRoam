@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "id": "huashan",
+  "name": {
+    "zh": "华山",
+    "en": "Mount Hua",
+    "pinyin": ["huashan"],
+    "initials": ["hs"]
+  },
+  "aliases": ["西岳", "太华山", "华山风景区"],
+  "type": "3dgs",
+  "coords": { "lat": 34.483, "lon": 110.083 },
+  "admin": {
+    "continent": "asia",
+    "countryISO": "CN",
+    "province": "陕西省",
+    "city": "渭南市",
+    "county": "华阴市"
+  },
+  "adminNames": {
+    "zh": ["亚洲", "中国", "陕西省", "渭南市", "华阴市"],
+    "en": ["Asia", "China", "Shaanxi", "Weinan", "Huayin"]
+  },
+  "entry": "index.html",
+  "embed": null,
+  "thumbnail": "thumb.jpg",
+  "desc": {
+    "zh": "SuperSplat 社区分享的华山 3DGS 场景，在花岗岩峰林与崖壁间自由环视。"
+  },
+  "tags": ["3DGS", "华山", "西岳"],
+  "license": {
+    "code": "UNVERIFIED",
+    "attribution": "SuperSplat 社区（作者未标注）",
+    "sourceUrl": "https://superspl.at/scene/a4826a74"
+  },
+  "credits": [{ "role": "source", "name": "SuperSplat 社区" }],
+  "generator": { "kind": "hand" },
+  "assets": {
+    "format": "sog",
+    "bytes": 0,
+    "baseUrl": "https://superspl.at/s?id=a4826a74"
+  },
+  "status": "preview"
+}

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>应县木塔 · SkyRoam</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #05070c; overflow: hidden; }
+    #scene { position: fixed; inset: 0; }
+    canvas { display: block; }
+  </style>
+</head>
+<body>
+<div id="scene"></div>
+<script type="importmap">
+  { "imports": { "three": "../../../../../_shared/vendor/three.module.js" } }
+</script>
+<script type="module">
+  import { mountModel } from '../../../../../_shared/model/model-viewer.js';
+
+  mountModel({
+    id: 'shijia-pagoda',
+    url: './model.glb',
+    posterUrl: './poster.jpg',
+    title: '应县木塔',
+    subtitle: '山西 · 朔州 · 应县 · 佛宫寺释迦塔',
+    attribution: '实景网格：FUNES.WORLD · CC BY-NC 4.0',
+    autoRotate: true,
+  });
+</script>
+</body>
+</html>

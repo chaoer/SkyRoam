@@ -48,7 +48,7 @@ npm run preview                      # 本地预览
 
 调试参数（仅用于本地排查）：`?intro=off` 跳过开场直接落到中国视角；`?fog=off` 关闭迷雾；`?sheet=1` 启动后直接打开目的地目录。
 
-站点运行时**不请求任何外部服务**：three.js 运行时已拷贝到 `public/scenes/_shared/vendor/`，地理数据与遮罩均在本地生成。
+主站运行时**不请求任何外部服务**：three.js 运行时已拷贝到 `public/scenes/_shared/vendor/`，地理数据与遮罩均在本地生成。3DGS / 嵌入场景会按 `meta.json` 的 `assets.baseUrl` 或页面声明加载外部数据（见「场景来源与第三方数据」）。
 
 ## 目录与存储分层
 
@@ -80,13 +80,13 @@ SkyRoam/
 - 场景按「洲 / 国家 / 省 / 市 / 场景 slug」五级落盘，一个文件夹即一个完整资源边界，可整体搬移、替换或删除。
 - 入口固定为文件夹内的 `index.html`；主站只通过 iframe 加载入口，不解析场景内部结构。
 - 场景目录固定的五级深度允许使用相对路径引用 `_shared`；三方独立场景不强制目录深度。
-- 超过 20MB 的资源（3DGS、视频）建议放在对象存储，通过 `meta.json` 的 `assets.baseUrl` 外链，仓库内只保留元数据与承载页。
+- 超过 20MB 的资源（3DGS、视频）建议放在对象存储或 Hugging Face，通过 `meta.json` 的 `assets.baseUrl` 外链，仓库内只保留元数据与承载页。
 - `public/` 内**禁止**以 `/` 开头的绝对路径（`npm run validate` 会拦截），否则子路径部署会 404。
 - `public/data/` 下的 `scenes.json`、`geo/*.bin`、`geo/land-color.png`、`geo/relief.png`、`fog/*.png`、`admin/regions.json`、`admin/region-polygons.json` 均为构建产物，由 `npm run dev/build` 自动重新生成，请勿手改。
 
 ## 支持的景点
 
-当前收录 9 个接入场景：西湖、黄鹤楼与华为武汉研究所为可交互 WebGL 数字孪生/园区复刻场景；苏州博物馆·片石假山、莫高窟·藻井星河与清明上河·汴京为程序化生成的 WebGL 漫游场景；清明上河·汴河为手卷式入口，点「穿越」在新标签页打开原作者的公开体验；清明上河图·武汉与千里江山图为 p5.js 程序绘制的交互长卷，可自动播放并逐道工序绘制，也可拖动进度条或点击工序回看。覆盖 `亚洲 > 中国 > 省 > 市` 索引。
+当前收录 13 个接入场景：西湖、黄鹤楼与华为武汉研究所为可交互 WebGL 数字孪生/园区复刻场景；苏州博物馆·片石假山、莫高窟·藻井星河与清明上河·汴京为程序化生成的 WebGL 漫游场景；小西天悬塑为 3DGS 高斯泼溅实景；应县木塔、天坛祈年殿为摄影测量网格；华山为 SuperSplat 社区 3DGS 嵌入；清明上河·汴河为手卷式入口，点「穿越」在新标签页打开原作者的公开体验；清明上河图·武汉与千里江山图为 p5.js 程序绘制的交互长卷，可自动播放并逐道工序绘制，也可拖动进度条或点击工序回看。覆盖 `亚洲 > 中国 > 省 > 市` 索引。
 
 | 景点 | id | 地区（洲/国/省/市） | 类型 | 入口 | 来源 / 作者 | 许可 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -99,8 +99,12 @@ SkyRoam/
 | 莫高窟·藻井星河 | `mogaoku` | 亚洲 / 中国 / 甘肃省 / 酒泉市 / 敦煌市 | WebGL | `scenes/asia/china/gansu/jiuquan/mogaoku/index.html` | 场景提供者 / chaoer | CC-BY-4.0 |
 | 清明上河·汴京 | `qingming-bianjing` | 亚洲 / 中国 / 河南省 / 开封市 / 龙亭区 | WebGL | `scenes/asia/china/henan/kaifeng/qingming-bianjing/index.html` | SilentFleetKK（经授权收录） | 未声明 |
 | 清明上河·汴河 | `qingming-riverside` | 亚洲 / 中国 / 河南省 / 开封市 / 鼓楼区 | HTML | `scenes/asia/china/henan/kaifeng/qingming-riverside/index.html` | 场景提供者 / chaoer | CC-BY-4.0 |
+| 小西天悬塑 | `xiaoxitian` | 亚洲 / 中国 / 山西省 / 临汾市 / 隰县 | 3DGS | `scenes/asia/china/shanxi/linfen/xiaoxitian/index.html` | FUNES.WORLD（CC BY-NC 4.0） | CC-BY-NC-4.0 |
+| 应县木塔 | `shijia-pagoda` | 亚洲 / 中国 / 山西省 / 朔州市 / 应县 | WebGL | `scenes/asia/china/shanxi/shuozhou/shijia-pagoda/index.html` | FUNES.WORLD（CC BY-NC 4.0） | CC-BY-NC-4.0 |
+| 天坛祈年殿 | `hall-of-prayer` | 亚洲 / 中国 / 北京市 / 北京市 / 东城区 | WebGL | `scenes/asia/china/beijing/beijing/hall-of-prayer/index.html` | FUNES.WORLD（CC BY-NC 4.0） | CC-BY-NC-4.0 |
+| 华山 | `huashan` | 亚洲 / 中国 / 陕西省 / 渭南市 / 华阴市 | 3DGS | `scenes/asia/china/shaanxi/weinan/huashan/index.html` | SuperSplat 社区（作者未标注） | 未声明 |
 
-> 九个接入场景均为风格化数字孪生/演绎，并非对真实景点或原作的精确复原。清明上河图·武汉与千里江山图为程序生成的长卷，当前保留自动播放、镜头展卷与工序回看；不提供 WebM 录制/导出入口。苏州博物馆·片石假山、莫高窟·藻井星河、清明上河·汴河与华为武汉研究所由场景提供者 chaoer 提供；清明上河·汴京为经授权收录的第三方作品。
+> 十三个接入场景中，程序化场景为风格化数字孪生/演绎，3DGS 与摄影测量网格为真实扫描数据，均非精确复原。清明上河图·武汉与千里江山图为程序生成的长卷，当前保留自动播放、镜头展卷与工序回看；不提供 WebM 录制/导出入口。苏州博物馆·片石假山、莫高窟·藻井星河、清明上河·汴河与华为武汉研究所由场景提供者 chaoer 提供；清明上河·汴京为经授权收录的第三方作品；小西天悬塑、应县木塔、天坛祈年殿数据来自 FUNES.WORLD，华山场景来自 SuperSplat 社区。
 >
 > 如原作者认为本仓库的收录或展示方式存在侵权，请联系删除，我们会及时处理。
 
@@ -113,7 +117,9 @@ SkyRoam/
 - 苏州博物馆·片石假山、莫高窟·藻井星河：由场景提供者 chaoer 提供（CC-BY-4.0）；原页经 jsDelivr 引入的 three.js 0.160.0（MIT）已本地化到 `scenes/_shared/vendor/three-0.160/`，运行时无外部请求。
 - 清明上河·汴京：取自 [SilentFleetKK/qingming-bianjing](https://github.com/SilentFleetKK/qingming-bianjing) 的 `opus-5.5/qingming-bianjing.html`（作者未声明许可证，经项目方授权收录）；three.js 0.160.0 与字体随页面本地 vendor，运行时无外部请求；已移除页面内的分享卡片、canonical 外链、站外社交元信息与截图保存按钮。
 - 清明上河·汴河：本场景仅为一页手卷式入口，点「穿越」在新标签页打开 [xianxie6/qingming-riverside](https://xianxie6.github.io/qingming-riverside/) 的公开演示；未复制、修改或再分发其任何代码与素材，页面与文案为本项目原创（CC-BY-4.0）。该仓库 LICENSE 明确暂未授予复制、修改、再分发许可，本场景不作商业用途；如原作者有异议将立即移除。后续持续跟踪该仓库的许可证变化，若获得授权可再评估更深度的接入方式。
-- 3DGS 实景：契约已支持（`type: "3dgs"`），首版不内置 splat 渲染器；接入方在场景文件夹内自带承载页与渲染库，或外链资源（见 `docs/SCENE_GUIDE.md`）。
+- **3DGS 与摄影测量网格**：小西天悬塑来自 [FUNES.WORLD 3DGS Cultural Heritage Collection](https://huggingface.co/datasets/FUNESWORLD/3dgs-cultural-heritage)（`.sog`，约 84MB，托管于 Hugging Face）；应县木塔与天坛祈年殿来自 FUNES.WORLD 实体页的 OBJ/USDZ 下载，构建期离线转为 GLB（meshopt + WebP），仓库只保留压缩后的 GLB 与海报；三者许可均为 CC BY-NC 4.0（仅限非商业使用），详见各场景 `meta.json` 的 `license` 字段。
+- **华山**：以 iframe 嵌入 [SuperSplat](https://superspl.at/scene/a4826a74) 社区分享的官方查看器，未复制或再分发点云数据；页面作者未标注，场景标记为 `preview`，若原作者有异议将立即移除。
+- **3DGS 查看器**：`@playcanvas/supersplat-viewer`（MIT）与 three.js 的 `GLTFLoader` / `OrbitControls` / `MeshoptDecoder` 已本地 vendor 到 `public/scenes/_shared/vendor/`，运行时只从外链拉取点云数据。Hugging Face 单连接限速明显时，查看器会用 4–6 路 Range 分块并发下载并回退单连接；`hf-mirror.com` 没有浏览器 CORS，仅用于命令行 / 构建期下载。
 - 视频 / 交互网页：同样以 `index.html` 承载，契约见接入指南。
 - 全球地理底图：Natural Earth 110m `land` 与 `admin_0_countries`，公共领域（Public Domain），用于大陆几何、世界其他国界与国家级遮罩。
 - 中国行政区划：阿里云 DataV 省级行政区边界（含台湾省与南海诸岛），构建期下载并离线打包；中国国界与省界均使用该数据，避免 Natural Earth 与我国标准地图冲突。
@@ -164,17 +170,18 @@ SkyRoam/
 - [x] POI 层级聚合、缩略图标记、黑洞环选择器
 - [x] 中文 / 英文 / 拼音 / 首字母与区域检索
 - [x] 省级矢量散雾、金色省界、开场穿雾运镜
-- [x] 西湖、黄鹤楼、华为武汉研究所等 9 个场景接入；单 iframe 门户、ready/progress 协议、返回按钮
+- [x] 西湖、黄鹤楼、华为武汉研究所等 13 个场景接入；单 iframe 门户、ready/progress 协议、返回按钮
 - [x] visited 持久化、深链、WebGL 降级、404 探测
-- [x] 验收：48 项单测、9 场景校验、构建、子路径构建、门户端到端
+- [x] 验收：单测、13 场景校验、构建、子路径构建、门户端到端
 - [ ] 帧率与低端移动设备性能基线
 - [ ] 真机 iOS Safari 发布前复核（本环境无 iOS/Safari，按决定跳过）
 - [x] 点位层同城 20km 地理聚类 + 屏幕包围盒合并：黄鹤楼与清明上河图·武汉（约 1.1km）合并为黑洞环；华为武汉研究所（约 22km）在缩小时仍与缩略卡重叠，先并入同一簇（3 张卡片），屏幕间隔足够时才单独显示；开封汴京与汴河（约 0.7km）合并；验证时所有标记视觉矩形无重叠
-- [ ] 3DGS / 视频查看器模板（路线图）
+- [x] 3DGS 查看器模板（SuperSplat Viewer + 本地 vendor、海报过渡、初始机位、错误态）与 4 个场景接入
+- [ ] 视频播放器模板
 
 ## 已知限制
 
-- 3DGS 在线渲染器与视频播放器模板尚未内置（契约与目录规范已就绪）。
+- 视频播放器模板尚未内置；3DGS 场景的点云数据托管在 Hugging Face，华山为 SuperSplat 外链嵌入，离线不可用。
 - 行政区索引的深度取决于场景元数据：目前省/市节点来自已收录场景；无景点的国家可被搜索到并提示「尚未探索」。
 - 接入场景由第三方提供，视觉与交互以其自身实现为准，并非精确复原；地貌配色与起伏为风格化演绎。
 - **地图仅作旅行示意**：中国国界与省级边界采用 DataV 数据（含台湾省与南海诸岛），世界其他国界来自 Natural Earth；不作为标准地图、导航或出版用途。

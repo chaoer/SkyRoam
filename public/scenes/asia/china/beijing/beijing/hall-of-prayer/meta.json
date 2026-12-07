@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "hall-of-prayer",
+  "name": {
+    "zh": "天坛祈年殿",
+    "en": "The Hall of Prayer for Good Harvests",
+    "pinyin": ["qiniandian", "tiantanqiniandian"],
+    "initials": ["qnd", "ttqnd"]
+  },
+  "aliases": ["祈年殿", "天坛", "北京天坛"],
+  "type": "webgl",
+  "coords": { "lat": 39.883621, "lon": 116.4129785 },
+  "admin": {
+    "continent": "asia",
+    "countryISO": "CN",
+    "province": "北京市",
+    "city": "北京市",
+    "county": "东城区"
+  },
+  "adminNames": {
+    "zh": ["亚洲", "中国", "北京市", "北京市", "东城区"],
+    "en": ["Asia", "China", "Beijing", "Beijing", "Dongcheng"]
+  },
+  "entry": "index.html",
+  "embed": null,
+  "thumbnail": "thumb.jpg",
+  "desc": {
+    "zh": "明清两代皇家祭天祈谷的祈年殿，摄影测量网格保留了三重蓝瓦檐与鎏金宝顶。"
+  },
+  "tags": ["摄影测量", "天坛", "明清建筑", "古建"],
+  "license": {
+    "code": "CC-BY-NC-4.0",
+    "attribution": "FUNES.WORLD",
+    "sourceUrl": "https://funes.world/entities/the-hall-of-prayer-for-good-harvests/models/zyyzub5aw52h63a4ctvwglwn"
+  },
+  "credits": [{ "role": "data", "name": "FUNES.WORLD" }],
+  "generator": { "kind": "hand" },
+  "assets": { "format": "glb", "bytes": 1615268, "baseUrl": null },
+  "status": "live"
+}

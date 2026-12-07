@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "shijia-pagoda",
+  "name": {
+    "zh": "应县木塔",
+    "en": "Shijia Pagoda of Fogong Monastery",
+    "pinyin": ["yingxianmuta", "shijiafogongsi"],
+    "initials": ["yxmt", "sjt"]
+  },
+  "aliases": ["佛宫寺释迦塔", "释迦塔", "应县佛宫寺释迦塔"],
+  "type": "webgl",
+  "coords": { "lat": 39.5665631, "lon": 113.1892487 },
+  "admin": {
+    "continent": "asia",
+    "countryISO": "CN",
+    "province": "山西省",
+    "city": "朔州市",
+    "county": "应县"
+  },
+  "adminNames": {
+    "zh": ["亚洲", "中国", "山西省", "朔州市", "应县"],
+    "en": ["Asia", "China", "Shanxi", "Shuozhou", "Yingxian"]
+  },
+  "entry": "index.html",
+  "embed": null,
+  "thumbnail": "thumb.jpg",
+  "desc": {
+    "zh": "辽代木结构楼阁式塔的摄影测量网格，可环绕观察塔身、斗拱与副阶。"
+  },
+  "tags": ["摄影测量", "辽代", "木塔", "古建"],
+  "license": {
+    "code": "CC-BY-NC-4.0",
+    "attribution": "FUNES.WORLD",
+    "sourceUrl": "https://funes.world/entities/shijia-pagoda-of-fogong-monastery/models/mr8kb766hlhwwhgvs5gwuqmn"
+  },
+  "credits": [{ "role": "data", "name": "FUNES.WORLD" }],
+  "generator": { "kind": "hand" },
+  "assets": { "format": "glb", "bytes": 2031040, "baseUrl": null },
+  "status": "live"
+}

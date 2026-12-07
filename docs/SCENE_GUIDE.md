@@ -181,23 +181,70 @@ window.addEventListener('keydown', (e) => {
 - 建议首帧 < 1.5s、移动端 ≥ 30fps；避免每帧新建材质/几何。
 - 主站已限制 DPR ≤ 2；场景侧也请自行限制。
 
-### 4.2 `3dgs`：高斯泼溅实景（契约支持，首版不内置渲染器）
+### 4.2 `3dgs`：高斯泼溅实景
+
+仓库已内置共享 3DGS 查看器模板：`public/scenes/_shared/splat/splat-viewer.js` + 本地自托管的 SuperSplat Viewer（MIT，`_shared/vendor/supersplat/`），支持 `.sog` / `.ply` / `.splat` / `.spz`。
 
 目录示例：
 
 ```
 my-3dgs-scene/
 ├─ meta.json                 # "type": "3dgs"
-├─ index.html                # 承载页：加载 .ply/.splat 并渲染
-├─ scene.ply                 # 或 .splat / .ksplat（建议 < 20MB 入库）
-├─ cameras.json              # 可选：初始相机与漫游轨迹
-└─ thumb.svg
+├─ index.html                # 承载页：调用 mountSplat
+├─ poster.jpg                # 加载过渡海报（初始机位渲染）
+├─ scene.sog                 # ≤20MB 可入库；否则外链
+└─ thumb.jpg                 # 16:10 缩略图
 ```
 
-- 承载页自行引入 splat 渲染库（本地 vendor 或 importmap），负责加载、渲染、响应窗口尺寸。
-- 大文件（>20MB）请放到对象存储，在 `meta.json` 中设置 `assets.baseUrl`，页面用完整 URL 加载；仓库只保留元数据与页面。
-- 必须处理 `ready` / `exit`；加载失败时给出可读提示，宿主会在超时后显示错误态。
-- 主站不会尝试解析 `.ply`；一切渲染逻辑归场景页面。
+`index.html` 最小写法：
+
+```html
+<script type="module">
+  import { mountSplat } from '../../../../../_shared/splat/splat-viewer.js';
+  mountSplat({
+    id: 'my-3dgs-scene',
+    contentUrl: 'https://…/scene.sog',
+    posterUrl: './poster.jpg',
+    title: '我的景点',
+    subtitle: '省 · 市 · 区县',
+    attribution: '3DGS 数据：… · CC BY-NC 4.0',
+    sizeLabel: '80.2 MB',
+    camera: { position: [0, 2, 16], target: [0, 0, 0], fov: 60 },
+  });
+</script>
+```
+
+- `contentUrl` 可以是本地相对路径或外链；>20MB 请放到对象存储 / Hugging Face，并在 `meta.json` 的 `assets.baseUrl` 写明来源。
+- 外链数据默认做 4–6 路 Range 并发下载（Hugging Face 单连接限速明显），失败自动回退单连接；可用 `parallel: false` 关闭。
+- `hf-mirror.com` 仅适合命令行 / 构建期下载：浏览器端没有 CORS，不能直接作为 `contentUrl`；生产环境建议把 `.sog` 放到支持 CORS + Range 的对象存储。
+- `camera` 强烈建议填写：部分扫描数据含离群高斯，自动取景可能过远；初始机位请与海报同一位姿。
+- 模板已处理 `progress` / `ready` / `exit`、海报淡入、错误态与重置视角，场景页无需重复实现。
+- 加载失败时模板给出可读提示和重试；宿主 15s 计时只覆盖 iframe load，不覆盖点云下载。
+
+### 4.2.1 `webgl` 网格模型（GLB）
+
+摄影测量 / OBJ 模型请离线转为 GLB（meshopt + WebP），再用共享模型查看器：
+
+```html
+<script type="importmap">
+  { "imports": { "three": "../../../../../_shared/vendor/three.module.js" } }
+</script>
+<script type="module">
+  import { mountModel } from '../../../../../_shared/model/model-viewer.js';
+  mountModel({
+    id: 'my-model',
+    url: './model.glb',
+    posterUrl: './poster.jpg',
+    title: '我的模型',
+    subtitle: '省 · 市 · 区县',
+    attribution: '实景网格：… · CC BY-NC 4.0',
+  });
+</script>
+```
+
+- 不要在浏览器运行时直接解析 OBJ/USDZ：OBJ 文本大、无 PBR；USDZ 主要面向 iOS AR Quick Look，不作为网页渲染格式。
+- GLB 建议使用 `meshopt` 压缩 + 2048 WebP 纹理；单场景建议 <10MB。
+- 查看器自动按包围盒取景，支持拖拽环绕、滚轮 / 双指缩放、自动旋转与重置。
 
 ### 4.3 `video`：影像 / 动画
 
