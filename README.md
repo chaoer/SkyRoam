@@ -6,6 +6,14 @@ SkyRoam 是一个**纯前端、无后端**的云游站点：主站是一颗低�
 
 ![type](https://img.shields.io/badge/前端-纯静态-5fd0c7) ![three](https://img.shields.io/badge/three.js-0.187-0b1b2b) [![在线访问](https://img.shields.io/badge/在线访问-chaoer.github.io%2FSkyRoam-5fd0c7)](https://chaoer.github.io/SkyRoam/)
 
+## 先看一段
+
+[**视频 · 云端畅游黄鹤楼**（约 71s，1080p）](docs/media/skyroam-preview-yellow-crane.mp4)
+
+首页 → 滚轮放大 → 三景点并列 → 黄鹤楼飞览 → 返回散雾点亮，再接敦煌、西湖、清明上河图。
+
+> 宣传片由本地 dev 服务录制，旁白与配乐为合成音轨。
+
 ## 快速开始
 
 要求 Node.js ≥ 20。
