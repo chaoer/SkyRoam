@@ -8,11 +8,13 @@ SkyRoam 是一个**纯前端、无后端**的云游站点：主站是一颗低�
 
 ## 先看一段
 
-[**视频 · 云端畅游黄鹤楼**（约 71s，1080p）](docs/media/skyroam-preview-yellow-crane.mp4)
+![SkyRoam 云游 · 在云端，畅游黄鹤楼](docs/media/skyroam-preview.gif)
+
+▶ [观看完整宣传片（71s，1080p）](docs/media/skyroam-preview-yellow-crane.mp4)
 
 首页 → 滚轮放大 → 三景点并列 → 黄鹤楼飞览 → 返回散雾点亮，再接敦煌、西湖、清明上河图。
 
-> 宣传片由本地 dev 服务录制，旁白与配乐为合成音轨。
+> 上图为自动播放的片段预览（GitHub 不支持在 README 内联播放 mp4）；完整版点上方链接，在仓库文件页里播放。宣传片由本地 dev 服务录制，旁白与配乐为合成音轨。
 
 ## 快速开始
 
