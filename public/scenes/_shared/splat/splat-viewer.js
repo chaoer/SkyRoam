@@ -1,9 +1,11 @@
 /**
  * SkyRoam 3DGS 场景共享查看器。
- * 基于自托管的 SuperSplat Viewer（MIT），加载 .sog / .ply / .spz 等高斯泼溅数据。
- * 负责：加载进度、海报过渡、错误态、重置视角、与宿主 ready/progress/exit 协议。
+ * 双后端：
+ *  - Spark（默认，three.js）：.spz / .ply / .splat / .ksplat / .sog，支持 paged 流式；
+ *  - SuperSplat（回退）：.sog / .ply / .splat / .spz / .lcc2。
+ * 只负责加载进度、海报过渡、错误态、重置视角与宿主 ready/progress/exit 协议；
+ * 渲染引擎按需动态加载，只下载当前实际使用的那一个。
  */
-import { createViewer } from '../vendor/supersplat/index.js';
 
 const STYLE_ID = 'sr-splat-style';
 
@@ -60,7 +62,7 @@ function installStyle() {
   document.head.appendChild(style);
 }
 
-function installViewerCss() {
+function installSuperSplatCss() {
   if (document.getElementById('sr-splat-vendor-css')) return Promise.resolve();
   return new Promise((resolve) => {
     const link = document.createElement('link');
@@ -79,16 +81,59 @@ function formatMB(bytes) {
 const MIN_PARALLEL_BYTES = 16 * 1024 * 1024;
 const RANGE_CHUNK = 4 * 1024 * 1024;
 
+const SPARK_EXTENSIONS = new Set(['spz', 'ply', 'splat', 'ksplat', 'sog']);
+const SUPERSPLAT_EXTENSIONS = new Set(['sog', 'ply', 'splat', 'spz', 'lcc2']);
+
 function isHttpUrl(url) {
   return /^https?:\/\//i.test(url);
 }
 
 function filenameFromUrl(url) {
   try {
-    return decodeURIComponent(new URL(url).pathname.split('/').pop() || 'scene.sog');
+    return decodeURIComponent(new URL(url, location.href).pathname.split('/').pop() || 'scene.sog');
   } catch {
     return 'scene.sog';
   }
+}
+
+function extensionOf(url, filename) {
+  let name = filename;
+  if (!name && url) {
+    try {
+      name = new URL(url, location.href).pathname;
+    } catch {
+      name = url;
+    }
+  }
+  if (!name) return '';
+  const base = String(name).split('?')[0].split('#')[0].split('/').pop() || '';
+  if (base.endsWith('.compressed.ply')) return 'ply';
+  const dot = base.lastIndexOf('.');
+  return dot >= 0 ? base.slice(dot + 1).toLowerCase() : '';
+}
+
+function engineOrder(engine, ext) {
+  const sparkOk = !ext || SPARK_EXTENSIONS.has(ext);
+  const ssOk = !ext || SUPERSPLAT_EXTENSIONS.has(ext);
+  const order = [];
+  if (engine === 'spark') {
+    if (sparkOk) order.push('spark');
+    if (ssOk) order.push('supersplat');
+  } else if (engine === 'supersplat') {
+    if (ssOk) order.push('supersplat');
+    if (sparkOk) order.push('spark');
+  } else {
+    // auto：SOG 用 SuperSplat（原生解码器，实测更快）；其余 Spark 原生格式默认 Spark。
+    if (ext === 'sog') {
+      if (ssOk) order.push('supersplat');
+      if (sparkOk) order.push('spark');
+    } else {
+      if (sparkOk) order.push('spark');
+      if (ssOk) order.push('supersplat');
+    }
+    if (!order.length) order.push('spark', 'supersplat');
+  }
+  return order;
 }
 
 async function fetchRange(url, start, end, signal) {
@@ -132,7 +177,7 @@ async function downloadByRanges(url, { signal, concurrency, onProgress }) {
   const match = /\/(\d+)$/.exec(probe.headers.get('Content-Range') || '');
   const total = match ? Number(match[1]) : 0;
   if (!total) throw new Error('missing content total');
-  await probe.arrayBuffer(); // 释放探测响应
+  await probe.arrayBuffer();
   if (total < MIN_PARALLEL_BYTES) return null;
 
   const ranges = [];
@@ -166,6 +211,216 @@ async function downloadByRanges(url, { signal, concurrency, onProgress }) {
   };
 }
 
+/** Spark 后端：three.js + SparkRenderer + SplatMesh。 */
+async function createSparkBackend({ payload, camera, paged, stallTimeout = 60000, onProgress, onLoaded }) {
+  const THREE = await import('three');
+  const { SparkRenderer, SplatMesh } = await import('../vendor/spark/spark.module.min.js');
+  const { OrbitControls } = await import('../vendor/controls/OrbitControls.js');
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.NoToneMapping;
+  renderer.setClearColor(0x05070c, 1);
+  document.body.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x05070c);
+  const cam = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.01, 1e6);
+  scene.add(new SparkRenderer({ renderer }));
+
+  let finished = false;
+  let stallTimer = 0;
+  let rejectStall;
+  const stall = new Promise((_, reject) => {
+    rejectStall = reject;
+  });
+  const bump = () => {
+    clearTimeout(stallTimer);
+    stallTimer = setTimeout(() => {
+      if (!finished) rejectStall(new Error(`Spark ${Math.round(stallTimeout / 1000)}s 无进展`));
+    }, stallTimeout);
+  };
+
+  const meshOptions = {
+    paged: paged ?? false,
+    onProgress: (event) => {
+      bump();
+      const total = event?.total || 0;
+      const loaded = event?.loaded || 0;
+      onProgress?.({ percent: total > 0 ? (loaded / total) * 100 : null, loaded, total });
+    },
+  };
+  if (payload.blob) {
+    meshOptions.fileBytes = await payload.blob.arrayBuffer();
+    meshOptions.fileName = payload.filename;
+  } else {
+    meshOptions.url = payload.url;
+  }
+
+  let mesh = null;
+  try {
+    mesh = new SplatMesh(meshOptions);
+    scene.add(mesh);
+    bump();
+    await Promise.race([mesh.initialized, stall]);
+  } catch (err) {
+    try {
+      mesh?.dispose?.();
+    } catch {
+      /* 忽略 */
+    }
+    renderer.dispose();
+    renderer.domElement.remove();
+    throw err;
+  } finally {
+    finished = true;
+    clearTimeout(stallTimer);
+  }
+
+  const box = mesh.getBoundingBox(true);
+  const size = box.getSize(new THREE.Vector3());
+  const center = box.getCenter(new THREE.Vector3());
+  const validBox =
+    Number.isFinite(box.min.x) && Number.isFinite(box.max.x) && size.x + size.y + size.z > 0;
+  if (!validBox) {
+    size.set(10, 10, 10);
+    center.set(0, 0, 0);
+  }
+  const radius = Math.max(size.x, size.y, size.z) || 1;
+  const vfov = THREE.MathUtils.degToRad(cam.fov);
+  const homePos = new THREE.Vector3();
+  const homeTarget = new THREE.Vector3();
+
+  if (camera?.position && camera?.target) {
+    homePos.set(...camera.position);
+    homeTarget.set(...camera.target);
+    if (camera.fov) cam.fov = camera.fov;
+  } else {
+    const fitH = size.y / (2 * Math.tan(vfov / 2));
+    const fitW = Math.max(size.x, size.z) / (2 * Math.tan(vfov / 2) * cam.aspect);
+    const dist = Math.max(fitH, fitW) * 1.4;
+    const dir = new THREE.Vector3(0.52, 0.34, 0.78).normalize();
+    homeTarget.copy(center);
+    homePos.copy(center).addScaledVector(dir, dist);
+  }
+
+  cam.position.copy(homePos);
+  cam.lookAt(homeTarget);
+  cam.near = Math.max(radius / 400, 0.01);
+  cam.far = radius * 200;
+  cam.updateProjectionMatrix();
+
+  const controls = new OrbitControls(cam, renderer.domElement);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.08;
+  controls.target.copy(homeTarget);
+  controls.minDistance = Math.max(radius * 0.01, 0.01);
+  controls.maxDistance = radius * 50;
+  controls.maxPolarAngle = Math.PI * 0.95;
+  controls.update();
+
+  let firstFrame = false;
+  renderer.setAnimationLoop(() => {
+    controls.update();
+    renderer.render(scene, cam);
+    if (!firstFrame) {
+      firstFrame = true;
+      requestAnimationFrame(() => onLoaded?.());
+    }
+  });
+
+  const onResize = () => {
+    cam.aspect = window.innerWidth / window.innerHeight;
+    cam.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  };
+  window.addEventListener('resize', onResize);
+
+  return {
+    engine: 'spark',
+    resetCamera: () => {
+      cam.position.copy(homePos);
+      controls.target.copy(homeTarget);
+      cam.updateProjectionMatrix();
+      controls.update();
+    },
+    destroy: () => {
+      window.removeEventListener('resize', onResize);
+      renderer.setAnimationLoop(null);
+      try {
+        controls.dispose();
+      } catch {
+        /* 忽略 */
+      }
+      try {
+        mesh?.dispose?.();
+      } catch {
+        /* 忽略 */
+      }
+      renderer.dispose();
+      renderer.domElement.remove();
+    },
+  };
+}
+
+/** SuperSplat 后端：自托管 SuperSplat Viewer。 */
+async function createSuperSplatBackend({ payload, settings, onProgress, onLoaded }) {
+  await installSuperSplatCss();
+  const { createViewer } = await import('../vendor/supersplat/index.js');
+
+  let objectUrl = null;
+  let contentUrl = payload.url;
+  if (payload.blob) {
+    objectUrl = URL.createObjectURL(payload.blob);
+    contentUrl = objectUrl;
+  }
+
+  let viewer;
+  try {
+    viewer = await createViewer({
+      container: document.body,
+      contentUrl,
+      contentFilename: payload.filename,
+      posterUrl: payload.posterUrl,
+      settings,
+      ui: false,
+      lang: 'zh-CN',
+    });
+  } catch (err) {
+    if (objectUrl) URL.revokeObjectURL(objectUrl);
+    throw err;
+  }
+
+  viewer.events.on('progress:changed', (p) => {
+    if (typeof p === 'number' && Number.isFinite(p)) onProgress?.({ percent: p });
+  });
+  viewer.events.on('loaded:changed', (loaded) => {
+    if (loaded) onLoaded?.();
+  });
+  if (viewer.state.loaded) onLoaded?.();
+
+  return {
+    engine: 'supersplat',
+    resetCamera: () => {
+      try {
+        viewer.resetCamera();
+      } catch {
+        /* 未加载完成时忽略 */
+      }
+    },
+    destroy: () => {
+      try {
+        viewer.destroy();
+      } catch {
+        /* 忽略 */
+      }
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+    },
+  };
+}
+
 export async function mountSplat(options) {
   const {
     id,
@@ -178,9 +433,16 @@ export async function mountSplat(options) {
     settings,
     camera,
     parallel = true,
+    paged = false,
+    stallTimeout = 60000,
+    engine: engineOption,
   } = options;
 
   installStyle();
+
+  const query = new URLSearchParams(location.search);
+  const engineName = String(query.get('engine') || engineOption || 'auto').toLowerCase();
+  const engine = ['auto', 'spark', 'supersplat'].includes(engineName) ? engineName : 'auto';
 
   const overlay = document.createElement('div');
   overlay.className = 'sr-splat-overlay is-indeterminate';
@@ -229,16 +491,16 @@ export async function mountSplat(options) {
     window.parent.postMessage(label ? { skyroam: type, id, label } : { skyroam: type, id }, '*');
   };
 
-  let viewer = null;
+  let backend = null;
   let lastProgressAt = 0;
   let readySent = false;
   let progress = 0;
-  let objectUrl = null;
   let downloadAbort = null;
 
   const markReady = () => {
     if (readySent) return;
     readySent = true;
+    error.classList.remove('is-on');
     overlay.classList.add('is-done');
     reset.classList.add('is-on');
     requestAnimationFrame(() => requestAnimationFrame(() => {
@@ -258,23 +520,23 @@ export async function mountSplat(options) {
 
   const slowTimer = setTimeout(() => {
     if (progress <= 0 && !readySent) {
-      status.textContent = `网络较慢，正在从 Hugging Face 拉取点云${sizeLabel ? `（约 ${sizeLabel}）` : ''}…`;
+      status.textContent = `网络较慢，正在拉取点云${sizeLabel ? `（约 ${sizeLabel}）` : ''}…`;
     }
   }, 20000);
 
   let failTimer = 0;
 
-  const updateProgress = (p) => {
+  const updateProgress = (p, label) => {
     progress = Math.max(progress, Math.min(100, p));
     overlay.classList.remove('is-indeterminate');
     bar.style.width = `${progress.toFixed(1)}%`;
     const now = performance.now();
     if (now - lastProgressAt > 320) {
       lastProgressAt = now;
-      status.textContent = progress >= 99.5
+      status.textContent = label ?? (progress >= 99.5
         ? '点云就位，正在排布高斯…'
-        : `正在下载高斯点云 · ${progress.toFixed(0)}%${sizeLabel ? `（约 ${sizeLabel}）` : ''}`;
-      post('progress', `正在下载高斯点云 ${progress.toFixed(0)}%`);
+        : `正在加载高斯点云 · ${progress.toFixed(0)}%${sizeLabel ? `（约 ${sizeLabel}）` : ''}`);
+      post('progress', `正在加载高斯点云 ${Math.round(progress)}%`);
     }
   };
 
@@ -297,19 +559,17 @@ export async function mountSplat(options) {
       startMode: 'default',
     };
 
-    status.textContent = `正在连接点云${sizeLabel ? `（约 ${sizeLabel}）` : ''}…`;
-    post('progress', '正在连接高斯点云');
+    if (camera) baseSettings.cameras = [{ initial: camera }];
 
-    if (camera) {
-      baseSettings.cameras = [{ initial: camera }];
-    }
+    let payload = {
+      url: contentUrl,
+      filename: filenameFromUrl(contentUrl),
+      blob: null,
+      posterUrl,
+    };
 
-    await installViewerCss();
-
-    // HF 单连接被限速；支持 Range 时用分块并发下载，拼成 Blob 交给查看器。
-    let finalUrl = contentUrl;
-    let contentFilename;
-    if (parallel && isHttpUrl(contentUrl)) {
+    // 流式（paged）场景交给 Spark 自己按块拉取，不做整包分块下载。
+    if (parallel && !paged && isHttpUrl(contentUrl)) {
       downloadAbort = new AbortController();
       status.textContent = `正在分块下载点云${sizeLabel ? `（约 ${sizeLabel}）` : ''}…`;
       post('progress', '正在分块下载高斯点云');
@@ -331,9 +591,7 @@ export async function mountSplat(options) {
           },
         });
         if (result) {
-          objectUrl = URL.createObjectURL(result.blob);
-          finalUrl = objectUrl;
-          contentFilename = result.filename;
+          payload = { url: null, filename: result.filename, blob: result.blob, posterUrl };
           status.textContent = '点云已下载，正在排布高斯…';
           post('progress', '点云已下载，正在排布高斯');
         }
@@ -345,69 +603,83 @@ export async function mountSplat(options) {
       }
     }
 
-    failTimer = window.setTimeout(() => {
-      if (!readySent) showError(`点云加载超时${sizeLabel ? `（约 ${sizeLabel}）` : ''}，请检查网络后重试。`);
-    }, 180000);
+    const ext = extensionOf(payload.url || contentUrl, payload.filename);
+    const order = engineOrder(engine, ext);
+    let attempt = 0;
 
-    viewer = await createViewer({
-      container: document.body,
-      contentUrl: finalUrl,
-      contentFilename,
-      posterUrl,
-      settings: baseSettings,
-      ui: false,
-      lang: 'zh-CN',
-    });
-    // 调试句柄：场景在独立 iframe 中，不会污染主站；便于在控制台检查加载状态。
-    window.__srViewer = viewer;
+    const resetFailTimer = () => {
+      clearTimeout(failTimer);
+      failTimer = window.setTimeout(() => {
+        if (!readySent) showError(`点云加载超时${sizeLabel ? `（约 ${sizeLabel}）` : ''}，请检查网络后重试。`);
+      }, 240000);
+    };
 
-    viewer.events.on('progress:changed', (p) => {
-      if (objectUrl) {
-        // 分块下载已完成，Blob 解析阶段的进度统一显示为排布中。
-        overlay.classList.remove('is-indeterminate');
-        bar.style.width = '100%';
-        status.textContent = '点云就位，正在排布高斯…';
+    const handleProgress = ({ percent, loaded = 0, total = 0 }) => {
+      resetFailTimer();
+      if (typeof percent === 'number' && Number.isFinite(percent)) {
+        updateProgress(
+          percent,
+          payload.blob ? '点云已下载，正在解析并排布高斯…' : undefined,
+        );
+      } else if (total > 0) {
+        updateProgress((loaded / total) * 100);
+      }
+    };
+
+    const startBackend = async () => {
+      if (attempt >= order.length) {
+        showError(`3DGS 加载失败${sizeLabel ? `（约 ${sizeLabel}）` : ''}，请检查网络后重试。`);
         return;
       }
-      if (typeof p === 'number' && Number.isFinite(p)) updateProgress(p);
-    });
-    viewer.events.on('loaded:changed', (loaded) => {
-      if (loaded) {
-        clearTimeout(slowTimer);
-        clearTimeout(failTimer);
+      const name = order[attempt++];
+      status.textContent = name === 'spark' ? '正在启动 Spark 渲染器…' : '正在启动 SuperSplat 渲染器…';
+      post('progress', name === 'spark' ? '正在启动 Spark 渲染器' : '正在启动 SuperSplat 渲染器');
+      try {
+        backend = name === 'spark'
+          ? await createSparkBackend({ payload, camera, paged, stallTimeout, onProgress: handleProgress, onLoaded: markReady })
+          : await createSuperSplatBackend({ payload, settings: baseSettings, onProgress: handleProgress, onLoaded: markReady });
+        window.__srBackend = backend;
+        window.__srEngine = name;
+        console.info(`[skyroam] 3DGS 引擎：${name}`);
+      } catch (err) {
+        console.warn(`[skyroam] ${name} 加载失败，尝试备用引擎`, err?.message ?? String(err));
         try {
-          if (!camera) viewer.frameScene();
+          backend?.destroy?.();
         } catch {
-          /* 极少数情况下首帧后仍不可取景，交给用户手动操作 */
+          /* 忽略 */
         }
-        markReady();
+        backend = null;
+        if (attempt < order.length) {
+          progress = 0;
+          bar.style.width = '0%';
+          overlay.classList.remove('is-done');
+          overlay.classList.remove('is-indeterminate');
+          status.textContent = `${name === 'spark' ? 'Spark' : 'SuperSplat'} 加载失败，正在切换备用引擎…`;
+          post('progress', '正在切换备用引擎');
+          await startBackend();
+        } else {
+          showError(`3DGS 加载失败：${err?.message ?? err}`);
+        }
       }
-    });
+    };
 
-    if (viewer.state.loaded) {
-      clearTimeout(slowTimer);
-      clearTimeout(failTimer);
-      try {
-        if (!camera) viewer.frameScene();
-      } catch {
-        /* 忽略 */
-      }
-      markReady();
-    }
+    resetFailTimer();
 
-    reset.addEventListener('click', () => {
-      try {
-        viewer?.resetCamera();
-      } catch {
-        /* 未加载完成时忽略 */
-      }
-    });
+    await startBackend();
   } catch (err) {
     clearTimeout(slowTimer);
     clearTimeout(failTimer);
     console.error('[skyroam] 3DGS viewer 初始化失败', err);
     showError(`3DGS 渲染器初始化失败：${err?.message ?? err}`);
   }
+
+  reset.addEventListener('click', () => {
+    try {
+      backend?.resetCamera?.();
+    } catch {
+      /* 未加载完成时忽略 */
+    }
+  });
 
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') post('exit');
@@ -419,9 +691,8 @@ export async function mountSplat(options) {
     } catch {
       /* 忽略 */
     }
-    if (objectUrl) URL.revokeObjectURL(objectUrl);
     try {
-      viewer?.destroy();
+      backend?.destroy?.();
     } catch {
       /* 销毁失败无需处理 */
     }

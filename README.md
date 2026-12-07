@@ -119,7 +119,7 @@ SkyRoam/
 - 清明上河·汴河：本场景仅为一页手卷式入口，点「穿越」在新标签页打开 [xianxie6/qingming-riverside](https://xianxie6.github.io/qingming-riverside/) 的公开演示；未复制、修改或再分发其任何代码与素材，页面与文案为本项目原创（CC-BY-4.0）。该仓库 LICENSE 明确暂未授予复制、修改、再分发许可，本场景不作商业用途；如原作者有异议将立即移除。后续持续跟踪该仓库的许可证变化，若获得授权可再评估更深度的接入方式。
 - **3DGS 与摄影测量网格**：小西天悬塑来自 [FUNES.WORLD 3DGS Cultural Heritage Collection](https://huggingface.co/datasets/FUNESWORLD/3dgs-cultural-heritage)（`.sog`，约 84MB，托管于 Hugging Face）；应县木塔与天坛祈年殿来自 FUNES.WORLD 实体页的 OBJ/USDZ 下载，构建期离线转为 GLB（meshopt + WebP），仓库只保留压缩后的 GLB 与海报；三者许可均为 CC BY-NC 4.0（仅限非商业使用），详见各场景 `meta.json` 的 `license` 字段。
 - **华山**：以 iframe 嵌入 [SuperSplat](https://superspl.at/scene/a4826a74) 社区分享的官方查看器，未复制或再分发点云数据；页面作者未标注，场景标记为 `preview`，若原作者有异议将立即移除。
-- **3DGS 查看器**：`@playcanvas/supersplat-viewer`（MIT）与 three.js 的 `GLTFLoader` / `OrbitControls` / `MeshoptDecoder` 已本地 vendor 到 `public/scenes/_shared/vendor/`，运行时只从外链拉取点云数据。Hugging Face 单连接限速明显时，查看器会用 4–6 路 Range 分块并发下载并回退单连接；`hf-mirror.com` 没有浏览器 CORS，仅用于命令行 / 构建期下载。
+- **3DGS 查看器**：双后端。Spark（`@sparkjsdev/spark`，MIT）默认用于 `.spz` / `.ply` / `.splat` / `.ksplat`，支持 `paged` 流式；SuperSplat Viewer（MIT）作为 `.sog` 的原生解码器与回退。两者均本地 vendor 到 `public/scenes/_shared/vendor/`，按需动态加载；场景页可用 `engine` 或 `?engine=` 覆盖。Hugging Face 单连接限速明显时，查看器会用 4–6 路 Range 分块并发下载并回退单连接；`hf-mirror.com` 没有浏览器 CORS，仅用于命令行 / 构建期下载。
 - 视频 / 交互网页：同样以 `index.html` 承载，契约见接入指南。
 - 全球地理底图：Natural Earth 110m `land` 与 `admin_0_countries`，公共领域（Public Domain），用于大陆几何、世界其他国界与国家级遮罩。
 - 中国行政区划：阿里云 DataV 省级行政区边界（含台湾省与南海诸岛），构建期下载并离线打包；中国国界与省界均使用该数据，避免 Natural Earth 与我国标准地图冲突。
@@ -176,7 +176,7 @@ SkyRoam/
 - [ ] 帧率与低端移动设备性能基线
 - [ ] 真机 iOS Safari 发布前复核（本环境无 iOS/Safari，按决定跳过）
 - [x] 点位层同城 20km 地理聚类 + 屏幕包围盒合并：黄鹤楼与清明上河图·武汉（约 1.1km）合并为黑洞环；华为武汉研究所（约 22km）在缩小时仍与缩略卡重叠，先并入同一簇（3 张卡片），屏幕间隔足够时才单独显示；开封汴京与汴河（约 0.7km）合并；验证时所有标记视觉矩形无重叠
-- [x] 3DGS 查看器模板（SuperSplat Viewer + 本地 vendor、海报过渡、初始机位、错误态）与 4 个场景接入
+- [x] 3DGS 查看器模板（Spark + SuperSplat 双后端、按需加载、海报过渡、初始机位、paged 流式选项）与 4 个场景接入
 - [ ] 视频播放器模板
 
 ## 已知限制

@@ -1,7 +1,7 @@
 # SkyRoam 云游 · 产品与技术规格
 
 版本：v1.0（首版）
-状态：已实现主站全功能 + 13 个接入场景（新增小西天悬塑 3DGS、应县木塔与天坛祈年殿摄影测量网格、华山 SuperSplat 3DGS 嵌入）；3DGS 查看器模板已内置，视频仍按契约接入。
+状态：已实现主站全功能 + 13 个接入场景（新增小西天悬塑 3DGS、应县木塔与天坛祈年殿摄影测量网格、华山 SuperSplat 3DGS 嵌入）；3DGS 查看器模板已内置（Spark 默认 + SuperSplat 回退），视频仍按契约接入。
 
 ## 1. 背景与愿景
 
@@ -25,7 +25,7 @@ SkyRoam 把全球景点放回真实经纬度，用一颗可探索的三维地球
 ### 2.2 非目标（v1）
 
 - 不做账号、后端、云存储、评论、UGC 编辑。
-- 不内置视频播放器模板；3DGS 查看器模板已内置（SuperSplat Viewer，本地 vendor），点云数据按场景外链。
+- 不内置视频播放器模板；3DGS 查看器已内置双后端（Spark 默认、SuperSplat 原生 SOG / 回退），点云数据按场景外链。
 - 不做地理精确复刻；示例场景均为风格化演绎。
 - 不做完整全球行政区划数据，省/市索引来自已收录场景。
 
@@ -112,7 +112,7 @@ SkyRoam 把全球景点放回真实经纬度，用一颗可探索的三维地球
 
 ### 7.4 3DGS 与网格查看器
 
-- **3DGS**：自托管 SuperSplat Viewer（MIT，`public/scenes/_shared/vendor/supersplat/`），支持 `.sog` / `.ply` / `.spz`；场景页面传入 `contentUrl`、海报与初始机位，`splat-viewer.js` 负责真实进度、海报淡入、错误态、重置视角与 `ready/progress/exit` 协议。外链数据优先 4–6 路 Range 并发下载（Hugging Face 单连接限速明显），失败回退单连接；`hf-mirror.com` 无浏览器 CORS，只用于构建期下载。点云超过 20MB 时不在仓库内保存，通过 `assets.baseUrl` 外链（当前为 Hugging Face）；生产环境建议使用支持 CORS + Range 的对象存储。
+- **3DGS**：双后端。Spark（MIT，`_shared/vendor/spark/`）默认用于 `.spz` / `.ply` / `.splat` / `.ksplat`，支持 `paged` 流式；SuperSplat Viewer（MIT，`_shared/vendor/supersplat/`）作为 `.sog` 的原生解码器与回退。两者按需动态加载；`splat-viewer.js` 负责引擎选择、真实进度、海报淡入、错误态、重置视角与 `ready/progress/exit` 协议。外链数据优先 4–6 路 Range 并发下载（Hugging Face 单连接限速明显），失败回退单连接；`paged` 场景跳过整包下载交给 Spark。`hf-mirror.com` 无浏览器 CORS，只用于构建期下载。点云超过 20MB 时不在仓库内保存，通过 `assets.baseUrl` 外链（当前为 Hugging Face）；生产环境建议使用支持 CORS + Range 的对象存储。
 - **网格**：three.js `GLTFLoader` + `OrbitControls` + `MeshoptDecoder`（均已本地 vendor）；OBJ/USDZ 在构建期离线转 GLB（meshopt + 2048 WebP），运行时按包围盒自动取景，支持拖拽环绕、滚轮缩放、自动旋转与重置。
 - **嵌入场景**：SuperSplat 等第三方 3DGS 以 iframe 嵌入，不复制或再分发点云；加载层只做连接提示，由第三方查看器接管。
 
@@ -149,7 +149,7 @@ SkyRoam 把全球景点放回真实经纬度，用一颗可探索的三维地球
 
 ## 10. 路线图
 
-1. 视频播放器模板；3DGS 查看器模板已完成（SuperSplat Viewer + 本地 vendor，支持 `.sog` / `.ply` / `.spz`）。
+1. 视频播放器模板；3DGS 查看器已完成双后端（Spark 默认 + SuperSplat 回退，支持 `.sog` / `.spz` / `.ply` / `.splat` / `.ksplat`，Spark 支持 `paged` 流式）。
 2. 更深的行政区索引（县节点、全球 admin-1 / admin-2 数据）与地名联想。
 3. 场景集合与主题路线（「古都线」「山水线」）与分享链接。
 4. 多人足迹（可选，需后端，另行立项）。

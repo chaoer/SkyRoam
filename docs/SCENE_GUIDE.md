@@ -183,7 +183,12 @@ window.addEventListener('keydown', (e) => {
 
 ### 4.2 `3dgs`：高斯泼溅实景
 
-仓库已内置共享 3DGS 查看器模板：`public/scenes/_shared/splat/splat-viewer.js` + 本地自托管的 SuperSplat Viewer（MIT，`_shared/vendor/supersplat/`），支持 `.sog` / `.ply` / `.splat` / `.spz`。
+仓库已内置共享 3DGS 查看器模板：`public/scenes/_shared/splat/splat-viewer.js`，双后端：
+
+- **Spark**（默认，`.spz` / `.ply` / `.splat` / `.ksplat`，支持 `paged` 流式，MIT，`_shared/vendor/spark/`）；
+- **SuperSplat Viewer**（`.sog` 原生解码器与回退，MIT，`_shared/vendor/supersplat/`）。
+
+两者按需动态加载，只下载当前实际使用的引擎。
 
 目录示例：
 
@@ -192,31 +197,43 @@ my-3dgs-scene/
 ├─ meta.json                 # "type": "3dgs"
 ├─ index.html                # 承载页：调用 mountSplat
 ├─ poster.jpg                # 加载过渡海报（初始机位渲染）
-├─ scene.sog                 # ≤20MB 可入库；否则外链
+├─ scene.spz                 # 或 .sog / .ply / .splat / .ksplat；≤20MB 可入库
 └─ thumb.jpg                 # 16:10 缩略图
 ```
 
-`index.html` 最小写法：
+`index.html` 最小写法（Spark 需要 importmap）：
 
 ```html
+<script type="importmap">
+  {
+    "imports": {
+      "three": "../../../../../_shared/vendor/three.module.js",
+      "three/addons/": "../../../../../_shared/vendor/"
+    }
+  }
+</script>
 <script type="module">
   import { mountSplat } from '../../../../../_shared/splat/splat-viewer.js';
   mountSplat({
     id: 'my-3dgs-scene',
-    contentUrl: 'https://…/scene.sog',
+    contentUrl: 'https://…/scene.spz',
     posterUrl: './poster.jpg',
     title: '我的景点',
     subtitle: '省 · 市 · 区县',
     attribution: '3DGS 数据：… · CC BY-NC 4.0',
-    sizeLabel: '80.2 MB',
+    sizeLabel: '28.0 MB',
     camera: { position: [0, 2, 16], target: [0, 0, 0], fov: 60 },
+    // engine: 'auto' | 'spark' | 'supersplat'；paged: true 用于 .spz 流式
   });
 </script>
 ```
 
+- `engine: 'auto'`（默认）：`.sog` 优先 SuperSplat（原生解码器，实测更快），其余 Spark 原生格式优先 Spark；任一引擎失败自动回退另一个。`?engine=spark|supersplat` 可临时强制。
+- `paged: true` 用于 1 亿高斯级 `.spz` 流式场景：跳过整包分块下载，由 Spark 按块拉取；该模式只支持 Spark。
+- `stallTimeout`：Spark 无进展超时（默认 60s），超时后尝试回退 SuperSplat。
 - `contentUrl` 可以是本地相对路径或外链；>20MB 请放到对象存储 / Hugging Face，并在 `meta.json` 的 `assets.baseUrl` 写明来源。
 - 外链数据默认做 4–6 路 Range 并发下载（Hugging Face 单连接限速明显），失败自动回退单连接；可用 `parallel: false` 关闭。
-- `hf-mirror.com` 仅适合命令行 / 构建期下载：浏览器端没有 CORS，不能直接作为 `contentUrl`；生产环境建议把 `.sog` 放到支持 CORS + Range 的对象存储。
+- `hf-mirror.com` 仅适合命令行 / 构建期下载：浏览器端没有 CORS，不能直接作为 `contentUrl`；生产环境建议把 `.sog` / `.spz` 放到支持 CORS + Range 的对象存储。
 - `camera` 强烈建议填写：部分扫描数据含离群高斯，自动取景可能过远；初始机位请与海报同一位姿。
 - 模板已处理 `progress` / `ready` / `exit`、海报淡入、错误态与重置视角，场景页无需重复实现。
 - 加载失败时模板给出可读提示和重试；宿主 15s 计时只覆盖 iframe load，不覆盖点云下载。
