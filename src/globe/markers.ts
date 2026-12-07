@@ -1,7 +1,9 @@
 import * as THREE from 'three';
+import { POI_CLUSTER_KM, POI_SCREEN_PAD_PX } from '../config';
 import { horizonDot, latLonToVector3, smoothstep } from '../data/geo';
 import { assetUrl } from '../data/loader';
-import { levelIndexForDistance, mergeScreenPoints } from '../data/lod';
+import type { ScreenMarker } from '../data/lod';
+import { clusterScenesByDistance, levelIndexForDistance, mergeOverlappingMarkers } from '../data/lod';
 import type { RegionNode, SceneManifest, SceneRecord } from '../data/types';
 
 export interface MarkerHandlers {
@@ -25,12 +27,20 @@ interface Projected {
   visible: boolean;
 }
 
-interface ScenePoint {
+interface SceneNode {
   id: string;
+  lat: number;
+  lon: number;
+  cityKey: string;
+  scene: SceneRecord;
+}
+
+interface LeafEntry {
+  key: string;
   x: number;
   y: number;
   alpha: number;
-  scene: SceneRecord;
+  scenes: SceneRecord[];
 }
 
 interface PendingMarker {
@@ -75,6 +85,7 @@ export class MarkerLayer {
   private elements = new Map<string, MarkerEl>();
   private scenes: SceneRecord[] = [];
   private sceneById = new Map<string, SceneRecord>();
+  private clusters: SceneNode[][] = [];
   private lastUpdate = 0;
   private frame = 0;
   private enabled = true;
@@ -88,6 +99,16 @@ export class MarkerLayer {
     this.scenes = manifest.scenes;
     for (const scene of manifest.scenes) this.sceneById.set(scene.id, scene);
     this.flatten(manifest.facets.tree, 0);
+    this.clusters = clusterScenesByDistance(
+      manifest.scenes.map((scene) => ({
+        id: scene.id,
+        lat: scene.coords.lat,
+        lon: scene.coords.lon,
+        cityKey: `${scene.admin.continent}/${scene.admin.countryISO}/${scene.admin.province}/${scene.admin.city}`,
+        scene,
+      })),
+      POI_CLUSTER_KM,
+    );
   }
 
   private flatten(nodes: RegionNode[], depth: number): void {
@@ -145,7 +166,7 @@ export class MarkerLayer {
         });
       }
     } else {
-      const points: ScenePoint[] = [];
+      const projected = new Map<string, { x: number; y: number; alpha: number }>();
       for (const scene of this.scenes) {
         const pos = latLonToVector3(scene.coords.lat, scene.coords.lon, 1.003);
         const dot = pos.clone().normalize().dot(camDir);
@@ -153,20 +174,37 @@ export class MarkerLayer {
         if (alpha <= 0.02) continue;
         const p = this.project(camera, pos, width, height);
         if (!p.visible) continue;
-        points.push({ id: scene.id, x: p.x, y: p.y, alpha, scene });
+        projected.set(scene.id, { x: p.x, y: p.y, alpha });
       }
 
-      const radius = width < 760 ? 38 : 46;
-      const groups = mergeScreenPoints(points, radius);
-      for (const group of groups) {
-        const scenes = group.map((p) => p.scene);
-        const ids = group.map((p) => p.id);
-        const key = `p:${ids.join('|')}`;
-        used.add(key);
-        const anchor = group[0];
-        const alpha = Math.max(...group.map((p) => p.alpha));
+      // 同城景点按地理距离聚类：≤20km 合成一个多点簇（黑洞环），更远的单独显示为 POI。
+      const entries: ScreenMarker<LeafEntry>[] = [];
+      for (const cluster of this.clusters) {
+        const visible = cluster.filter((node) => projected.has(node.id));
+        if (!visible.length) continue;
+        const anchor = projected.get(visible[0].id)!;
+        const scenes = cluster.map((node) => node.scene);
+        const key = `c:${cluster.map((node) => node.id).join('|')}`;
         const multi = scenes.length > 1;
-        const visited = scenes.some((s) => this.isVisited(s.id));
+        // 视觉包围盒：多点簇为 52px 圆章；单点为缩略卡（72×46，圆点上方）或仅圆点。
+        const rect = multi
+          ? { x: anchor.x - 26, y: anchor.y - 26, w: 52, h: 52 }
+          : scenes[0].thumbPath
+            ? { x: anchor.x - 36, y: anchor.y - 66, w: 72, h: 80 }
+            : { x: anchor.x - 14, y: anchor.y - 14, w: 28, h: 28 };
+        const alpha = Math.max(...visible.map((node) => projected.get(node.id)!.alpha));
+        entries.push({ key, rect, item: { key, x: anchor.x, y: anchor.y, alpha, scenes } });
+      }
+
+      // 屏幕像素约束：视觉盒子仍相交（或间隙不足）的簇先合并，避免缩略卡叠在一起。
+      for (const group of mergeOverlappingMarkers(entries, POI_SCREEN_PAD_PX)) {
+        const scenes = group.flatMap((entry) => entry.scenes);
+        const multi = scenes.length > 1;
+        const anchor = group[0];
+        const key = `m:${group.map((entry) => entry.key).join('+')}`;
+        used.add(key);
+        const alpha = Math.max(...group.map((entry) => entry.alpha));
+        const visited = scenes.some((scene) => this.isVisited(scene.id));
         pending.push({
           key,
           kind: multi ? 'cluster' : 'point',

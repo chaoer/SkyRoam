@@ -4,7 +4,7 @@ export const CAMERA = {
   fov: 42,
   near: 0.01,
   far: 240,
-  minDistance: 1.13,
+  minDistance: 1.05,
   maxDistance: 9,
   startDistance: 6.4,
   /** 开场落点：让整颗地球留出呼吸感，中国位于画面中心偏上。 */
@@ -24,11 +24,23 @@ export function heroDistance(width: number, height: number, margin = 1.1): numbe
 /** 相机距离高于阈值时，对应显示层级（conglomerate level）。 */
 export const LOD_THRESHOLDS = [4.2, 3.2, 1.9, 1.32] as const;
 
+/**
+ * 点位层地理聚类阈值（km）：同一城市内，两两相距不超过该值的景点合并为
+ * 一个多点簇（点击打开黑洞环选择器）；超过该值的景点单独显示为 POI。
+ */
+export const POI_CLUSTER_KM = 20;
+
+/**
+ * 点位标记在屏幕上的最小间隙（px）：即使地理上已分开，若圆点/缩略卡的
+ * 视觉矩形重叠或间隙小于该值，就先合并成一个多点标记，避免叠在一起。
+ */
+export const POI_SCREEN_PAD_PX = 10;
+
 /** 点击某一层级后，镜头飞向下一层级所使用的距离。 */
 export const ZOOM_IN_DISTANCE = [3.7, 2.4, 1.65, 1.2] as const;
 
 export const FOG = {
-  shellRadius: 1.045,
+  shellRadius: 1.04,
 } as const;
 
 export const TIMING = {
