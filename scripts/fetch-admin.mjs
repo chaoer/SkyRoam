@@ -1,4 +1,5 @@
 import { writeFile, mkdir, access } from 'node:fs/promises';
+import { isMainModule, projectRoot } from './paths.mjs';
 import { constants } from 'node:fs';
 import path from 'node:path';
 
@@ -52,7 +53,6 @@ export async function fetchAdminData(root) {
   return true;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
-  const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-  await fetchAdminData(root);
+if (isMainModule(import.meta.url)) {
+  await fetchAdminData(projectRoot);
 }

@@ -1,4 +1,5 @@
 import { readFile, writeFile, mkdir, readdir, stat } from 'node:fs/promises';
+import { isMainModule, projectRoot } from './paths.mjs';
 import path from 'node:path';
 import { pinyin } from 'pinyin-pro';
 import { latLonToVector, vectorToLatLon } from './geo-lib.mjs';
@@ -315,9 +316,8 @@ async function collectAndBuild(root) {
   };
 }
 
-const isMain = process.argv[1] && import.meta.url === `file://${process.argv[1]}`;
-if (isMain) {
-  const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+if (isMainModule(import.meta.url)) {
+  const root = projectRoot;
   if (process.argv.includes('--check')) {
     const ok = await checkManifest(root);
     process.exitCode = ok ? 0 : 1;

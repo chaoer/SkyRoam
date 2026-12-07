@@ -1,4 +1,5 @@
 import { readFile, readdir, access, stat } from 'node:fs/promises';
+import { isMainModule, projectRoot } from './paths.mjs';
 import { constants } from 'node:fs';
 import path from 'node:path';
 
@@ -160,8 +161,7 @@ export async function validateScenes(root) {
   return true;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
-  const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-  const ok = await validateScenes(root);
+if (isMainModule(import.meta.url)) {
+  const ok = await validateScenes(projectRoot);
   process.exitCode = ok ? 0 : 1;
 }

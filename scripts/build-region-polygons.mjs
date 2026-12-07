@@ -1,4 +1,5 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { isMainModule, projectRoot } from './paths.mjs';
 import path from 'node:path';
 
 function polygonGroups(geometry) {
@@ -68,7 +69,6 @@ export async function buildRegionPolygons(root) {
   return true;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
-  const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-  await buildRegionPolygons(root);
+if (isMainModule(import.meta.url)) {
+  await buildRegionPolygons(projectRoot);
 }

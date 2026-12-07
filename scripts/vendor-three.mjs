@@ -1,4 +1,5 @@
 import { copyFile, mkdir, readdir, access } from 'node:fs/promises';
+import { isMainModule, projectRoot } from './paths.mjs';
 import { constants } from 'node:fs';
 import path from 'node:path';
 
@@ -30,7 +31,6 @@ export async function vendorThree(root) {
   return true;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
-  const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-  await vendorThree(root);
+if (isMainModule(import.meta.url)) {
+  await vendorThree(projectRoot);
 }

@@ -1,4 +1,5 @@
 import { copyFile, mkdir, readFile, stat, writeFile } from 'node:fs/promises';
+import { isMainModule, projectRoot } from './paths.mjs';
 import path from 'node:path';
 import { PNG } from 'pngjs';
 import { encodePng } from './png.mjs';
@@ -224,7 +225,6 @@ export async function buildTerrain(root) {
   return true;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
-  const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-  await buildTerrain(root);
+if (isMainModule(import.meta.url)) {
+  await buildTerrain(projectRoot);
 }

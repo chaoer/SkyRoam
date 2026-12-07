@@ -1,4 +1,5 @@
 import { mkdir, writeFile, stat } from 'node:fs/promises';
+import { isMainModule, projectRoot } from './paths.mjs';
 import path from 'node:path';
 import { encodePng } from './png.mjs';
 
@@ -120,7 +121,6 @@ export async function buildFog(root) {
   return true;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
-  const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-  await buildFog(root);
+if (isMainModule(import.meta.url)) {
+  await buildFog(projectRoot);
 }

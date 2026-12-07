@@ -1,4 +1,5 @@
 import { mkdir, access } from 'node:fs/promises';
+import { isMainModule, projectRoot } from './paths.mjs';
 import { constants } from 'node:fs';
 import path from 'node:path';
 
@@ -47,7 +48,6 @@ export async function fetchGeoData(root) {
   return ok;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
-  const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-  await fetchGeoData(root);
+if (isMainModule(import.meta.url)) {
+  await fetchGeoData(projectRoot);
 }

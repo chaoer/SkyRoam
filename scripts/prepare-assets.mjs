@@ -1,4 +1,4 @@
-import path from 'node:path';
+import { projectRoot } from './paths.mjs';
 import { fetchGeoData } from './fetch-geo.mjs';
 import { fetchAdminData } from './fetch-admin.mjs';
 import { buildGeo } from './build-geo.mjs';
@@ -10,7 +10,7 @@ import { buildRegionPolygons } from './build-region-polygons.mjs';
 import { buildFog } from './build-fog.mjs';
 import { vendorThree } from './vendor-three.mjs';
 
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const root = projectRoot;
 
 async function step(name, fn) {
   try {

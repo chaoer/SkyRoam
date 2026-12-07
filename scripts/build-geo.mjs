@@ -1,4 +1,5 @@
 import { readFile, writeFile, mkdir, stat } from 'node:fs/promises';
+import { isMainModule, projectRoot } from './paths.mjs';
 import path from 'node:path';
 import { ShapeUtils, Vector2 } from 'three';
 import {
@@ -352,7 +353,6 @@ export async function buildGeo(root) {
   return true;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
-  const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-  await buildGeo(root);
+if (isMainModule(import.meta.url)) {
+  await buildGeo(projectRoot);
 }

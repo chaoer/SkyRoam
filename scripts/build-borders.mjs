@@ -1,4 +1,5 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { isMainModule, projectRoot } from './paths.mjs';
 import path from 'node:path';
 import { projectToSphere, unwrapRing } from './geo-lib.mjs';
 import { ringsOfGeometry } from './raster.mjs';
@@ -76,7 +77,6 @@ export async function buildBorders(root) {
   return true;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
-  const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-  await buildBorders(root);
+if (isMainModule(import.meta.url)) {
+  await buildBorders(projectRoot);
 }

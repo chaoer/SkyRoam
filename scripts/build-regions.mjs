@@ -1,4 +1,5 @@
 import { readFile, writeFile, mkdir, access } from 'node:fs/promises';
+import { isMainModule, projectRoot } from './paths.mjs';
 import { constants } from 'node:fs';
 import path from 'node:path';
 import { searchKeysFor } from './build-manifest.mjs';
@@ -106,7 +107,6 @@ export async function buildRegions(root) {
   return true;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
-  const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-  await buildRegions(root);
+if (isMainModule(import.meta.url)) {
+  await buildRegions(projectRoot);
 }
