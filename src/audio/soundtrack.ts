@@ -1,6 +1,6 @@
 export type SoundState = 'off' | 'waiting' | 'on';
 
-const STORAGE_KEY = 'skyroam:v1:sound';
+const STORAGE_KEY = 'skyroam:v1:wind';
 /** 与西湖场景一致的风声电平与低通截止。 */
 const WIND_LEVEL = 0.045;
 const WIND_CUTOFF = 340;
@@ -15,9 +15,9 @@ function audioContextCtor(): AudioContextCtor | null {
 
 function readEnabled(): boolean {
   try {
-    return localStorage.getItem(STORAGE_KEY) !== 'off';
+    return localStorage.getItem(STORAGE_KEY) === 'on';
   } catch {
-    return true;
+    return false;
   }
 }
 
@@ -69,7 +69,7 @@ export class Soundtrack {
     return 'waiting';
   }
 
-  /** 首次手势后自动开启；浏览器不允许无交互自动播放。 */
+  /** 默认关闭；用户打开开关后，首次手势用来解锁音频上下文。 */
   private bindUnlock(): void {
     if (this.unlockBound) return;
     this.unlockBound = true;
