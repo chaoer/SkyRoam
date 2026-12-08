@@ -64,11 +64,15 @@ describe('nearestInScale', () => {
 
 describe('chordMidi', () => {
   it('主和弦落在低音区，并带九音', () => {
-    expect(chordMidi(62, { root: 0, quality: 'maj' })).toEqual([50, 54, 57, 64]);
+    expect(chordMidi(62, { root: 0 })).toEqual([50, 54, 57, 64]);
   });
 
-  it('小三和弦使用小三度', () => {
-    expect(chordMidi(62, { root: 9, quality: 'min' })).toEqual([59, 62, 66, 73]);
+  it('下属和弦同样是大三和弦', () => {
+    expect(chordMidi(62, { root: 5 })).toEqual([55, 59, 62, 69]);
+  });
+
+  it('属和弦同样是大三和弦', () => {
+    expect(chordMidi(62, { root: 7 })).toEqual([57, 61, 64, 71]);
   });
 });
 

@@ -100,11 +100,14 @@ async function boot(): Promise<void> {
     rig,
     warp,
     onOpened: (scene) => {
-      // 每个景点有自己的配乐主题；进入场景时交叉淡化过去。
-      soundtrack.setTheme(themeForScene(scene.id));
+      // 每个景点有自己的配乐主题；自带音频的场景返回 null，主站配乐自动让位。
+      const theme = themeForScene(scene.id);
+      soundtrack.setTheme(theme);
+      soundControl.setSceneHasOwnAudio(theme === null);
     },
     onClosed: () => {
       soundtrack.setTheme('home');
+      soundControl.setSceneHasOwnAudio(false);
       markersRoot.focus?.({ preventScroll: true });
     },
   });

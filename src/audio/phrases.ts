@@ -65,12 +65,12 @@ export function planPhrase(
   for (const note of motif.notes) add(note, shift, 0, 1);
 
   // 后半句轻声回应，像山谷里的回声，而不是简单重复。
-  if (rng() < 0.3) {
-    for (const note of motif.notes) add(note, shift - 2, 4, 0.62);
+  if (rng() < 0.2) {
+    for (const note of motif.notes) add(note, shift - 2, 4, 0.55);
   }
 
   // 句尾落回主音，给听者一个温柔的落点。
-  if (rng() < 0.35) {
+  if (rng() < 0.3) {
     add({ deg: 0, beat: 7, len: 1, vel: 0.42 }, 0, 0, 1);
   }
 

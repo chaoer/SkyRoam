@@ -18,6 +18,15 @@ export class SoundControl {
     this.render(soundtrack.state, soundtrack.themeLabel);
   }
 
+  /** 场景自带音频时隐藏门户里的喇叭，避免用户误开两层声音。 */
+  setSceneHasOwnAudio(hasOwn: boolean): void {
+    const button = document.getElementById('portal-sound');
+    if (!button) return;
+    button.classList.toggle('hidden', hasOwn);
+    if (hasOwn) button.setAttribute('aria-hidden', 'true');
+    else button.removeAttribute('aria-hidden');
+  }
+
   private toggle(): void {
     // 浏览器要求先有用户手势；首次点击按钮时只负责“开启”，不反向关掉。
     if (this.soundtrack.state === 'waiting') {

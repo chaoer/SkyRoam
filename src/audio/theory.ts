@@ -44,11 +44,10 @@ export function nearestInScale(
   return midi + bestDelta;
 }
 
-/** 和弦低音区铺底：根音、三音、五音、九音。 */
-export function chordMidi(root: number, chord: { root: number; quality: 'maj' | 'min' }): number[] {
+/** 和弦低音区铺底：根音、三音、五音、九音，全部为大三和弦。 */
+export function chordMidi(root: number, chord: { root: number }): number[] {
   const base = root - 12 + chord.root;
-  const third = chord.quality === 'maj' ? 4 : 3;
-  return [base, base + third, base + 7, base + 14];
+  return [base, base + 4, base + 7, base + 14];
 }
 
 /** 确定性伪随机，便于测试与“每次进入略有不同但总体稳定”的编排。 */
