@@ -115933,6 +115933,9 @@ const createViewer = async (options) => {
         app,
         state,
         events,
+        get cameraManager() {
+            return viewer.cameraManager;
+        },
         annotations: global.settings.annotations,
         captureFrame: (captureOptions) => viewer.captureFrame(captureOptions),
         seek: (time) => viewer.seek(time),

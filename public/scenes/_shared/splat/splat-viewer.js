@@ -428,6 +428,11 @@ async function createSparkBackend({ payload, camera, paged, stallTimeout = 60000
 
   return {
     engine: 'spark',
+    getCameraView: () => ({
+      position: cam.position.toArray(),
+      target: controls.target.toArray(),
+      fov: cam.fov,
+    }),
     resetCamera: () => {
       cam.position.copy(homePos);
       controls.target.copy(homeTarget);
@@ -491,6 +496,17 @@ async function createSuperSplatBackend({ payload, settings, onProgress, onLoaded
 
   return {
     engine: 'supersplat',
+    getCameraView: () => {
+      const cam = viewer.cameraManager?.camera;
+      if (!cam) return null;
+      const target = cam.position.clone();
+      cam.calcFocusPoint(target);
+      return {
+        position: cam.position.toArray(),
+        target: target.toArray(),
+        fov: cam.fov,
+      };
+    },
     resetCamera: () => {
       try {
         viewer.resetCamera();
