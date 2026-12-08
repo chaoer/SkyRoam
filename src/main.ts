@@ -1,7 +1,6 @@
 import './styles.css';
 import { CAMERA, TIMING, ZOOM_IN_DISTANCE, heroDistance } from './config';
-import { Soundtrack } from './audio/soundtrack';
-import { themeForScene } from './audio/themes';
+import { Soundtrack, hasOwnAudio } from './audio/soundtrack';
 import { Stage } from './core/stage';
 import { VisitStore } from './core/store';
 import { CameraRig } from './globe/camera';
@@ -100,13 +99,13 @@ async function boot(): Promise<void> {
     rig,
     warp,
     onOpened: (scene) => {
-      // 每个景点有自己的配乐主题；自带音频的场景返回 null，主站配乐自动让位。
-      const theme = themeForScene(scene.id);
-      soundtrack.setTheme(theme);
-      soundControl.setSceneHasOwnAudio(theme === null);
+      // 自带环境音的场景让位，避免两层风声叠在一起。
+      const ownAudio = hasOwnAudio(scene.id);
+      soundtrack.setSceneSilent(ownAudio);
+      soundControl.setSceneHasOwnAudio(ownAudio);
     },
     onClosed: () => {
-      soundtrack.setTheme('home');
+      soundtrack.setSceneSilent(false);
       soundControl.setSceneHasOwnAudio(false);
       markersRoot.focus?.({ preventScroll: true });
     },
