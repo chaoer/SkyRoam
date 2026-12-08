@@ -1,5 +1,7 @@
 import './styles.css';
 import { CAMERA, TIMING, ZOOM_IN_DISTANCE, heroDistance } from './config';
+import { Soundtrack } from './audio/soundtrack';
+import { themeForScene } from './audio/themes';
 import { Stage } from './core/stage';
 import { VisitStore } from './core/store';
 import { CameraRig } from './globe/camera';
@@ -27,6 +29,7 @@ import { Picker } from './ui/picker';
 import { SearchUI } from './ui/search';
 import { showFallback } from './ui/fallback';
 import { showToast } from './ui/toast';
+import { SoundControl } from './ui/sound';
 
 function byId<T extends HTMLElement>(id: string): T {
   return document.getElementById(id) as T;
@@ -38,6 +41,10 @@ async function boot(): Promise<void> {
   const intro = byId<HTMLDivElement>('intro');
   const statusEl = byId<HTMLDivElement>('intro-status');
   const markersRoot = byId<HTMLDivElement>('markers');
+
+  // 配乐尽早创建：首次点击/按键后解锁，开场跳过的那一下就能自然接上音乐。
+  const soundtrack = new Soundtrack();
+  const soundControl = new SoundControl(soundtrack);
 
   let manifest: SceneManifest;
   let admin: AdminRegionsFile;
@@ -92,7 +99,12 @@ async function boot(): Promise<void> {
     stage,
     rig,
     warp,
+    onOpened: (scene) => {
+      // 每个景点有自己的配乐主题；进入场景时交叉淡化过去。
+      soundtrack.setTheme(themeForScene(scene.id));
+    },
     onClosed: () => {
+      soundtrack.setTheme('home');
       markersRoot.focus?.({ preventScroll: true });
     },
   });
@@ -276,6 +288,8 @@ async function boot(): Promise<void> {
     regionPolygons,
     picker,
     search: index,
+    sound: soundtrack,
+    soundControl,
   };
 
   stage.onFrame((_dt, elapsed, now) => {
