@@ -264,6 +264,17 @@ button { font-family: inherit; cursor: pointer; }
 body.walking .walk-hud { display: flex; }
 body.walking #dock { opacity: .28; transform: translate(-50%, 8px) scale(.96); pointer-events: none; }
 body.walking #crosshair { display: block; }
+.walk-touch { display: none; }
+body:not(.walking) .walk-touch-controls { display: none; }
+.walk-touch-controls { display: none; }
+.walk-pad { display: grid; grid-template-columns: repeat(3, 42px); grid-template-rows: repeat(2, 42px); gap: 5px; touch-action: none; }
+.walk-pad [data-walk-key] { border: 1px solid rgba(230,190,106,.45); border-radius: 12px; background: rgba(24,16,10,.78); color: #fff3df; font-size: 20px; touch-action: none; box-shadow: 0 5px 16px rgba(0,0,0,.28); }
+.walk-pad [data-walk-key="w"] { grid-column: 2; grid-row: 1; }
+.walk-pad [data-walk-key="a"] { grid-column: 1; grid-row: 2; }
+.walk-pad [data-walk-key="s"] { grid-column: 2; grid-row: 2; }
+.walk-pad [data-walk-key="d"] { grid-column: 3; grid-row: 2; }
+.walk-pad [data-walk-key]:active { background: rgba(178,58,44,.9); }
+.walk-exit { padding: 10px 14px; border: 1px solid rgba(230,190,106,.45); border-radius: 12px; background: rgba(24,16,10,.82); color: #fff3df; font-size: 12px; }
 kbd {
   font-family: var(--sans); font-size: 9px; padding: 2px 5px; border-radius: 4px;
   background: rgba(255, 240, 210, .12); border: 1px solid rgba(230, 190, 106, .3); color: var(--gold-2);
@@ -347,15 +358,18 @@ kbd {
   #sidebar { width: 232px; top: 82px; }
   #minimap { width: 190px; }
   .info { width: min(330px, calc(100% - 32px)); left: 16px; bottom: 100px; }
-  .dock { padding: 6px; gap: 0; max-width: calc(100% - 24px); overflow-x: auto; }
+  .dock { padding: 6px; gap: 0; max-width: calc(100% - 24px); flex-wrap: wrap; justify-content: center; }
+  .dock-group { display: flex; flex-wrap: wrap; justify-content: center; }
   .dock-btn { padding: 6px 8px 6px 6px; font-size: 10px; }
-  .dock-btn span { display: none; }
   .walk-hud { font-size: 9px; gap: 8px; padding: 6px 10px; }
 }
 @media (max-width: 620px) {
-  .topbar { padding: 12px 14px 0; }
-  .top-actions { display: flex; }
-  .top-actions .chip:not(#btn-poi-open) { display: none; }
+  .walk-pad { grid-template-columns: repeat(3, 38px); grid-template-rows: repeat(2, 38px); gap: 4px; }
+  .topbar { padding: max(12px, env(safe-area-inset-top, 0px)) 14px 0; }
+  .top-actions { display: flex; gap: 4px; }
+  .top-actions .chip { padding: 6px 9px; font-size: 11px; white-space: nowrap; }
+  .top-actions .chip:not(#btn-poi-open):not(#btn-help) { display: none; }
+  .top-actions #btn-help { display: inline-flex; }
   .brand-txt h1 { font-size: 17px; }
   .seal { width: 40px; height: 40px; }
   #sidebar {
@@ -365,12 +379,31 @@ kbd {
   #sidebar.collapsed { display: none; }
   #minimap { display: none; }
   .compass { display: none; }
-  .info {
-    bottom: 92px; max-height: 56vh; overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
-  }
+  .info { bottom: 92px; max-height: 56vh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
   .tour-bar { bottom: 92px; }
+  .walk-touch { display: none; }
+  body.walking .walk-hud {
+    display: flex; left: 50%; right: auto; bottom: calc(max(16px, env(safe-area-inset-bottom, 0px)) + 94px);
+    transform: translateX(-50%); max-width: calc(100% - 28px); white-space: normal; font-size: 10px; line-height: 1.5;
+  }
+  body.walking .walk-touch { display: block; }
+  body.walking .walk-desktop { display: none; }
+  .walk-touch-controls { display: none; }
+  body.walking .walk-touch-controls {
+    position: fixed; z-index: 26; left: max(14px, env(safe-area-inset-left, 0px));
+    right: max(14px, env(safe-area-inset-right, 0px)); bottom: max(14px, env(safe-area-inset-bottom, 0px));
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-direction: row;
+    pointer-events: none;
+  }
+  body.walking .walk-pad, body.walking .walk-exit { pointer-events: auto; }
+  body.walking #dock { display: none; }
   .brand-txt p { display: none; }
+  .dock { width: calc(100% - 24px); max-width: none; bottom: 10px; overflow: visible; }
+  .dock-group { display: flex; flex-wrap: wrap; justify-content: center; }
+  .dock-sep { display: none; }
+  .walk-hud kbd { margin: 0 1px; }
+  .help-pop { left: 12px; right: 12px; top: 108px; width: auto; max-height: calc(100% - 194px); overflow-y: auto; }
+  .help-pop.show { transition-delay: .06s; }
 }
 
 /* ---------- 3D 景点标签 ---------- */

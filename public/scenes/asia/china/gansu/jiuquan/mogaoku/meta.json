@@ -25,7 +25,7 @@
   "embed": null,
   "thumbnail": "thumb.svg",
   "desc": {
-    "zh": "夜色中的敦煌莫高窟：一座覆斗顶石窟的甬道、佛龛、千佛与藻井全部程序化生成，60 秒影片自鸣沙山星图与崖面灯火展开，可进洞漫游。"
+    "zh": "以数字长卷呈现敦煌莫高窟的夜色与洞窟意象：先从鸣沙山、星空和崖壁灯火缓缓入场，再进入覆斗顶石窟，近看藻井、佛龛与千佛。场景中的建筑与壁画为程序化演绎，并非文物的精确复原。"
   },
   "tags": ["石窟", "敦煌", "壁画", "星空"],
   "license": {
@@ -34,7 +34,7 @@
     "sourceUrl": null
   },
   "credits": [
-    { "role": "provider", "name": "场景提供者（custom_scene）" },
+    { "role": "author", "name": "chaoer（程序化场景与交互设计）" },
     { "role": "runtime", "name": "three.js 0.160.0 (MIT)" }
   ],
   "generator": { "kind": "agent" },

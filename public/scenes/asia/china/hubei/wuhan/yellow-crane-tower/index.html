@@ -7,6 +7,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2210%22 fill=%22%23b23a2c%22/%3E%3Ctext x=%2232%22 y=%2244%22 font-size=%2236%22 text-anchor=%22middle%22 fill=%22%23f7e9cf%22%3E鹤%3C/text%3E%3C/svg%3E">
 <meta name="description" content="黄鹤楼景区三维数字孪生：蛇山地形、主楼五层四抱厦、白云阁、胜像宝塔、长江大桥与武汉三镇。" />
 <link rel="stylesheet" href="css/style.css" />
+<style>html.skyroam-host-controls .topbar{padding-top:62px}@media(max-width:620px){html.skyroam-host-controls .topbar{padding-top:max(62px,env(safe-area-inset-top,0px))}}</style>
 </head>
 <body>
 <div id="app">
@@ -24,7 +25,7 @@
     <div class="top-actions">
       <button id="btn-poi-open" class="chip" title="展开 / 收起景点导览">导览</button>
       <button id="btn-labels" class="chip" title="显示/隐藏景点标注">标注</button>
-      <button id="btn-help" class="chip" title="操作说明">操作</button>
+      <button id="btn-help" class="chip" type="button" title="操作说明" aria-controls="help" aria-expanded="false">操作</button>
     </div>
   </header>
 
@@ -87,25 +88,31 @@
   </div>
 
   <div id="walk-hud" class="walk-hud">
-    <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 行走</span>
-    <span><kbd>Shift</kbd> 疾行</span>
-    <span><kbd>拖拽</kbd> 转向</span>
-    <span><kbd>空格</kbd> 登高</span>
-    <span><kbd>Esc</kbd> 退出</span>
+    <span class="walk-desktop"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 行走 · 拖拽转向 · <kbd>Esc</kbd> 退出</span>
+    <span class="walk-touch">左下方向键移动 · 拖动画面转向</span>
+  </div>
+  <div id="walk-touch-controls" class="walk-touch-controls" aria-label="漫步控制">
+    <div class="walk-pad" aria-label="移动方向">
+      <button type="button" data-walk-key="w" aria-label="前进">↑</button>
+      <button type="button" data-walk-key="a" aria-label="左移">←</button>
+      <button type="button" data-walk-key="s" aria-label="后退">↓</button>
+      <button type="button" data-walk-key="d" aria-label="右移">→</button>
+    </div>
+    <button type="button" class="walk-exit" data-walk-exit>退出漫步</button>
   </div>
   <div id="crosshair"></div>
   <div id="toast"></div>
 
   <div id="compass" class="compass"><span>北</span><i></i></div>
 
-  <div id="help" class="help-pop panel">
+  <div id="help" class="help-pop panel" role="region" aria-label="黄鹤楼操作说明" aria-hidden="true">
     <h4>游览方式</h4>
     <ul>
-      <li><b>环视</b>：按住鼠标左键旋转，滚轮缩放，右键平移。</li>
-      <li><b>漫步</b>：点击画面锁定视角，WASD 行走，Shift 疾行，空格升降，Esc 退出。</li>
-      <li><b>飞览</b>：自动沿推荐游线巡航，可暂停、切换站点。</li>
-      <li><b>景点</b>：点击左侧列表、场景中的标签或小地图圆点即可飞往。</li>
-      <li><b>时辰</b>：晨、昼、暮、夜四种光照，黄昏与夜色最宜观楼。</li>
+      <li><b>环视</b>：手机单指拖动旋转，双指捏合缩放；桌面拖拽旋转、滚轮缩放、右键平移。</li>
+      <li><b>漫步</b>：拖动画面转向；手机用左下方向键移动，桌面用 WASD 和 Shift，点按“退出漫步”或按 Esc 返回环视。</li>
+      <li><b>飞览</b>：自动沿推荐游线巡游，可暂停或切换站点。</li>
+      <li><b>景点</b>：点开左侧导览，选择地点后查看介绍或飞往；桌面也可点击场景标签或小地图。</li>
+      <li><b>时辰</b>：点击底栏切换清晨、正午、黄昏与夜色。</li>
     </ul>
     <p class="help-note">模型依据公开测绘资料与实景照片按示意比例重建，局部尺度经过压缩以便浏览。</p>
   </div>
@@ -195,6 +202,7 @@
             label ? { skyroam: type, id: id, label: label } : { skyroam: type, id: id },
             '*'
           );
+          if (type === 'ready') document.documentElement.classList.add('skyroam-host-controls');
         }
       } catch (e) {}
     }

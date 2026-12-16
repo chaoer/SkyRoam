@@ -53,6 +53,8 @@
   }
   .note a{ color:var(--cinnabar); text-decoration:none; border-bottom:1px solid rgba(163,65,45,.28) }
   .note a:hover{ border-bottom-color:rgba(163,65,45,.7) }
+  .note a:focus-visible{outline:2px solid var(--cinnabar);outline-offset:3px;border-radius:1px}
+  .handoff{margin:12px auto 0;color:var(--ink-2);font-size:clamp(11.5px,1.5vw,13px);line-height:1.6;letter-spacing:.03em}
   .seal{
     position:absolute; right:clamp(4px,2vw,20px); top:clamp(2px,1vw,10px);
     width:clamp(30px,4vw,44px); height:clamp(30px,4vw,44px); border-radius:2px;
@@ -186,9 +188,10 @@
   <h1>清明上河 · 汴河</h1>
   <p class="sub">北宋汴京 · 沿河街市 · 一卷入画</p>
 
-  <a class="cross" href="https://xianxie6.github.io/qingming-riverside/" target="_blank" rel="noopener noreferrer">
-    穿&nbsp;越 <span class="arrow">↗</span>
+  <a class="cross" href="https://xianxie6.github.io/qingming-riverside/" target="_blank" rel="noopener noreferrer" aria-label="在新标签页打开原作者的清明上河公开体验">
+    穿&nbsp;越 <span class="arrow" aria-hidden="true">↗</span>
   </a>
+  <p class="handoff">将在新标签页打开原作者的公开体验；此处仅为导览入口。</p>
 
   <p class="note">
     「穿越」将在新标签页打开原作者的公开体验

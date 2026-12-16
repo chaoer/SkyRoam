@@ -2084,7 +2084,19 @@ body:not(.ready) .map-note {
     display: none;
   }
 
-  .hint,
+  .hint {
+    display: flex;
+    left: 50%;
+    bottom: calc(max(14px, env(safe-area-inset-bottom)) + 50px);
+    transform: translateX(-50%);
+    max-width: calc(100% - 24px);
+    padding: 7px 11px;
+    gap: 7px;
+    white-space: nowrap;
+    font-size: 10.5px;
+    background: rgba(4, 10, 18, 0.72);
+  }
+
   .map-note {
     display: none;
   }
@@ -2154,11 +2166,28 @@ body:not(.ready) .map-note {
     display: none;
   }
 
+  /* The iframe scene owns its native header and tools. On phones, keep the
+     portal chrome in its original corner gaps instead of overlaying them. */
   .portal-back {
-    left: 12px;
-    height: 34px;
-    padding: 0 13px;
+    top: max(12px, env(safe-area-inset-top, 0px));
+    left: max(10px, env(safe-area-inset-left, 0px));
+    height: 32px;
+    padding: 0 10px;
+    font-size: 11px;
   }
+
+  .portal-sound {
+    top: max(12px, env(safe-area-inset-top, 0px));
+    right: max(10px, env(safe-area-inset-right, 0px));
+    width: 32px;
+    height: 32px;
+  }
+
+  /* Scene canvases and HTML stay edge-to-edge; only their own top chrome
+     clears the host controls placed in the upper corners. */
+  body.portal-open .portal-chrome { pointer-events: none; }
+  body.portal-open .portal-back,
+  body.portal-open .portal-sound { z-index: 4; }
 
   .picker-scene {
     width: 92vw;

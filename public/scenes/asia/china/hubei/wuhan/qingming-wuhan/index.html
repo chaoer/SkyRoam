@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../../../_shared/vendor/msz/msz.css"></head><body style="margin:0"><title>清明上河圖 · 武漢</title>
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><link rel="stylesheet" href="../../../../../_shared/vendor/msz/msz.css"></head><body style="margin:0"><title>清明上河圖 · 武漢</title>
 <style>
 :root{
   --bg:#EDE6D6; --panel:#F6F1E4; --ink:#22211C; --ink-2:#5A574C; --ink-3:#8E8A7B; --rule:#D6CDB8;
@@ -25,18 +25,22 @@ header{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin-bottom:1
 .align-brand{flex-basis:100%;padding-bottom:14px;border-bottom:1px solid var(--rule);font-family:Georgia,"Times New Roman",serif;font-style:italic}
 .align-brand h1{margin:0;font-size:clamp(22px,3.4vw,32px);font-weight:400;line-height:1.2;letter-spacing:.01em}
 .align-brand .align-subtitle{margin:7px 0 0;color:var(--ink-2);font-size:clamp(14px,1.8vw,18px);font-weight:400;line-height:1.4}
-#ttl{min-height:74px}#ttl canvas{display:block}
+header{display:block;min-width:0;margin-bottom:16px}
+#ttl{display:block;min-height:74px;min-width:0;width:100%;max-width:470px;margin-bottom:8px}#ttl canvas{display:block;width:100%!important;height:auto!important;max-width:100%}
 header p{margin:0;color:var(--ink-2);font-size:14px}
-.stage-wrap{background:#14161B;border:1px solid var(--rule);border-radius:3px;overflow-x:auto;cursor:grab}
+.stage-wrap{background:#14161B;border:1px solid var(--rule);border-radius:3px;overflow:hidden;cursor:grab;touch-action:pan-y}
 .stage-wrap:active{cursor:grabbing}
-.stage-wrap canvas{display:block}
+.stage-wrap canvas{display:block;width:100%!important;height:auto!important;touch-action:pan-y}
+body.full-scroll main{width:max-content;max-width:none;margin:0;padding:0}
+body.full-scroll .stage-wrap{width:max-content;overflow:visible}
+body.full-scroll .stage-wrap canvas{width:auto!important;height:auto!important;max-width:none!important;touch-action:none}
 .bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:12px 0 0;font-family:var(--mono);font-size:13px;color:var(--ink-2)}
 button{font-family:var(--mono);font-size:13px;padding:6px 12px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);border-radius:3px;cursor:pointer}
 button.primary{background:var(--azurite);color:var(--chip-on-ink);border-color:var(--azurite)}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--cinnabar);outline-offset:2px}
 select{font-family:var(--mono);font-size:13px;padding:5px 6px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);border-radius:3px}
 input[type=range]{accent-color:var(--cinnabar)}
-#prog{flex:1 1 260px;min-width:200px}
+#prog{flex:1 1 260px;min-width:min(200px,100%)}
 label{display:flex;align-items:center;gap:6px}
 .steps{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:14px 0 0}
 .steps button{padding:6px 2px;font-family:var(--serif);font-size:13px;line-height:1.2;background:var(--chip);border-color:transparent}
@@ -51,6 +55,7 @@ label{display:flex;align-items:center;gap:6px}
 .note{margin:22px 0 0;color:var(--ink-3);font-size:13.5px;max-width:74ch}
 .note b{color:var(--ink-2);font-weight:600}
 @media (max-width:720px){.steps{grid-template-columns:repeat(5,1fr)}.desc{grid-template-columns:1fr}}
+@media (max-width:420px){main{padding:24px 16px 48px}.bar{gap:8px 10px}button,select{font-size:12px;padding:6px 8px}.steps{grid-template-columns:repeat(5,minmax(0,1fr))}.steps button{min-width:0;font-size:11px;overflow-wrap:anywhere}#ttl{min-height:0}#ttl canvas{width:100%!important;height:auto!important}#stage canvas{width:100%!important;height:auto!important}#prog{flex:1 1 100%;min-width:0}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 
@@ -423,10 +428,10 @@ function makeCtx(p,opts){
    Warm 赭黄褐 oxidised silk: fine grain, warp/weft, short fibres, 经向丝缕, the D-19(5) aging — vertical 折痕, short 断纹, a ragged
    edge band on the top and bottom edges only. Nothing slower than a fibre: no stain, no gradient, no vignette. Paper sheet for x<CW.
    Everything new draws from the silk's own generator (rn, seed 99) so ctx.R is consumed exactly as in v9 and every module keeps its dice. */
-function bakeSilk(p,ctx){ var W=ctx.SW, H=ctx.SH, CWx=ctx.CW, R=ctx.R, rr=ctx.rr, scale=W*H/(SW*SH), i, x, y;
-  var s=p.createGraphics(W,H); s.pixelDensity(2); s.background(C.silk[0],C.silk[1],C.silk[2]);
+function bakeSilk(p,ctx,pd){ var W=ctx.SW, H=ctx.SH, CWx=ctx.CW, R=ctx.R, rr=ctx.rr, scale=W*H/(SW*SH), i, x, y;
+  var s=p.createGraphics(W,H); s.pixelDensity(pd); s.background(C.silk[0],C.silk[1],C.silk[2]);
   if(CWx>0){ s.noStroke(); s.fill(C.paper[0],C.paper[1],C.paper[2]); s.rect(0,0,CWx,H); }
-  var c=s.drawingContext, pd=2, w=W*pd, h=H*pd, img=c.getImageData(0,0,w,h), d=img.data, sd=99, dk=C.silkDk;
+  var c=s.drawingContext, w=W*pd, h=H*pd, img=c.getImageData(0,0,w,h), d=img.data, sd=99, dk=C.silkDk;
   var rn=function(){ sd|=0; sd=sd+0x6D2B79F5|0; var t=Math.imul(sd^sd>>>15,1|sd); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; };
   var rn2=function(a,b){ return a+rn()*(b-a); };
   // edge band (D-19(5)): only the outer 3–6 px of the top and bottom edges, depth ragged per column from two noises and a
@@ -5502,7 +5507,7 @@ new p5(function(p){
                title instance      second p5 sketch writing the page title with the brush engine
                the closing script tag */
 
-function newApp(p,ctx){ return {p:p,ctx:ctx,g:null,silkImg:null,strokes:[],stageStart:[],drawn:0,progress:0,playing:false,dirty:true,camX:SW-VW,follow:true,speed:1,T:120,built:false,dragging:null,dragX0:0,camX0:0,lastPos:null,checkpoints:{},boundaries:{}}; }
+function newApp(p,ctx){ return {p:p,ctx:ctx,g:null,silkImg:null,strokes:[],stageStart:[],drawn:0,progress:0.2,playing:false,dirty:true,camX:SW-VW,follow:true,speed:1,T:120,built:false,dragging:null,dragX0:0,camX0:0,lastPos:null,checkpoints:{},boundaries:{}}; }
 
 function finishBuild(A){ var S=A.ctx.S, idx=0, i, j; A.strokes=[]; A.stageStart=[];
   for(i=0;i<S.length;i++){ S[i].sort(function(a,b){ return b.x-a.x; }); A.stageStart[i]=idx; for(j=0;j<S[i].length;j++)A.strokes.push(S[i][j]); idx+=S[i].length; }
@@ -5529,18 +5534,22 @@ function attachApp(A,build){ var p=A.p;
   $('#speed').addEventListener('change',function(e){ A.speed=+e.target.value; }); $('#follow').addEventListener('change',function(e){ A.follow=e.target.checked; });
   window.addEventListener('keydown',function(e){ if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT')return; if(e.code==='Space'){ e.preventDefault(); playBtn.click(); } if(e.code==='ArrowLeft'){ A.camX=Math.max(0,A.camX-80); A.dirty=true; } if(e.code==='ArrowRight'){ A.camX=Math.min(SW-VW,A.camX+80); A.dirty=true; } });
   // ---------- p5 ----------
-  // #full=1: the visible canvas is the whole scroll at 1:1 and the page chrome is hidden, so one screenshot holds every pixel
+  // #full=1 keeps the original density-2 source for capture; viewport mobile rendering uses density 1.
   var hp=new URLSearchParams(location.hash.slice(1)), full=hp.has('full');
-  p.setup=function(){ if(full){ var m=$('main'); m.style.maxWidth='none'; m.style.padding='0'; $('#stage').style.border='none'; ['header','.bar','#steps','.desc','.note'].forEach(function(s){ var el=$(s); if(el)el.style.display='none'; }); p.createCanvas(SW,SH).parent('stage'); p.pixelDensity(1); A.progress=1; }
-    else { p.createCanvas(VW,CH).parent('stage'); p.pixelDensity(2); }
-    p.frameRate(30); A.g=p.createGraphics(SW,SH); A.g.pixelDensity(2); base();
+  var renderDensity=full?2:((window.matchMedia&&window.matchMedia('(max-width:720px)').matches)?1:2);
+  p.setup=function(){ if(full){ document.body.classList.add('full-scroll'); p.pixelDensity(1); var m=$('main'); m.style.maxWidth='none'; m.style.padding='0'; $('#stage').style.border='none'; ['header','.bar','#steps','.desc','.note'].forEach(function(s){ var el=$(s); if(el)el.style.display='none'; }); p.createCanvas(SW,SH).parent('stage'); A.progress=1; }
+    else { p.pixelDensity(renderDensity); p.createCanvas(VW,CH).parent('stage'); }
+    window.__skyroamDensity=full?1:renderDensity; window.__skyroamGraphicsDensity=renderDensity;
+    p.frameRate(30); A.g=p.createGraphics(SW,SH); A.g.pixelDensity(renderDensity); base();
     var seq=null; if(hp.has('p'))A.progress=Math.max(0,Math.min(1,+hp.get('p'))); if(hp.has('cam'))A.camX=Math.max(0,Math.min(1,+hp.get('cam')))*(SW-VW); if(hp.has('seq'))seq=hp.get('seq').split(',').map(Number);
     var loads=[document.fonts.load('13px "Ma Shan Zheng"',ALL_TEXT),document.fonts.load('13px "Noto Serif SC"',ALL_TEXT),document.fonts.load('13px "Kaiti SC"',ALL_TEXT)];
-    Promise.all(loads).catch(function(){}).then(function(){ A.silkImg=bakeSilk(p,A.ctx); revealSilk(A.ctx,A.silkImg); build(); if(seq){ for(var i=0;i<seq.length;i++)syncTo(seq[i]); A.progress=seq[seq.length-1]; } if(!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)){ A.playing=true; A.dirty=true; } ui(); }); ui(); };
+    Promise.all(loads).catch(function(){}).then(function(){ A.silkImg=bakeSilk(p,A.ctx,renderDensity); revealSilk(A.ctx,A.silkImg); build(); if(seq){ for(var i=0;i<seq.length;i++)syncTo(seq[i]); A.progress=seq[seq.length-1]; } if(!hp.has('p')&&!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)){ A.playing=true; A.dirty=true; } ui(); }); ui(); };
   p.mousePressed=function(){ if(p.mouseX<0||p.mouseX>VW||p.mouseY<0||p.mouseY>CH)return; if(p.mouseY>VH+GAP){ A.dragging='mm'; A.camX=Math.max(0,Math.min(SW-VW,p.mouseX/VW*SW-VW/2)); A.dirty=true; } else { A.dragging='v'; A.dragX0=p.mouseX; A.camX0=A.camX; } };
   p.mouseDragged=function(){ if(A.dragging==='v'){ A.camX=Math.max(0,Math.min(SW-VW,A.camX0-(p.mouseX-A.dragX0))); A.dirty=true; } else if(A.dragging==='mm'){ A.camX=Math.max(0,Math.min(SW-VW,p.mouseX/VW*SW-VW/2)); A.dirty=true; } if(A.dragging)return false; };
   p.mouseReleased=function(){ A.dragging=null; };
-  p.touchStarted=function(){ return p.mousePressed(); }; p.touchMoved=function(){ return p.mouseDragged(); }; p.touchEnded=function(){ return p.mouseReleased(); };
+  p.touchStarted=function(){ A.touchStartX=p.mouseX; A.touchStartY=p.mouseY; A.touchIntent=null; return p.mousePressed(); };
+  p.touchMoved=function(){ if(A.touchIntent===null){ var dx=p.mouseX-A.touchStartX, dy=p.mouseY-A.touchStartY; if(Math.max(Math.abs(dx),Math.abs(dy))<6)return; A.touchIntent=Math.abs(dx)>Math.abs(dy)?'pan':'scroll'; if(A.touchIntent==='scroll'){ p.mouseReleased(); return true; } } return A.touchIntent==='pan'?p.mouseDragged():true; };
+  p.touchEnded=function(){ A.touchIntent=null; return p.mouseReleased(); };
   var lastT=0;
   p.draw=function(){ var now=p.millis(), dt=Math.min(0.1,(now-lastT)/1000); lastT=now; if(!A.built)return;
     if(A.playing){ A.progress=Math.min(1,A.progress+dt*A.speed/A.T); if(A.follow)A.camX=(1-A.progress)*(SW-VW); if(A.progress>=1){ A.playing=false; } A.dirty=true; ui(); }
@@ -5554,7 +5563,7 @@ function attachApp(A,build){ var p=A.p;
 // ---------- page title, written with the same brush engine; follows the page theme
 new p5(function(q){ var inkC=[34,32,28];
   function readInk(){ var v=getComputedStyle(document.documentElement).getPropertyValue('--ink').trim(), m=/^#([0-9a-f]{6})$/i.exec(v); if(m)inkC=[parseInt(m[1].slice(0,2),16),parseInt(m[1].slice(2,4),16),parseInt(m[1].slice(4,6),16)]; }
-  q.setup=function(){ q.createCanvas(470,74).parent('ttl'); q.pixelDensity(2); q.noLoop(); readInk(); document.fonts.load('40px "Ma Shan Zheng"',TITLE_TEXT).catch(function(){}).then(function(){ q.redraw(); }); matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(){ readInk(); q.redraw(); }); };
+    q.setup=function(){ q.pixelDensity(window.matchMedia&&window.matchMedia('(max-width:720px)').matches?1:2); q.createCanvas(470,74).parent('ttl'); window.__skyroamTitleDensity=window.matchMedia&&window.matchMedia('(max-width:720px)').matches?1:2; q.noLoop(); readInk(); document.fonts.load('40px "Ma Shan Zheng"',TITLE_TEXT).catch(function(){}).then(function(){ q.redraw(); }); matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(){ readInk(); q.redraw(); }); };
   q.draw=function(){ q.clear(); var sd=4242; var R2=function(){ sd|=0; sd=sd+0x6D2B79F5|0; var t=Math.imul(sd^sd>>>15,1|sd); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; };
     var B=makeBrushText(R2), T=B.brushText({text:TITLE_TEXT,x:24,y:40,size:40,font:'"Kaiti SC","STKaiti","KaiTi","Ma Shan Zheng"',horizontal:true,lineH:1.1,over:9,ink:0.95,dry:0.3,warp:0,tilt:0,wander:0});
     for(var i=0;i<T.length;i++)for(var j=0;j<T[i].comps.length;j++)B.stampDabs(q,T[i].comps[j],inkC); }; });

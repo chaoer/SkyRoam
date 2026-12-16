@@ -52,21 +52,24 @@ const playBtn = $('play'), freeBtn = $('freeBtn'), helpEl = $('help');
 const rail = $('rail');
 
 const N = STOPS.length;
+function jumpToStop(stop) {
+  roam.jumpTo(stop.i / roam.lastIndex, 2.4);
+  const activeStop = stopEls[STOPS.indexOf(stop)];
+  if (activeStop && stopsEl.scrollWidth > stopsEl.clientWidth) {
+    const targetLeft = activeStop.offsetLeft + activeStop.offsetWidth / 2 - stopsEl.clientWidth / 2;
+    stopsEl.scrollTo({ left: targetLeft, behavior: 'smooth' });
+  }
+  roam.finished = false;
+  if (roam.paused) roam.togglePause();
+}
 STOPS.forEach((s) => {
   const el = document.createElement('span');
   el.textContent = s.name;
-  el.addEventListener('click', () => {
-    roam.jumpTo(s.i / roam.lastIndex, 2.4);
-    roam.finished = false;
-    if (roam.paused) roam.togglePause();
-  });
+  el.addEventListener('click', () => jumpToStop(s));
   stopsEl.appendChild(el);
   const dot = document.createElement('b');
   dot.style.left = (s.i / roam.lastIndex * 100) + '%';
-  dot.addEventListener('click', () => {
-    roam.jumpTo(s.i / roam.lastIndex, 2.4); roam.finished = false;
-    if (roam.paused) roam.togglePause();
-  });
+  dot.addEventListener('click', () => jumpToStop(s));
   rail.appendChild(dot);
 });
 const stopEls = [...stopsEl.children], dots = [...rail.querySelectorAll('b')];
@@ -115,6 +118,7 @@ window.addEventListener('keydown', (e) => {
 // 药剂：点击“再游一次”
 
 let capIdx = -1;
+let lastActiveStop = -1;
 function updateCaption(u) {
   let idx = -1;
   for (let i = 0; i < CAPTIONS.length; i++) {
@@ -138,6 +142,14 @@ function updateUI() {
   STOPS.forEach((s, i) => { if (u >= s.i / roam.lastIndex - 0.02) active = i; });
   stopEls.forEach((el, i) => el.classList.toggle('on', i === active));
   dots.forEach((el, i) => el.classList.toggle('on', i === active));
+  if (active !== lastActiveStop) {
+    lastActiveStop = active;
+    const activeStop = stopEls[active];
+    if (activeStop && stopsEl.scrollWidth > stopsEl.clientWidth) {
+      const targetLeft = activeStop.offsetLeft + activeStop.offsetWidth / 2 - stopsEl.clientWidth / 2;
+      stopsEl.scrollTo({ left: targetLeft, behavior: 'smooth' });
+    }
+  }
   updateCaption(u);
 }
 
@@ -155,8 +167,10 @@ let t = 0;
 const startedAt = performance.now();
 let frameCount = 0;
 function frame() {
-  const dt = Math.min(clock.getDelta(), 0.05);  t += dt;
-  roam.update(dt);
+  const rawDt = clock.getDelta();
+  const dt = Math.min(rawDt, 0.05);
+  t += dt;
+  roam.update(Math.min(rawDt, 0.5));
   world.update(t, dt);
   renderer.render(scene, camera);
   updateUI();

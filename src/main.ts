@@ -23,7 +23,7 @@ import type {
 import { Portal } from './portal/portal';
 import { Warp } from './transition/warp';
 import { Destinations } from './ui/destinations';
-import { Hud } from './ui/hud';
+import { Hud, type CrumbItem } from './ui/hud';
 import { Picker } from './ui/picker';
 import { SearchUI } from './ui/search';
 import { showFallback } from './ui/fallback';
@@ -91,6 +91,8 @@ async function boot(): Promise<void> {
   let destinations: Destinations | null = null;
 
   let regionOutline: ReturnType<typeof createRegionOutline> = null;
+  let currentBreadcrumb: CrumbItem[] = [{ label: '长安' }, { label: '湖北省' }, { label: '武汉市' }];
+  let breadcrumbBeforeScene = currentBreadcrumb;
 
   const visitedScenes = (): SceneRecord[] => manifest.scenes.filter((s) => store.has(s.id));
 
@@ -99,6 +101,8 @@ async function boot(): Promise<void> {
     rig,
     warp,
     onOpened: (scene) => {
+      breadcrumbBeforeScene = currentBreadcrumb;
+      setBreadcrumbForScene(scene);
       // 自带环境音的场景让位，避免两层风声叠在一起。
       const ownAudio = hasOwnAudio(scene.id);
       soundtrack.setSceneSilent(ownAudio);
@@ -107,6 +111,7 @@ async function boot(): Promise<void> {
     onClosed: () => {
       soundtrack.setSceneSilent(false);
       soundControl.setSceneHasOwnAudio(false);
+      hud.setBreadcrumb(breadcrumbBeforeScene);
       markersRoot.focus?.({ preventScroll: true });
     },
   });
@@ -164,7 +169,13 @@ async function boot(): Promise<void> {
   }
 
   function setBreadcrumbForScene(scene: SceneRecord): void {
-    hud.setBreadcrumb(scene.adminNames.zh.slice(0, 3).map((label) => ({ label })));
+    const items = scene.adminNames.zh.slice(0, 3).map((label) => ({ label }));
+    currentBreadcrumb = items;
+    hud.setBreadcrumb(items);
+  }
+
+  function setHomeBreadcrumb(): void {
+    setBreadcrumb([{ label: '长安' }, { label: '湖北省' }, { label: '武汉市' }]);
   }
 
   async function focusRegion(node: RegionNode): Promise<void> {
@@ -176,7 +187,8 @@ async function boot(): Promise<void> {
           : node.level === 'province'
             ? ZOOM_IN_DISTANCE[2]
             : ZOOM_IN_DISTANCE[3];
-    hud.setBreadcrumb(chainFor(node).map((n) => ({ label: n.name.zh, node: n })));
+    const items = chainFor(node).map((n) => ({ label: n.name.zh, node: n }));
+    setBreadcrumb(items);
     await rig.flyTo(
       node.centroid.lat,
       node.centroid.lon,
@@ -186,7 +198,7 @@ async function boot(): Promise<void> {
   }
 
   async function focusCountry(hit: SearchHit): Promise<void> {
-    hud.setBreadcrumb([{ label: hit.title }]);
+    setBreadcrumb([{ label: hit.title }]);
     await rig.flyTo(hit.centroid.lat, hit.centroid.lon, 2.05, reduceMotion ? 260 : TIMING.flight);
     showToast(`${hit.title} · 这片区域尚未探索`);
   }
@@ -207,6 +219,7 @@ async function boot(): Promise<void> {
   const hud = new Hud({
     onReset: () => {
       store.reset();
+      setHomeBreadcrumb();
       updateFogVisited(false);
       destinations?.refresh();
       showToast('探索进度已重置，迷雾重新聚拢');
@@ -215,6 +228,11 @@ async function boot(): Promise<void> {
       void focusRegion(node);
     },
   });
+
+  function setBreadcrumb(items: CrumbItem[]): void {
+    currentBreadcrumb = items;
+    hud.setBreadcrumb(items);
+  }
 
   destinations = new Destinations(manifest, {
     onSelect: (scene) => {

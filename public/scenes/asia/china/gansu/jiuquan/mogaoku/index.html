@@ -28,9 +28,9 @@
   </div>
   <div id="controls">
     <div class="row">
-      <button id="sound" class="btn">声音 关</button>
-      <button id="explore" class="btn">进洞看</button>
-      <button id="play" class="btn">暂停</button>
+      <button id="sound" class="btn" type="button" aria-label="切换环境音" aria-pressed="false">声音 关</button>
+      <button id="explore" class="btn" type="button" aria-label="进入洞窟互动漫游">进洞看</button>
+      <button id="play" class="btn" type="button" aria-label="暂停影片" aria-pressed="true">暂停</button>
     </div>
     <div class="row time">
       <input id="seek" type="range" min="0" max="60" step="0.01" value="0" aria-label="进度">
@@ -39,7 +39,7 @@
   </div>
 </div>
 
-<div id="subbox"><div id="sub"></div></div>
+<div id="subbox" role="status" aria-live="polite"><div id="sub"></div></div>
 
 <div id="title">
   <div class="vertical">藻井星河</div>

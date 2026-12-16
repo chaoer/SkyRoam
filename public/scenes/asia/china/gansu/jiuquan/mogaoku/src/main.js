@@ -267,11 +267,15 @@ function setupUI() {
     if (time >= T_END - .02) time = 0;
     playing = !playing;
     playBtn.textContent = playing ? '暂停' : '播放';
+    playBtn.setAttribute('aria-pressed', String(playing));
+    playBtn.setAttribute('aria-label', playing ? '暂停影片' : '播放影片');
   });
   seekEl.addEventListener('input', () => {
     time = clamp(parseFloat(seekEl.value), 0, T_END);
     playing = false;
     playBtn.textContent = '播放';
+    playBtn.setAttribute('aria-pressed', 'false');
+    playBtn.setAttribute('aria-label', '播放影片');
     if (mode === 'film') renderFrame(time);
   });
   soundBtn.addEventListener('click', async () => {
@@ -280,10 +284,12 @@ function setupUI() {
       await audio.stop();
       soundBtn.textContent = '声音 关';
       soundBtn.classList.remove('on');
+      soundBtn.setAttribute('aria-pressed', 'false');
     } else {
       await audio.start();
       soundBtn.textContent = '声音 开';
       soundBtn.classList.add('on');
+      soundBtn.setAttribute('aria-pressed', 'true');
     }
   });
   exploreBtn.addEventListener('click', enterExplore);
@@ -354,6 +360,9 @@ function enterExplore() {
   playing = false;
   // 进洞看时保证洞内灯已亮、飞天还在藻井里
   time = Math.max(time, 28);
+  playBtn.textContent = '播放';
+  playBtn.setAttribute('aria-pressed', 'false');
+  playBtn.setAttribute('aria-label', '播放影片');
   document.body.classList.add('exploring');
   titleEl.style.opacity = '0';
   subEl.style.opacity = '0';
@@ -367,6 +376,8 @@ function exitExplore() {
   playing = false;
   document.body.classList.remove('exploring');
   playBtn.textContent = '播放';
+  playBtn.setAttribute('aria-pressed', 'false');
+  playBtn.setAttribute('aria-label', '播放影片');
   renderFrame(time);
 }
 

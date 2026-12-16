@@ -862,6 +862,21 @@
   document.querySelectorAll('#timeSeg button').forEach(btn => {
     btn.addEventListener('click', () => setTime(btn.dataset.time));
   });
+  const mobileMapButton = document.querySelector('#optSeg button[data-opt="map"]');
+  document.documentElement.classList.add('skyroam-map-uninitialized');
+  const syncMobileMap = () => {
+    if (!mobileMapButton) return;
+    const visible = document.documentElement.classList.contains('skyroam-mobile-map-visible');
+    mobileMapButton.classList.toggle('on', visible);
+    mobileMapButton.setAttribute('aria-pressed', String(visible));
+    mobileMapButton.setAttribute('aria-expanded', String(visible));
+    mobileMapButton.setAttribute('aria-label', `园区地图：${visible ? '显示' : '隐藏'}`);
+    document.documentElement.classList.toggle('skyroam-map-hidden', window.matchMedia('(max-width: 880px)').matches && !visible);
+  };
+  if (window.matchMedia('(max-width: 880px)').matches && mobileMapButton) {
+    document.documentElement.classList.remove('skyroam-mobile-map-visible');
+    syncMobileMap();
+  }
   document.querySelectorAll('#optSeg button').forEach(btn => {
     btn.addEventListener('click', () => {
       const opt = btn.dataset.opt;
@@ -873,7 +888,9 @@
         btn.classList.toggle('on', controls.autoRotate);
       } else if (opt === 'map') {
         const on = btn.classList.toggle('on');
+        document.documentElement.classList.toggle('skyroam-mobile-map-visible', on);
         document.getElementById('minimap').style.display = on ? '' : 'none';
+        syncMobileMap();
       }
     });
   });
@@ -1129,10 +1146,36 @@
     }
   }
 
+  let mapWasHiddenByResize = false;
+  document.documentElement.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    document.documentElement.classList.remove('skyroam-mobile-map-visible');
+    if (mobileMapButton) {
+      mobileMapButton.classList.remove('on');
+      mobileMapButton.style.removeProperty('background');
+      mobileMapButton.style.removeProperty('color');
+    }
+    document.getElementById('minimap').style.display = 'none';
+    syncMobileMap();
+  });
   window.addEventListener('resize', () => {
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
     renderer.setSize(window.innerWidth, window.innerHeight);
+    if (mobileMapButton) {
+      const nowMobile = window.matchMedia('(max-width: 880px)').matches;
+      if (nowMobile && !document.documentElement.classList.contains('skyroam-mobile-map-visible')) {
+        mapWasHiddenByResize = mobileMapButton.classList.contains('on');
+        document.documentElement.classList.remove('skyroam-mobile-map-visible');
+        syncMobileMap();
+      } else if (!nowMobile && mapWasHiddenByResize) {
+        document.documentElement.classList.add('skyroam-mobile-map-visible');
+        mapWasHiddenByResize = false;
+        syncMobileMap();
+      } else {
+        syncMobileMap();
+      }
+    }
   });
 
   // 加载完成

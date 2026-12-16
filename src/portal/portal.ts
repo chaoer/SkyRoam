@@ -94,6 +94,11 @@ export class Portal {
       if (!available) {
         this.loadingEl.classList.add('hidden');
         this.errorEl.classList.remove('hidden');
+        document.body.classList.remove('portal-open');
+        this.root.classList.add('hidden');
+        this.deps.stage.resume();
+        if (this.savedPose) this.deps.rig.setPose(this.savedPose);
+        this.current = null;
         throw new Error(`场景入口不可用：${scene.entryPath}`);
       }
     }
@@ -108,6 +113,7 @@ export class Portal {
     await this.deps.warp.play('in', this.reduceMotion ? 220 : TIMING.warpIn);
     this.deps.warp.clear();
     if (epoch !== this.epoch) return;
+    document.body.classList.add('portal-open');
     // 先播完过场再加载场景：重场景的脚本会占用主线程，若在 warp 期间加载，
     // rAF 会被拖住，星线会短暂停住。过场结束后宿主遮罩立即退场，
     // 由场景自己的加载页接管。
@@ -139,9 +145,9 @@ export class Portal {
     await this.deps.warp.play('out', this.reduceMotion ? 200 : TIMING.warpOut);
     this.deps.warp.clear();
     if (epoch !== this.epoch) return;
-
     this.root.classList.remove('visible');
     this.root.classList.add('hidden');
+    document.body.classList.remove('portal-open');
     this.loadingEl.classList.add('hidden');
     this.errorEl.classList.add('hidden');
     this.iframe.removeAttribute('srcdoc');

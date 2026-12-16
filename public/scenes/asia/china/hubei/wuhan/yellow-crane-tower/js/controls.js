@@ -16,6 +16,8 @@ class Orbit {
     this.moving = false;
     this.dragging = null;
     this.last = { x: 0, y: 0 };
+    this.pointers = new Map();
+    this.lastPinch = 0;
     this.keys = new Set();
     this._bind();
     this.apply();
@@ -23,17 +25,38 @@ class Orbit {
 
   _bind() {
     const d = this.dom;
+    d.style.touchAction = 'none';
     d.addEventListener('pointerdown', (e) => {
       if (!this.enabled) return;
       d.setPointerCapture(e.pointerId);
-      this.dragging = e.button === 2 || e.shiftKey ? 'pan' : 'rotate';
-      this.last = { x: e.clientX, y: e.clientY };
-      this.moving = true;
+      this.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (this.pointers.size === 1) {
+        this.dragging = e.button === 2 || e.shiftKey ? 'pan' : 'rotate';
+        this.last = { x: e.clientX, y: e.clientY };
+        this.moving = true;
+      } else if (this.pointers.size === 2) {
+        this.dragging = null;
+        this.lastPinch = this._pointerDistance();
+        this.vel.theta = this.vel.phi = 0;
+      }
     });
     d.addEventListener('pointermove', (e) => {
-      if (!this.enabled || !this.dragging) return;
-      const dx = e.clientX - this.last.x, dy = e.clientY - this.last.y;
-      this.last = { x: e.clientX, y: e.clientY };
+      if (!this.enabled || !this.pointers.has(e.pointerId)) return;
+      const prev = this.pointers.get(e.pointerId);
+      const dx = e.clientX - prev.x, dy = e.clientY - prev.y;
+      prev.x = e.clientX;
+      prev.y = e.clientY;
+      if (this.pointers.size >= 2) {
+        const distance = this._pointerDistance();
+        if (this.lastPinch && distance) {
+          const factor = this.lastPinch / distance;
+          this.spherical.radius = clamp(this.spherical.radius * factor, this.minRadius, this.maxRadius);
+          this.apply();
+        }
+        this.lastPinch = distance;
+        return;
+      }
+      if (!this.dragging) return;
       if (this.dragging === 'rotate') {
         this.spherical.theta -= dx * 0.0042;
         this.spherical.phi = clamp(this.spherical.phi - dy * 0.0038, this.minPhi, this.maxPhi);
@@ -48,7 +71,16 @@ class Orbit {
       }
       this.apply();
     });
-    const end = () => { this.dragging = null; };
+    const end = (e) => {
+      this.pointers.delete(e.pointerId);
+      this.lastPinch = 0;
+      this.dragging = null;
+      if (this.pointers.size === 1) {
+        const [point] = this.pointers.values();
+        this.last = { x: point.x, y: point.y };
+        this.dragging = 'rotate';
+      }
+    };
     d.addEventListener('pointerup', end);
     d.addEventListener('pointercancel', end);
     d.addEventListener('contextmenu', (e) => e.preventDefault());
@@ -60,6 +92,11 @@ class Orbit {
       this.moving = true;
       this.apply();
     }, { passive: false });
+  }
+
+  _pointerDistance() {
+    const [a, b] = this.pointers.values();
+    return a && b ? Math.hypot(a.x - b.x, a.y - b.y) : 0;
   }
 
   apply() {

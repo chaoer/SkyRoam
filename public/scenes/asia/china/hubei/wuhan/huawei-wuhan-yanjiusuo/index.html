@@ -63,6 +63,8 @@
     -webkit-backdrop-filter:blur(14px);box-shadow:var(--shadow)}
 
   #controls{right:24px;top:24px;display:flex;flex-direction:column;gap:10px;align-items:flex-end;pointer-events:auto}
+  html.skyroam-embedded #brand{top:78px;left:24px}
+  html.skyroam-embedded #controls{top:78px}
   .seg{display:flex;gap:4px;padding:5px;border-radius:12px}
   .seg button{border:0;background:transparent;color:var(--dim);font:inherit;font-size:12px;letter-spacing:.04em;padding:7px 12px;
     border-radius:8px;cursor:pointer;transition:all .25s;white-space:nowrap}
@@ -130,14 +132,24 @@
   #toast.show{opacity:1;transform:translate(-50%,0)}
 
   @media (max-width:880px){
-    #brand{left:16px;top:14px;max-width:70vw}
+    #brand{left:14px;top:14px;max-width:calc(100% - 28px)}
     #brand h1{font-size:15px}
     #brand .desc{display:none}
-    #controls{right:12px;top:12px;gap:6px}
+    #controls{left:12px;right:12px;top:68px;align-items:stretch;width:auto;gap:4px}
+    .seg{justify-content:center;flex-wrap:wrap;gap:2px;padding:4px}
     .seg button{padding:6px 9px;font-size:11px}
     .seg .lbl{display:none}
     #hint{left:16px;bottom:14px;font-size:10px;gap:8px}
     #minimap{display:none}
+    html.skyroam-map-uninitialized #minimap{display:none}
+    html.skyroam-touch #hint .desktop-hint{display:none}
+    html.skyroam-touch #hint .touch-hint{display:inline-flex}
+    html:not(.skyroam-touch) #hint .touch-hint{display:none}
+    html.skyroam-embedded #brand{top:66px;left:14px;max-width:calc(100% - 28px)}
+    html.skyroam-embedded #controls{top:116px}
+    html.skyroam-embedded #hint{left:12px;bottom:max(12px,env(safe-area-inset-bottom,0px));max-width:68%;font-size:10px;line-height:1.5}
+    html.skyroam-embedded #meta{right:12px;bottom:max(12px,env(safe-area-inset-bottom,0px))}
+    html.skyroam-mobile-map-visible #minimap{display:flex}
     #meta{right:12px;bottom:14px}
     #info{right:12px;left:12px;width:auto;top:auto;bottom:70px;transform:translateY(20px)}
     #info.show{transform:translateY(0)}
@@ -209,10 +221,11 @@
 </div>
 
 <div id="hint" class="hud">
-  <span class="k"><kbd>拖拽</kbd> 旋转</span>
-  <span class="k"><kbd>右键</kbd> 平移</span>
-  <span class="k"><kbd>滚轮</kbd> 缩放</span>
-  <span class="k">点击建筑查看信息 · 双击改名</span>
+  <span class="k desktop-hint"><kbd>拖拽</kbd> 旋转</span>
+  <span class="k desktop-hint"><kbd>右键</kbd> 平移</span>
+  <span class="k desktop-hint"><kbd>滚轮</kbd> 缩放</span>
+  <span class="k touch-hint"><kbd>单指拖动</kbd> 旋转 · <kbd>双指捏合</kbd> 缩放</span>
+  <span class="k">点按建筑查看信息</span>
 </div>
 
 <div id="meta" class="hud">
@@ -239,12 +252,13 @@
   (() => {
     const id = 'huawei-wuhan-yanjiusuo';
     const embedded = window.parent !== window;
+    const touchUI = navigator.maxTouchPoints > 0 || window.matchMedia('(pointer: coarse)').matches;
+    if (touchUI) document.documentElement.classList.add('skyroam-touch');
     if (embedded) {
       document.documentElement.classList.add('skyroam-embedded');
       const style = document.createElement('style');
       style.textContent =
-        'html.skyroam-embedded #brand{top:78px}' +
-        '@media(max-width:760px){html.skyroam-embedded #brand{top:62px;left:14px}}';
+        '@media(max-width:760px){html.skyroam-embedded:not(.skyroam-host-controls) #brand{top:62px;left:14px}}';
       document.head.appendChild(style);
     }
     const post = (type, label) => {

@@ -498,6 +498,19 @@ class App {
       const p = new THREE.Vector3(this.poi.cam[0], 0, this.poi.cam[2]);
       this.enterWalk(p);
     });
+    document.getElementById('walk-touch-controls').querySelectorAll('[data-walk-key]').forEach((button) => {
+      const key = button.dataset.walkKey;
+      const stop = (event) => { event.preventDefault(); this.walk.keys.delete(key); };
+      button.addEventListener('pointerdown', (event) => {
+        event.preventDefault();
+        button.setPointerCapture(event.pointerId);
+        if (this.mode === 'walk') this.walk.keys.add(key);
+      });
+      button.addEventListener('pointerup', stop);
+      button.addEventListener('pointercancel', stop);
+      button.addEventListener('lostpointercapture', stop);
+    });
+    document.querySelector('[data-walk-exit]').addEventListener('click', () => this.exitWalk(true));
     document.getElementById('btn-reset').addEventListener('click', () => {
       this.setMode('orbit');
       this.flyTo([120, 88, 120], [0, 72, 0], 1.8);
@@ -515,7 +528,10 @@ class App {
       this._updateLabelVisibility();
     });
     document.getElementById('btn-help').addEventListener('click', () => {
-      document.getElementById('help').classList.toggle('show');
+      const help = document.getElementById('help');
+      const open = help.classList.toggle('show');
+      help.setAttribute('aria-hidden', String(!open));
+      document.getElementById('btn-help').setAttribute('aria-expanded', String(open));
     });
     const sidebarEl = document.getElementById('sidebar');
     const syncPoiBtn = () => document.getElementById('btn-poi-open').classList.toggle('on', !sidebarEl.classList.contains('collapsed'));
@@ -535,6 +551,14 @@ class App {
     document.getElementById('tour-play').addEventListener('click', (e) => {
       this.tourPlaying = !this.tourPlaying;
       e.currentTarget.textContent = this.tourPlaying ? '❚❚' : '▶';
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        const help = document.getElementById('help');
+        help.classList.remove('show');
+        help.setAttribute('aria-hidden', 'true');
+        document.getElementById('btn-help').setAttribute('aria-expanded', 'false');
+      }
     });
   }
 
@@ -816,6 +840,14 @@ class App {
     this.walk.savedTarget = this.orbit.target.clone();
     this.mode = 'walk';
     this.orbit.enabled = false;
+    this.orbit.pointers.clear();
+    this.orbit.dragging = null;
+    this.walk.keys.clear();
+    if (innerWidth <= 620) {
+      document.getElementById('info').classList.remove('show');
+      document.getElementById('sidebar').classList.add('collapsed');
+      document.getElementById('btn-poi-open').classList.remove('on');
+    }
     document.body.classList.add('walking');
     document.getElementById('tour-bar').classList.remove('show');
     document.body.classList.remove('touring');
@@ -829,9 +861,9 @@ class App {
     this.walk.yaw = Math.atan2(-look.x, -look.z);
     this.walk.pitch = Math.asin(clamp(look.y, -1, 1));
     this.walk.jump = 0;
-    this._toast('点击画面锁定视角，WASD 行走，Esc 退出');
+    this._toast('拖动画面转向；触控可用左下方向键移动并点按“退出漫步”');
     const onClick = () => {
-      if (this.mode !== 'walk') return;
+      if (this.mode !== 'walk' || navigator.maxTouchPoints > 0) return;
       try {
         const p = this.canvas.requestPointerLock?.();
         if (p && p.catch) p.catch(() => {});
@@ -840,14 +872,26 @@ class App {
     this.canvas.addEventListener('click', onClick);
     this._walkClick = onClick;
     // 兜底：未锁定指针时，按住拖拽也能转向
-    this._walkDrag = false;
-    this._walkDown = () => { this._walkDrag = true; };
-    this._walkUp = () => { this._walkDrag = false; };
-    this._walkDragMove = (e) => {
-      if (this.mode !== 'walk' || this.walk.locked || !this._walkDrag) return;
-      this.walk.yaw -= e.movementX * 0.0024;
-      this.walk.pitch = clamp(this.walk.pitch - e.movementY * 0.002, -1.2, 1.2);
-    };
+      this._walkDrag = false;
+      this._walkPointer = null;
+      this._walkDown = (event) => {
+        this._walkDrag = true;
+        this._walkPointer = { id: event.pointerId, x: event.clientX, y: event.clientY };
+      };
+      this._walkUp = (event) => {
+        if (this._walkPointer?.id !== event.pointerId) return;
+        this._walkDrag = false;
+        this._walkPointer = null;
+      };
+      this._walkDragMove = (event) => {
+        if (this.mode !== 'walk' || this.walk.locked || !this._walkDrag || this._walkPointer?.id !== event.pointerId) return;
+        const dx = event.clientX - this._walkPointer.x;
+        const dy = event.clientY - this._walkPointer.y;
+        this._walkPointer.x = event.clientX;
+        this._walkPointer.y = event.clientY;
+        this.walk.yaw -= dx * 0.0024;
+        this.walk.pitch = clamp(this.walk.pitch - dy * 0.002, -1.2, 1.2);
+      };
     this.canvas.addEventListener('pointerdown', this._walkDown);
     addEventListener('pointerup', this._walkUp);
     addEventListener('pointermove', this._walkDragMove);

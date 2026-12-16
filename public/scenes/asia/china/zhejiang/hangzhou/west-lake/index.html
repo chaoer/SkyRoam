@@ -164,6 +164,17 @@
     .sx-solar svg { width: 13px; height: 13px; color: var(--sx-gold-l); }
     #solar-time-label { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 10.5px; letter-spacing: .06em; color: rgba(235, 242, 236, .72); width: 36px; }
     #solar-slider { width: 74px; height: 3px; accent-color: var(--sx-gold); cursor: pointer; }
+    .sx-advanced { position: relative; display: flex; flex: none; }
+    .sx-advanced-trigger { cursor: pointer; list-style: none; }
+    .sx-advanced-trigger::-webkit-details-marker { display: none; }
+    .sx-advanced:not([open]) > .sx-advanced-menu { display: none; }
+    .sx-advanced[open] .sx-advanced-trigger { background: rgba(201, 164, 92, .12); color: var(--sx-gold-l); }
+    .sx-advanced-menu {
+      position: absolute; top: calc(100% + 8px); right: 0; z-index: 40; min-width: 170px; padding: 6px;
+      border: 1px solid var(--sx-line); border-radius: 12px; background: var(--sx-glass);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, .4); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    }
+    .sx-advanced-menu .sx-btn { width: 100%; justify-content: flex-start; }
 
     /* ---------- 八景抽屉 ---------- */
     #spots-sidebar {
@@ -264,16 +275,19 @@
       .sx-toolrow { flex-wrap: wrap; justify-content: flex-end; }
     }
     @media (max-width: 900px) {
+      html.skyroam-embedded .sx-top { padding-top: max(62px, env(safe-area-inset-top, 0px)); }
       .sx-title .sx-title-sub, .sx-title .sx-title-en { display: none; }
       .sx-title h1 { font-size: 25px; }
       .sx-seal { width: 42px; height: 42px; }
       .sx-top { padding: 14px 14px 26px; }
+      html.skyroam-embedded .sx-top { padding-top: max(62px, env(safe-area-inset-top, 0px)); }
       #spots-sidebar { top: 80px; left: 14px; }
       footer { left: 14px !important; right: 14px !important; }
       #spot-card { width: 320px; }
     }
     @media (max-width: 640px) {
       .sx-top { flex-wrap: wrap; gap: 8px; padding: 12px 12px 24px; }
+      html.skyroam-embedded .sx-top { padding-top: max(62px, env(safe-area-inset-top, 0px)); }
       .sx-brand { gap: 9px; width: 100%; }
       .sx-title h1 { font-size: 22px; letter-spacing: .18em; }
       .sx-title .sx-title-sub { display: block; font-size: 8.5px; letter-spacing: .14em; margin-top: 2px; }
@@ -281,15 +295,15 @@
       .sx-seal span { font-size: 12px; }
       .sx-progress { margin-left: auto; padding-right: 2px; font-size: 10px; }
       .sx-tools { width: 100%; align-items: stretch; }
-      .sx-toolrow { width: 100%; justify-content: space-between; gap: 3px; padding: 5px; border-radius: 12px; }
+      .sx-toolrow { width: 100%; flex-wrap: wrap; justify-content: center; gap: 3px; padding: 5px; border-radius: 12px; }
       .sx-btn { height: 34px; padding: 0 8px; }
-      .sx-btn .sx-label { display: none; }
+      .sx-btn .sx-label { display: inline; }
       .sx-iconbtn { width: 34px; }
       .sx-iconbtn.sx-withlabel { width: auto; padding: 0 8px; }
       .sx-seg { flex: 1; justify-content: space-between; padding: 2px; }
       .sx-seg .sx-btn { flex: 1; padding: 0 5px; font-size: 11px; }
       .sx-solar { display: none; }
-      #spots-sidebar { top: 104px; left: 10px; right: 10px; width: auto; max-height: calc(100% - 210px); }
+      #spots-sidebar { top: 172px; left: 10px; right: 10px; width: auto; max-height: calc(100% - 230px); }
       #spot-card { left: 10px; right: 10px; bottom: 62px; width: auto; }
       footer { left: 10px !important; right: 10px !important; bottom: 10px !important; }
       footer > div:first-child { font-size: 9px !important; padding: 5px 9px !important; }
@@ -413,17 +427,24 @@
           <i data-lucide="ship"></i><span class="sx-label">摇橹船</span>
         </button>
 
-        <button id="btn-audio" title="环境音效与南屏钟声" class="sx-btn sx-iconbtn">
-          <i data-lucide="volume-x" id="icon-audio"></i>
+        <button id="btn-audio" title="环境音效与南屏钟声" aria-label="环境声音：关闭" class="sx-btn sx-iconbtn sx-withlabel">
+          <i data-lucide="volume-x" id="icon-audio"></i><span class="sx-label">声音</span>
         </button>
 
         <button id="btn-reset-view" title="重置全景视角" class="sx-btn sx-iconbtn">
           <i data-lucide="compass"></i>
         </button>
 
-        <button id="btn-pipeline-modal" title="Blender / QGIS 资产接入规范" class="sx-btn sx-iconbtn sx-withlabel">
-          <i data-lucide="layers"></i><span class="sx-label">管线</span>
-        </button>
+        <details class="sx-advanced">
+          <summary class="sx-btn sx-iconbtn sx-withlabel sx-advanced-trigger" title="更多功能" aria-label="更多功能">
+            <i data-lucide="more-horizontal"></i><span class="sx-label">更多</span>
+          </summary>
+          <div class="sx-advanced-menu">
+            <button id="btn-pipeline-modal" title="Blender / QGIS 资产接入规范" class="sx-btn">
+              <i data-lucide="layers"></i><span class="sx-label">资产接入规范</span>
+            </button>
+          </div>
+        </details>
       </div>
     </div>
   </header>
@@ -2786,6 +2807,9 @@
       waveGain.gain.setTargetAtTime(state.audioEnabled ? 0.045 : 0.0, audioCtx.currentTime, 0.35);
       const icon = document.getElementById('icon-audio');
       icon.setAttribute('data-lucide', state.audioEnabled ? 'volume-2' : 'volume-x');
+      const audioButton = document.getElementById('btn-audio');
+      audioButton.setAttribute('aria-label', `环境声音：${state.audioEnabled ? '开启' : '关闭'}`);
+      audioButton.querySelector('.sx-label').textContent = state.audioEnabled ? '静音' : '声音';
       lucide.createIcons();
       showToast(state.audioEnabled ? '已开启西湖湖畔白噪音' : '已静音');
     }
@@ -3040,8 +3064,10 @@
     });
 
     const sidebar = document.getElementById('spots-sidebar');
+    const advancedMenu = document.querySelector('.sx-advanced');
     let sidebarOpen = false;
     function syncSidebar() {
+      if (advancedMenu) advancedMenu.open = false;
       sidebar.style.transform = sidebarOpen ? 'translateX(0)' : 'translateX(-115%)';
       const toggleBtn = document.getElementById('btn-toggle-sidebar');
       if (toggleBtn) toggleBtn.classList.toggle('active', sidebarOpen);
@@ -3097,6 +3123,7 @@
 
     const modal = document.getElementById('pipeline-modal');
     document.getElementById('btn-pipeline-modal').addEventListener('click', () => {
+      if (advancedMenu) advancedMenu.open = false;
       modal.classList.remove('hidden');
       modal.classList.add('flex');
     });
@@ -3276,6 +3303,7 @@
       function send(type, label) {
         try {
           if (window.parent !== window) {
+            document.documentElement.classList.add('skyroam-embedded');
             window.parent.postMessage(
               label ? { skyroam: type, id: id, label: label } : { skyroam: type, id: id },
               '*'

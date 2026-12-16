@@ -33,17 +33,28 @@ const CSS = `
   font-variant-numeric:tabular-nums}
 .sr-splat-credit{position:absolute;right:18px;bottom:14px;font-size:10px;color:rgba(235,242,248,.42);
   letter-spacing:.05em;text-align:right;line-height:1.5}
-.sr-splat-hint{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:40;
-  padding:7px 14px;border-radius:999px;background:rgba(8,12,20,.62);color:rgba(235,242,248,.8);
+.sr-splat-context{position:fixed;left:16px;top:68px;z-index:40;max-width:min(360px,calc(100vw - 32px));
+  padding:8px 12px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(8,12,20,.58);
+  color:rgba(235,242,248,.82);font:12px/1.45 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  letter-spacing:.04em;backdrop-filter:blur(8px);pointer-events:none}
+.sr-splat-context strong{display:block;color:#fff;font-size:13px;font-weight:600}
+.sr-splat-context small{display:block;color:rgba(235,242,248,.58);font-size:10px}
+.sr-splat-hint{position:fixed;left:16px;bottom:16px;z-index:40;
+  padding:8px 12px;border-radius:999px;background:rgba(8,12,20,.62);color:rgba(235,242,248,.8);
   font:12px/1.4 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;letter-spacing:.06em;
-  backdrop-filter:blur(6px);transition:opacity .8s ease;pointer-events:none}
-.sr-splat-hint.is-hidden{opacity:0}
+  backdrop-filter:blur(6px);pointer-events:none}
+.sr-splat-hint.is-hidden{opacity:1}
 .sr-splat-reset{position:fixed;right:16px;bottom:16px;z-index:40;border:1px solid rgba(255,255,255,.18);
   background:rgba(8,12,20,.55);color:rgba(235,242,248,.82);border-radius:999px;padding:8px 14px;
   font:12px/1 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;letter-spacing:.08em;cursor:pointer;
   backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .5s ease}
 .sr-splat-reset.is-on{opacity:1;pointer-events:auto}
 .sr-splat-reset:hover{border-color:rgba(127,227,212,.6);color:#fff}
+@media (max-width:600px){
+  .sr-splat-context{left:max(12px,env(safe-area-inset-left,0px));top:max(56px,calc(env(safe-area-inset-top,0px) + 54px));max-width:calc(100vw - 24px)}
+  .sr-splat-hint{left:max(12px,env(safe-area-inset-left,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));max-width:calc(100vw - 150px);font-size:11px}
+  .sr-splat-reset{right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));padding:9px 10px;font-size:11px}
+}
 .sr-splat-error{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;
   background:rgba(5,7,12,.92);color:#f2f5f8;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 .sr-splat-error.is-on{display:flex}
@@ -578,9 +589,21 @@ export async function mountSplat(options) {
   const bar = overlay.querySelector('.sr-splat-progress i');
   const status = overlay.querySelector('.sr-splat-status');
 
+  const context = document.createElement('div');
+  context.className = 'sr-splat-context';
+  const contextTitle = document.createElement('strong');
+  contextTitle.textContent = title;
+  const contextCredit = document.createElement('small');
+  contextCredit.textContent = attribution;
+  context.append(contextTitle, contextCredit);
+  document.body.appendChild(context);
+
   const hint = document.createElement('div');
   hint.className = 'sr-splat-hint is-hidden';
-  hint.textContent = '拖拽旋转 · 滚轮缩放 · 双指平移';
+  const isTouchUi = navigator.maxTouchPoints > 0 || window.matchMedia?.('(pointer: coarse)').matches;
+  hint.textContent = isTouchUi
+    ? '单指拖动旋转 · 双指缩放 / 平移'
+    : '拖拽旋转 · 滚轮缩放 · 右键平移';
   document.body.appendChild(hint);
 
   const reset = document.createElement('button');
@@ -656,7 +679,6 @@ export async function mountSplat(options) {
     requestAnimationFrame(() => requestAnimationFrame(() => {
       post('ready');
       hint.classList.remove('is-hidden');
-      setTimeout(() => hint.classList.add('is-hidden'), 4200);
     }));
     setTimeout(() => overlay.remove(), 700);
   };

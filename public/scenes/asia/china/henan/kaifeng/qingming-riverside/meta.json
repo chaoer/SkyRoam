@@ -10,7 +10,7 @@
   "entry": "index.html",
   "embed": null,
   "thumbnail": "thumb.svg",
-  "desc": { "zh": "一页手卷式入口：点「穿越」在新标签页打开原作者 xianxie6 的《清明上河》公开体验；本页不复制其代码与素材，仅作引用与导览。" },
+  "desc": { "zh": "一页手卷式导览：点「穿越」会在新标签页打开原作者 xianxie6 的《清明上河》公开体验。本页为 SkyRoam 原创入口与导览；CC-BY-4.0 仅适用于本页，不适用于外链体验。" },
   "tags": ["长卷", "汴河", "汴京", "入口"],
   "license": { "code": "CC-BY-4.0", "attribution": "chaoer", "sourceUrl": null },
   "credits": [
