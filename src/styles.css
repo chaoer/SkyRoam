@@ -796,12 +796,24 @@ body:not(.ready) .map-note {
   flex-direction: column;
   flex: none;
   width: 100%;
-  gap: 3px;
+  gap: 5px;
   padding: 12px 13px 14px;
 }
 
+.dest-teaser {
+  display: -webkit-box;
+  min-height: 2.8em;
+  overflow: hidden;
+  color: rgba(195, 213, 211, 0.74);
+  font-size: 10.5px;
+  line-height: 1.45;
+  letter-spacing: 0.015em;
+  text-wrap: pretty;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
 .dest-name {
-  font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.02em;
   white-space: nowrap;
@@ -2140,6 +2152,11 @@ body:not(.ready) .map-note {
     padding: 9px 10px 11px;
   }
 
+  .dest-teaser {
+    font-size: 9.5px;
+    min-height: 2.9em;
+  }
+
   .dest-name {
     font-size: 12.5px;
   }
@@ -2251,6 +2268,89 @@ body:not(.ready) .map-note {
 
   .picker-card {
     width: 128px;
+  }
+}
+
+/* ---------- Editorial finish ---------- */
+.brand-mark {
+  filter: drop-shadow(0 0 8px rgba(98, 216, 204, 0.3));
+}
+
+.search-box {
+  background:
+    linear-gradient(115deg, rgba(10, 26, 39, 0.86), rgba(5, 13, 22, 0.72));
+  border-color: rgba(140, 205, 210, 0.2);
+}
+
+.dest-panel {
+  background:
+    radial-gradient(ellipse at 50% -8%, rgba(39, 79, 83, 0.32), transparent 55%),
+    linear-gradient(160deg, rgba(8, 20, 29, 0.98), rgba(3, 9, 16, 0.97));
+}
+
+.dest-head {
+  position: relative;
+}
+
+.dest-head::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 74px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+
+.dest-kicker {
+  color: #82d8ce;
+}
+
+.dest-head h2 {
+  text-shadow: 0 8px 28px rgba(98, 216, 204, 0.1);
+}
+
+.dest-card {
+  border-color: rgba(154, 197, 195, 0.18);
+  background: linear-gradient(160deg, rgba(14, 29, 39, 0.88), rgba(5, 13, 21, 0.94));
+}
+
+.dest-card:hover,
+.dest-card:focus-visible {
+  border-color: rgba(130, 216, 206, 0.62);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.48), 0 0 26px rgba(98, 216, 204, 0.14);
+}
+
+.dest-thumb::after {
+  background:
+    linear-gradient(180deg, rgba(3, 9, 15, 0.02) 32%, rgba(3, 9, 15, 0.64)),
+    linear-gradient(120deg, rgba(8, 17, 23, 0.16), transparent 48%);
+}
+
+.dest-type {
+  border-color: rgba(213, 226, 212, 0.28);
+  color: rgba(242, 246, 232, 0.92);
+}
+
+.dest-name {
+  font-family: var(--font-display);
+  letter-spacing: 0.06em;
+}
+
+.dest-meta {
+  color: #91a9ad;
+}
+
+.destinations-toggle {
+  border-color: rgba(140, 215, 210, 0.3);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 760px) {
+  .dest-panel {
+    background:
+      radial-gradient(ellipse at 50% -8%, rgba(39, 79, 83, 0.28), transparent 55%),
+      rgba(4, 11, 19, 0.98);
   }
 }
 

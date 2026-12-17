@@ -170,6 +170,41 @@
     #caption{bottom:130px}
     .load-art{display:none}
   }
+  /* editorial finish */
+  .glass{
+    background:linear-gradient(145deg,rgba(255,253,247,.72),rgba(246,241,230,.48));
+    border-color:rgba(176,141,87,.24);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.64),0 12px 36px rgba(30,26,20,.14);
+  }
+  .glass-dark{
+    background:linear-gradient(150deg,rgba(23,22,19,.74),rgba(11,11,9,.82));
+    border-color:rgba(244,238,224,.2);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 18px 48px rgba(10,9,7,.34);
+  }
+  .titlecard{
+    background:linear-gradient(155deg,rgba(251,248,240,.58),rgba(246,241,230,.3));
+    border-color:rgba(255,255,255,.48);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.62),0 14px 38px rgba(34,30,23,.12);
+  }
+  .titlecard::before{width:2px;background:linear-gradient(to bottom,var(--gold),rgba(176,141,87,.12))}
+  .seal{box-shadow:0 0 0 3px rgba(156,51,35,.07),0 6px 18px rgba(34,30,23,.1)}
+  .hour{box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 8px 24px rgba(30,26,20,.1)}
+  .bottom .panel{box-shadow:inset 0 1px 0 rgba(255,255,255,.68),0 16px 42px rgba(30,26,20,.16)}
+  .rail b{box-shadow:0 0 0 3px rgba(35,32,26,.06)}
+  .rail b.on{box-shadow:0 0 0 3px rgba(156,51,35,.14),0 0 10px rgba(156,51,35,.28)}
+  .bar button{background:rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.55)}
+  .bar button:hover{box-shadow:0 4px 14px rgba(176,141,87,.12),inset 0 1px 0 rgba(255,255,255,.7)}
+  #caption{box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 14px 40px rgba(0,0,0,.3)}
+  #caption h2{letter-spacing:.4em}
+
+  @media (max-width:760px){
+    .titlecard{background:linear-gradient(155deg,rgba(251,248,240,.7),rgba(246,241,230,.42))}
+    .bottom .panel{box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 12px 32px rgba(30,26,20,.14)}
+    .hour{background:rgba(250,247,239,.74)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  }
 </style>
 <script type="importmap">
 { "imports": {

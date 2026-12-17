@@ -98,7 +98,7 @@ export class Destinations {
       const card = document.createElement('button');
       card.type = 'button';
       card.className = 'dest-card';
-      card.setAttribute('aria-label', `进入${scene.name.zh}`);
+      card.setAttribute('aria-label', `进入${scene.name.zh}${scene.desc?.zh ? `：${scene.desc.zh}` : ''}`);
 
       const thumb = document.createElement('span');
       thumb.className = 'dest-thumb';
@@ -132,7 +132,10 @@ export class Destinations {
       meta.className = 'dest-meta';
       const region = [scene.adminNames.zh[2], scene.adminNames.zh[3]].filter(Boolean).join(' · ');
       meta.textContent = region || scene.name.en;
-      body.append(name, meta);
+      const teaser = document.createElement('span');
+      teaser.className = 'dest-teaser';
+      teaser.textContent = scene.desc?.zh ?? '';
+      body.append(name, meta, teaser);
 
       const flag = document.createElement('span');
       flag.className = 'dest-flag';

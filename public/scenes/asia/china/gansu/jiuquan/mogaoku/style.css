@@ -392,6 +392,79 @@ html.loading-now #loading { display: flex; opacity: 1; }
 }
 .load-pct i { font-style: normal; margin-left: 2px; opacity: .6; }
 
+/* ---------- Film-grade finish ---------- */
+#ui {
+  padding-left: max(28px, env(safe-area-inset-left));
+  padding-right: max(28px, env(safe-area-inset-right));
+  background: linear-gradient(180deg, rgba(5, 4, 4, .58), rgba(5, 4, 4, .18) 72%, transparent);
+}
+
+.brand-line {
+  text-shadow: 0 2px 18px rgba(0, 0, 0, .72);
+}
+
+.mini-seal {
+  border-color: rgba(193, 74, 54, .72);
+  box-shadow: 0 0 0 3px rgba(150, 48, 35, .08), 0 6px 24px rgba(0, 0, 0, .28);
+}
+
+button.btn {
+  border-color: rgba(216, 182, 126, .28);
+  background: linear-gradient(180deg, rgba(24, 17, 13, .68), rgba(10, 8, 7, .72));
+  box-shadow: inset 0 1px 0 rgba(255, 241, 214, .08), 0 6px 18px rgba(0, 0, 0, .18);
+}
+
+button.btn:hover,
+button.btn:focus-visible {
+  border-color: rgba(230, 190, 106, .78);
+  background: linear-gradient(180deg, rgba(54, 35, 22, .78), rgba(22, 15, 11, .82));
+}
+
+button.btn.on {
+  border-color: rgba(224, 174, 95, .78);
+  background: linear-gradient(180deg, rgba(91, 49, 29, .82), rgba(48, 25, 18, .86));
+  box-shadow: inset 0 0 16px rgba(193, 112, 54, .14), 0 5px 20px rgba(0, 0, 0, .26);
+}
+
+.time {
+  border-color: rgba(216, 182, 126, .24);
+  background: linear-gradient(180deg, rgba(20, 14, 10, .72), rgba(8, 7, 6, .78));
+}
+
+#seek {
+  background: linear-gradient(90deg, rgba(200, 164, 106, .68), rgba(200, 164, 106, .22));
+  box-shadow: 0 0 10px rgba(200, 164, 106, .12);
+}
+
+#seek::-webkit-slider-thumb {
+  width: 11px;
+  height: 11px;
+  box-shadow: 0 0 0 3px rgba(200, 164, 106, .16), 0 0 12px rgba(200, 164, 106, .62);
+}
+
+#sub {
+  padding: 9px 18px 11px;
+  background: linear-gradient(180deg, rgba(9, 7, 6, .02), rgba(9, 7, 6, .38));
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 1), 0 0 30px rgba(0, 0, 0, .72);
+}
+
+#explorebar .presets {
+  border-color: rgba(200, 164, 106, .3);
+  background: linear-gradient(180deg, rgba(22, 16, 12, .78), rgba(8, 7, 6, .84));
+  box-shadow: inset 0 1px 0 rgba(255, 241, 214, .08), 0 16px 42px rgba(0, 0, 0, .44);
+}
+
+@media (max-width: 760px) {
+  #ui {
+    padding: max(14px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  }
+
+  #sub {
+    padding: 8px 12px 10px;
+    background: linear-gradient(180deg, rgba(9, 7, 6, .02), rgba(9, 7, 6, .32));
+  }
+}
+
 .noscript {
   position: fixed;
   inset: 0;
