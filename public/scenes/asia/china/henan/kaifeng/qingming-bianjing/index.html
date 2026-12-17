@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>清明上河 · 汴京</title>
-<meta name="description" content="《清明上河图》北宋汴京：汴河、虹桥与城门内外街市的实时三维复原">
+<meta name="description" content="北宋汴京意象的程序化三维场景，沿汴河布置街巷、桥与城门，可切换上午、黄昏和春雨氛围。此为风格化创作，不是历史街区或《清明上河图》的精确复原。">
 <meta name="theme-color" content="#eee6d3">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
@@ -226,7 +226,7 @@ html[lang="en"] #toast{letter-spacing:.3px;font-size:14.5px}
 <div id="loader">
   <div class="box">
     <h2 data-i18n="load_title">清明上河</h2>
-    <div class="sub" data-i18n="load_sub">北宋东京 · 汴河虹桥 · 实时三维复原</div>
+    <div class="sub" data-i18n="load_sub">北宋汴京意象 · 汴河街巷 · 程序化场景</div>
     <div class="bar"><i id="load-bar"></i></div>
     <div class="msg" id="load-msg" data-i18n="p0">正在展开长卷……</div>
     <div class="err" id="load-err" hidden></div>
@@ -241,8 +241,8 @@ html[lang="en"] #toast{letter-spacing:.3px;font-size:14.5px}
 (function(){
   var D = {
     zh: {
-      doc_title:'清明上河 · 汴京', doc_desc:'《清明上河图》北宋汴京：汴河、虹桥与城门内外街市的实时三维复原',
-      canvas_label:'《清明上河图》汴京三维场景，可拖动观察', brand_title:'清明上河 · 汴京', brand_sub:'北宋东京　汴河　虹桥　城门',
+      doc_title:'清明上河 · 汴京', doc_desc:'北宋汴京意象的程序化三维场景，沿汴河布置街巷、桥与城门，可切换上午、黄昏和春雨氛围。此为风格化创作，不是历史街区或《清明上河图》的精确复原。',
+      canvas_label:'北宋汴京意象三维场景，可拖动观察', brand_title:'汴京意象场景', brand_sub:'程序化街巷　汴河　虹桥　城门',
       atm_group:'氛围', atm_morning:'清明上午', atm_morning_t:'清明时节的上午', atm_dusk:'黄昏华灯', atm_dusk_t:'黄昏，华灯初上', atm_rain:'清明春雨', atm_rain_t:'清明时节雨纷纷',
       sub_morning:'北宋东京　清明时节　上午', sub_dusk:'黄昏　华灯初上', sub_rain:'清明时节雨纷纷',
       tools_group:'工具', lang_toast:'已切换为中文',
@@ -257,19 +257,19 @@ html[lang="en"] #toast{letter-spacing:.3px;font-size:14.5px}
       v_bank:'虹桥河岸', v_bank_s:'河岸', v_bank_t:'虹桥河岸（2）', v_over:'汴河全景', v_over_s:'全景', v_over_t:'汴河全景（1）',
       v_tour:'展卷巡游', v_tour_s:'展卷', v_tour_t:'展卷巡游（空格）：从郊野沿汴河一路到城内', v_tour_stop:'收卷', v_tour_stop_s:'收卷',
       tour_taken:'已接管镜头', tour_done:'长卷已展毕',
-      load_title:'清明上河', load_sub:'北宋东京 · 汴河虹桥 · 实时三维复原',
+      load_title:'汴京意象', load_sub:'北宋汴京意象 · 汴河街巷 · 程序化场景',
       p0:'正在展开长卷……', p1:'铺开绢本……', p2:'引汴河之水……', p3:'砌驳岸，架虹桥……', p4:'起城门，筑城墙……', p5:'沿街起屋，挂招牌……',
       p6:'码头、货摊、船只……', p7:'栽柳种树……', p8:'行人、车马、驼队……', p9:'合并几何，准备光影……', p10:'调色……',
       err_cdn:'三维引擎没有加载成功：请确认仓库里的 vendor 文件夹完整，并通过网页服务器打开本页（例如 GitHub Pages，或在项目根目录运行 python3 -m http.server 8000 --bind 127.0.0.1）。',
-      err_file:'请通过网页服务器打开本页：直接双击 HTML 文件时，浏览器会拦截本地的模块脚本。可以在项目根目录运行 python3 -m http.server 8000 --bind 127.0.0.1，再访问 http://127.0.0.1:8000/opus-5.5/qingming-bianjing.html。',
+      err_file:'请通过网页服务器打开本页：直接双击 HTML 文件时，浏览器会拦截本地的模块脚本。可以在项目根目录运行 python3 -m http.server 8000 --bind 127.0.0.1，再访问当前页面对应的本地地址。',
       err_webgl:'当前浏览器或设备不支持 WebGL，无法显示三维场景。请换用新版 Chrome、Edge、Safari 或 Firefox，并确认已开启硬件加速。',
       err_ctx:'无法创建 WebGL 上下文：请确认浏览器已开启硬件加速。', err_gen:'场景生成出错：'
     },
     en: {
-      doc_title:'Along the River · Bianjing', doc_desc:'A real-time 3D recreation of Northern Song Bianjing from "Along the River During the Qingming Festival": the Bian River, the Rainbow Bridge and the market streets around the city gate',
-      canvas_label:'3D scene of Bianjing from "Along the River During the Qingming Festival" — drag to look around', brand_title:'Along the River · Bianjing', brand_sub:'Northern Song Dongjing · Bian River · Rainbow Bridge · City Gate',
-      atm_group:'Atmosphere', atm_morning:'Morning', atm_morning_t:'A morning in the Qingming season', atm_dusk:'Dusk', atm_dusk_t:'Dusk, as the lanterns are lit', atm_rain:'Spring Rain', atm_rain_t:'The drizzling rain of Qingming',
-      sub_morning:'Northern Song Dongjing · Qingming season · Morning', sub_dusk:'Dusk · The lanterns are being lit', sub_rain:'Spring rain at Qingming',
+      doc_title:'Along the River · Bianjing', doc_desc:'A stylized procedural 3D scene inspired by Northern Song Bianjing and the painting "Along the River During the Qingming Festival." It imagines a Bian River, Rainbow Bridge and market streets; it is not a precise reconstruction of the painting or a historical site.',
+      canvas_label:'Stylized 3D scene inspired by Bianjing and "Along the River During the Qingming Festival" — drag to look around', brand_title:'Bianjing in the Imagination', brand_sub:'Northern Song inspiration · River · Bridge · Market streets',
+      atm_group:'Atmosphere', atm_morning:'Morning mood', atm_morning_t:'A Qingming-inspired spring morning', atm_dusk:'Dusk', atm_dusk_t:'A dusk lighting preset', atm_rain:'Spring rain', atm_rain_t:'A Qingming-inspired spring rain mood',
+      sub_morning:'Northern Song Bianjing inspiration · Spring morning mood', sub_dusk:'Dusk lighting preset', sub_rain:'Qingming-inspired spring rain mood',
       tools_group:'Tools', lang_toast:'Switched to English',
       q_high_s:'HQ', q_light_s:'Lite', q_high_t:'Quality: High (click for Lite)', q_light_t:'Quality: Lite (click for High)', q_high_toast:'Quality: High', q_light_toast:'Quality: Lite',
       sound_t:'Ambient sound (off by default)', sound_on:'Ambient sound on', sound_off:'Ambient sound off',
@@ -282,11 +282,11 @@ html[lang="en"] #toast{letter-spacing:.3px;font-size:14.5px}
       v_bank:'Riverbank', v_bank_s:'Bank', v_bank_t:'The Rainbow Bridge from the riverbank (2)', v_over:'River View', v_over_s:'River', v_over_t:'Overview of the Bian River (1)',
       v_tour:'Unroll Scroll', v_tour_s:'Unroll', v_tour_t:'Unroll the scroll (Space): from the countryside along the river into the city', v_tour_stop:'Roll Up', v_tour_stop_s:'Roll up',
       tour_taken:'You have the camera', tour_done:'The scroll is fully unrolled',
-      load_title:'Along the River', load_sub:'Northern Song Bianjing · Bian River & Rainbow Bridge · Real-time 3D',
+      load_title:'Bianjing in the Imagination', load_sub:'A stylized procedural scene · River · Bridge · Market streets',
       p0:'Unrolling the scroll…', p1:'Laying out the silk…', p2:'Filling the Bian River…', p3:'Building the embankments and the Rainbow Bridge…', p4:'Raising the city gate and walls…', p5:'Building shops and hanging the signs…',
       p6:'Docks, stalls and boats…', p7:'Planting willows and trees…', p8:'People, carts and camel caravans…', p9:'Merging geometry, preparing the light…', p10:'Grading the colours…',
       err_cdn:'The 3D engine failed to load: please make sure the vendor folder is complete and open this page through a web server (e.g. GitHub Pages, or run python3 -m http.server 8000 --bind 127.0.0.1 in the project root).',
-      err_file:'Please open this page through a web server: browsers block local module scripts when an HTML file is opened directly. Run python3 -m http.server 8000 --bind 127.0.0.1 in the project root, then visit http://127.0.0.1:8000/opus-5.5/qingming-bianjing.html.',
+      err_file:'Please open this page through a web server: browsers block local module scripts when an HTML file is opened directly. Run python3 -m http.server 8000 --bind 127.0.0.1 in the project root, then open the local address for this page.',
       err_webgl:'This browser or device does not support WebGL, so the 3D scene cannot be shown. Please use a recent Chrome, Edge, Safari or Firefox with hardware acceleration enabled.',
       err_ctx:'Could not create a WebGL context: please make sure hardware acceleration is enabled.', err_gen:'Error while building the scene: '
     }

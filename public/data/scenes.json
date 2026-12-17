@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T08:08:31.659Z",
+  "generatedAt": "2026-12-17T10:34:28.338Z",
   "scenes": [
     {
       "schemaVersion": 1,
@@ -183,7 +183,7 @@
       "embed": null,
       "thumbnail": "thumb.svg",
       "desc": {
-        "zh": "北宋王希孟《千里江山图》的程序意临：青绿山水按矾绢、起稿、勾皴、石青石绿、赭石、云气、题跋十道工序逐层画出，自右向左展卷。原作藏于故宫博物院。"
+        "zh": "《千里江山图》的程序绘制演示，按十个阶段呈现底色、轮廓、青绿设色与题跋等画面层次。可播放、暂停、调速或拖动进度查看；这些阶段是网页的展示步骤，不代表对原作绘制工序的考证。"
       },
       "tags": [
         "青绿山水",
@@ -321,7 +321,7 @@
       "embed": null,
       "thumbnail": "thumb.svg",
       "desc": {
-        "zh": "以数字长卷呈现敦煌莫高窟的夜色与洞窟意象：先从鸣沙山、星空和崖壁灯火缓缓入场，再进入覆斗顶石窟，近看藻井、佛龛与千佛。场景中的建筑与壁画为程序化演绎，并非文物的精确复原。"
+        "zh": "以数字长卷呈现敦煌莫高窟的夜色想象：从鸣沙山与星空下的崖壁灯影，进入一处覆斗顶石窟，近看程序化设计的藻井、佛龛与千佛纹样。场景建筑与壁画为艺术化演绎，并非文物的精确复原。"
       },
       "tags": [
         "石窟",
@@ -408,8 +408,8 @@
       "schemaVersion": 1,
       "id": "qingming-bianjing",
       "name": {
-        "zh": "清明上河·汴京",
-        "en": "Along the River · Bianjing",
+        "zh": "汴京意象场景",
+        "en": "Bianjing-inspired scene",
         "pinyin": [
           "qingming",
           "bianjing"
@@ -458,7 +458,7 @@
       "embed": null,
       "thumbnail": "thumb.svg",
       "desc": {
-        "zh": "以汴河为轴，循着郊野、虹桥与城门走入北宋东京的街市：夯土街巷、宋式屋宇、舟船与行旅均由程序化方式生成。可在清明上午、黄昏华灯与春雨三种氛围间切换。此为风格化数字演绎，不是《清明上河图》的逐笔复原。"
+        "zh": "北宋汴京意象的程序化三维场景，沿汴河布置街巷、桥与城门。页面可切换上午、黄昏和春雨氛围；这是风格化创作，不是《清明上河图》的逐笔复原，也不代表历史街区的精确复原。"
       },
       "tags": [
         "汴京",
@@ -498,11 +498,13 @@
       "entryPath": "scenes/asia/china/henan/kaifeng/qingming-bianjing/index.html",
       "thumbPath": "scenes/asia/china/henan/kaifeng/qingming-bianjing/thumb.svg",
       "searchKeys": [
-        "alongtheriverbianjing",
         "asia",
         "beisong",
         "bianjing",
+        "bianjinginspiredscene",
+        "bianjingyixiangchangjing",
         "bj",
+        "bjyxcj",
         "bs",
         "china",
         "henan",
@@ -521,10 +523,8 @@
         "ltq",
         "qingming",
         "qingmingshanghetu",
-        "qingmingshanghe·bianjing",
         "qmsh",
         "qmsht",
-        "qmsh·bj",
         "sanwei",
         "sw",
         "yazhou",
@@ -538,10 +538,10 @@
         "开封",
         "开封市",
         "汴京",
+        "汴京意象场景",
         "河南",
         "河南省",
         "清明上河图",
-        "清明上河汴京",
         "虹桥",
         "龙亭",
         "龙亭区"
@@ -745,13 +745,12 @@
       "entry": "index.html",
       "thumbnail": "thumb.svg",
       "desc": {
-        "zh": "以公开园区布局为参考的建筑体量与道路可视化练习：可在 A/B 区、水轴与园区道路间第一人称漫游，并切换午后、黄昏与夜景。非官方模型，不代表华为官方发布或精确施工图。"
+        "zh": "参考公开地图与园区资料制作的示意模型，可查看建筑体量、道路和中轴水景，并切换鸟瞰、定点视角、漫游与光照。楼体位置和高度为估算，非官方模型，不用于确认实际建筑或施工信息。"
       },
       "tags": [
-        "园区",
-        "建筑",
-        "数字孪生",
-        "科技"
+        "园区示意",
+        "建筑体量",
+        "三维场景"
       ],
       "license": {
         "code": "CC-BY-4.0",
@@ -802,16 +801,14 @@
         "jfslyq",
         "jiangxia",
         "jiangxiaqu",
-        "jianzhu",
+        "jianzhutiliang",
         "jiufengsanluyuan",
         "jiufengsanluyuanqu",
         "jx",
         "jxq",
-        "jz",
-        "keji",
-        "kj",
-        "shuziluansheng",
-        "szls",
+        "jztl",
+        "sanweichangjing",
+        "swcj",
         "wh",
         "whs",
         "whyjs",
@@ -820,12 +817,12 @@
         "wuhanyanjiusuo",
         "wuyansuo",
         "yazhou",
-        "yq",
-        "yuan",
-        "yuanqu",
+        "yqsy",
+        "yuanqushiyi",
         "yz",
         "zg",
         "zhongguo",
+        "三维场景",
         "中国",
         "九峰三路园",
         "九峰三路园区",
@@ -833,18 +830,15 @@
         "华为武汉基地",
         "华为武汉研究所",
         "华为武研所",
-        "园",
-        "园区",
-        "建筑",
-        "数字孪生",
+        "园区示意",
+        "建筑体量",
         "武汉",
         "武汉市",
         "武汉研究所",
         "江夏",
         "江夏区",
         "湖北",
-        "湖北省",
-        "科技"
+        "湖北省"
       ]
     },
     {
@@ -901,7 +895,7 @@
       "embed": null,
       "thumbnail": "thumb.svg",
       "desc": {
-        "zh": "以《清明上河图》的笔法与工序程序绘制的武汉两江长卷：东湖、黄鹤楼、户部巷、长江大桥、晴川阁、汉正街、江汉关，十道工序自右向左展卷成画。"
+        "zh": "把武汉两江与沿岸地标画成手卷，借用《清明上河图》的长卷阅读方式，不对应北宋汴京的原作场景。画面按十个程序阶段逐步绘制，可拖动画面或进度条查看东湖、黄鹤楼、长江大桥等段落。"
       },
       "tags": [
         "长卷",
@@ -1044,12 +1038,13 @@
       "embed": null,
       "thumbnail": "thumb.png",
       "desc": {
-        "zh": "黄鹤楼数字孪生：蛇山地形、长江与五层主楼，可环视、漫步与飞览。"
+        "zh": "黄鹤楼主题三维场景，包含主楼、蛇山与江景模型。可切换环视、漫步和自动飞览，也可调整场景光照。模型为示意重建，不是实时数字孪生或精确测绘。"
       },
       "tags": [
         "古建筑",
         "名楼",
-        "长江"
+        "长江",
+        "三维场景"
       ],
       "license": {
         "code": "CC-BY-4.0",
@@ -1090,8 +1085,10 @@
         "hubeisheng",
         "minglou",
         "ml",
+        "sanweichangjing",
         "sheshan",
         "ss",
+        "swcj",
         "wc",
         "wcq",
         "wh",
@@ -1107,6 +1104,7 @@
         "yz",
         "zg",
         "zhongguo",
+        "三维场景",
         "中国",
         "亚洲",
         "古建筑",
@@ -1127,8 +1125,8 @@
       "schemaVersion": 1,
       "id": "suzhou-museum",
       "name": {
-        "zh": "苏州博物馆·片石假山",
-        "en": "Suzhou Museum · Rockery Courtyard",
+        "zh": "苏州博物馆庭院场景",
+        "en": "Suzhou Museum Courtyard Scene",
         "pinyin": [
           "suzhou",
           "suzhoubowuguan"
@@ -1175,12 +1173,12 @@
       "embed": null,
       "thumbnail": "thumb.svg",
       "desc": {
-        "zh": "以贝聿铭设计的苏州博物馆主庭院为参照的程序化三维漫游：入口窄巷、紫藤院、月洞门、片石假山、水廊与玻璃殿，一条路径连续走完六景。"
+        "zh": "以苏州博物馆主庭院为灵感制作的三维场景。可沿预设镜头节点浏览院落、假山、水廊与玻璃屋面；场景为程序化演绎，不是博物馆实景测绘或完整复刻。"
       },
       "tags": [
         "园林",
         "建筑",
-        "数字孪生"
+        "程序化场景"
       ],
       "license": {
         "code": "CC-BY-4.0",
@@ -1213,7 +1211,9 @@
         "asia",
         "beiyuming",
         "bym",
+        "chengxuhuachangjing",
         "china",
+        "cxhcj",
         "gs",
         "gsq",
         "gusu",
@@ -1226,16 +1226,14 @@
         "jz",
         "pianshijiashan",
         "psjs",
-        "shuziluansheng",
         "suzhou",
         "suzhoubowuguan",
-        "suzhoubowuguan·pianshijiashan",
-        "suzhoumuseumrockerycourtyard",
+        "suzhoubowuguantingyuanchangjing",
+        "suzhoumuseumcourtyardscene",
         "suzhoushi",
         "sz",
         "szbwg",
-        "szbwg·psjs",
-        "szls",
+        "szbwgtycj",
         "szs",
         "yazhou",
         "yl",
@@ -1249,13 +1247,13 @@
         "姑苏",
         "姑苏区",
         "建筑",
-        "数字孪生",
         "江苏",
         "江苏省",
         "片石假山",
+        "程序化场景",
         "苏州",
         "苏州博物馆",
-        "苏州博物馆片石假山",
+        "苏州博物馆庭院场景",
         "苏州市",
         "贝聿铭"
       ]
@@ -1710,7 +1708,7 @@
       "embed": null,
       "thumbnail": "thumb.svg",
       "desc": {
-        "zh": "从湖岸、长堤与远山之间重新认识杭州西湖：游船、柳影、断桥与雷峰塔构成四季晨昏的可交互三维景观。此为风格化数字孪生演绎，适合沉浸漫游，并非精确测绘或实时地理数据。"
+        "zh": "西湖主题三维场景，画面包含湖面、长堤、断桥与雷峰塔。可拖动调整视角，并使用场景里的时段控制改变光照；模型为风格化演绎，不是实时地图或精确测绘。"
       },
       "tags": [
         "湖泊",

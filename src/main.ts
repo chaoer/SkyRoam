@@ -91,7 +91,7 @@ async function boot(): Promise<void> {
   let destinations: Destinations | null = null;
 
   let regionOutline: ReturnType<typeof createRegionOutline> = null;
-  let currentBreadcrumb: CrumbItem[] = [{ label: '长安' }, { label: '湖北省' }, { label: '武汉市' }];
+  let currentBreadcrumb: CrumbItem[] = [{ label: '中国' }, { label: '湖北省' }, { label: '武汉市' }];
   let breadcrumbBeforeScene = currentBreadcrumb;
 
   const visitedScenes = (): SceneRecord[] => manifest.scenes.filter((s) => store.has(s.id));
@@ -175,7 +175,7 @@ async function boot(): Promise<void> {
   }
 
   function setHomeBreadcrumb(): void {
-    setBreadcrumb([{ label: '长安' }, { label: '湖北省' }, { label: '武汉市' }]);
+    setBreadcrumb([{ label: '中国' }, { label: '湖北省' }, { label: '武汉市' }]);
   }
 
   async function focusRegion(node: RegionNode): Promise<void> {

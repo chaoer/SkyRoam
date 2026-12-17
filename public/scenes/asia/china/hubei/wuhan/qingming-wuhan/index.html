@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><link rel="stylesheet" href="../../../../../_shared/vendor/msz/msz.css"></head><body style="margin:0"><title>清明上河圖 · 武漢</title>
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="description" content="武汉两江与沿岸地标的程序绘制长卷，借用传统手卷阅读方式。画面分十个程序阶段绘制，可拖动画面或进度条浏览；不是《清明上河图》的场景复原。"><link rel="stylesheet" href="../../../../../_shared/vendor/msz/msz.css"></head><body style="margin:0"><title>武汉两江手卷</title>
 <style>
 :root{
   --bg:#EDE6D6; --panel:#F6F1E4; --ink:#22211C; --ink-2:#5A574C; --ink-3:#8E8A7B; --rule:#D6CDB8;
@@ -62,7 +62,7 @@ label{display:flex;align-items:center;gap:6px}
 <main>
 <header>
   <div id="ttl" aria-hidden="true"></div><h2 class="sr">清明上河圖 · 武漢</h2>
-  <p>北宋 · 張擇端《清明上河圖》筆法 · 武漢兩江 · 絹本淡設色 · 1 px ≈ 0.5 mm · 此卷為 p5.js 程序生成的風格意臨:取其法,不取其景。</p>
+  <p>武汉两江与沿岸地标的程序绘制长卷 · 借用传统手卷阅读方式 · 不是《清明上河图》的场景复原</p>
 </header>
 
 <div class="stage-wrap" id="stage"></div>
@@ -70,14 +70,14 @@ label{display:flex;align-items:center;gap:6px}
 <div class="bar">
   <button class="primary" id="play">▶ 播放</button>
   <label>速度 <select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
-  <input type="range" id="prog" min="0" max="1000" value="0" aria-label="绘画进度">
+  <input type="range" id="prog" min="0" max="1000" value="0" aria-label="演示进度">
   <output id="pct" style="min-width:4ch;color:var(--ink)">0%</output>
   <label><input type="checkbox" id="follow" checked> 镜头自右向左展卷</label>
 </div>
 <div class="steps" id="steps"></div>
 <div class="desc"><div><h2 id="dname">矾绢</h2><div class="sub" id="dsub"></div></div><p id="dtext"></p></div>
 
-<p class="note"><b>怎么看:</b>手卷自右向左展读,直接拖动画面或下方缩略图即可卷动;拖进度条可回到任何一道工序中间。空格键播放/暂停,← → 卷动。</p>
+<p class="note"><b>怎么看:</b>播放或选择阶段查看网页如何逐步绘制长卷；可拖动画面或进度条浏览不同位置。绘制阶段是程序安排，不代表传统绘画工序。空格键播放/暂停,← → 移动进度。</p>
 <p class="note">p5.js 程序生成 · ALIGN 项目 reference-art-loop(MIT)· 作者 Yang Ruofeng。</p>
 </main>
 

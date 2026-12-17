@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "id": "suzhou-museum",
   "name": {
-    "zh": "苏州博物馆·片石假山",
-    "en": "Suzhou Museum · Rockery Courtyard",
+    "zh": "苏州博物馆庭院场景",
+    "en": "Suzhou Museum Courtyard Scene",
     "pinyin": ["suzhou", "suzhoubowuguan"],
     "initials": ["szbwg"]
   },
@@ -25,9 +25,9 @@
   "embed": null,
   "thumbnail": "thumb.svg",
   "desc": {
-    "zh": "以贝聿铭设计的苏州博物馆主庭院为参照的程序化三维漫游：入口窄巷、紫藤院、月洞门、片石假山、水廊与玻璃殿，一条路径连续走完六景。"
+    "zh": "以苏州博物馆主庭院为灵感制作的三维场景。可沿预设镜头节点浏览院落、假山、水廊与玻璃屋面；场景为程序化演绎，不是博物馆实景测绘或完整复刻。"
   },
-  "tags": ["园林", "建筑", "数字孪生"],
+  "tags": ["园林", "建筑", "程序化场景"],
   "license": {
     "code": "CC-BY-4.0",
     "attribution": "chaoer",

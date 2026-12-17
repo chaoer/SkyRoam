@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>西湖 · 湖山塔影 | West Lake</title>
-  <meta name="description" content="西湖三维漫游：湖山塔影、长堤画舫与晨昏四季，可环视、打卡与乘舟游湖。" />
+  <meta name="description" content="西湖主题三维场景，画面包含湖面、长堤、断桥与雷峰塔。可拖动调整视角，切换晨雾、晴午、夕照、夜色及残雪效果；为风格化模型，不是实时地图或精确测绘。" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2212%22 fill=%22%230b1a15%22/%3E%3Ctext x=%2232%22 y=%2244%22 font-size=%2234%22 text-anchor=%22middle%22 fill=%22%23e9cf96%22%3E%E8%A5%BF%3C/text%3E%3C/svg%3E" />
   <script src="vendor/tailwind.js"></script>
   <script src="vendor/three.min.js"></script>
@@ -374,11 +374,11 @@
     <div class="sx-loader-inner">
       <div class="sx-loader-seal">西湖</div>
       <h1>西湖</h1>
-      <p class="sx-loader-sub">湖山塔影 · 晨昏四季</p>
+      <p class="sx-loader-sub">湖面 · 长堤 · 塔影</p>
       <div class="sx-loader-rule"><i></i></div>
       <p class="sx-loader-status">正在铺展湖山与长堤…</p>
     </div>
-    <div class="sx-loader-foot">杭州 · 西湖十景 · 世界文化遗产</div>
+    <div class="sx-loader-foot">杭州 · 西湖主题场景 · 风格化模型</div>
   </div>
   <div id="sx-vignette"></div>
 
@@ -391,13 +391,13 @@
           <h1>西湖</h1>
           <span class="sx-title-en">WEST LAKE</span>
         </div>
-        <p class="sx-title-sub">湖山塔影 · 晨昏四季 · 杭州</p>
+        <p class="sx-title-sub">湖面 · 长堤 · 塔影 · 杭州</p>
       </div>
-      <button id="btn-toggle-sidebar" title="展开/收起西湖八景" aria-label="展开或收起景点导航" class="sx-btn">
-        <i data-lucide="map"></i><span class="sx-label">八景</span>
+      <button id="btn-toggle-sidebar" title="展开/收起场景节点" aria-label="展开或收起场景节点" class="sx-btn">
+        <i data-lucide="map"></i><span class="sx-label">节点</span>
       </button>
-      <div class="sx-progress" title="已打卡景点进度">
-        <i data-lucide="award"></i>
+      <div class="sx-progress" title="已浏览的场景节点">
+        <i data-lucide="map-pin"></i>
         <span id="checkin-counter">0 / 8</span>
       </div>
     </div>
@@ -419,15 +419,15 @@
 
         <i class="sx-vsep"></i>
 
-        <button id="btn-snow" title="切换断桥残雪/冬季模式" class="sx-btn sx-iconbtn sx-withlabel">
-          <i data-lucide="snowflake"></i><span class="sx-label">残雪</span>
+        <button id="btn-snow" title="切换残雪外观" class="sx-btn sx-iconbtn sx-withlabel">
+          <i data-lucide="snowflake"></i><span class="sx-label">残雪外观</span>
         </button>
 
-        <button id="btn-boat" title="雕花画舫沿湖巡游视角" class="sx-btn sx-iconbtn sx-withlabel">
+        <button id="btn-boat" title="切换画舫跟随视角" class="sx-btn sx-iconbtn sx-withlabel">
           <i data-lucide="ship"></i><span class="sx-label">摇橹船</span>
         </button>
 
-        <button id="btn-audio" title="环境音效与南屏钟声" aria-label="环境声音：关闭" class="sx-btn sx-iconbtn sx-withlabel">
+        <button id="btn-audio" title="湖畔白噪音" aria-label="环境声音：关闭" class="sx-btn sx-iconbtn sx-withlabel">
           <i data-lucide="volume-x" id="icon-audio"></i><span class="sx-label">声音</span>
         </button>
 
@@ -449,14 +449,14 @@
     </div>
   </header>
 
-  <!-- 西湖八景抽屉 -->
+  <!-- 场景节点 -->
   <aside id="spots-sidebar" class="fixed top-20 left-3 bottom-16 w-64 max-w-[80vw] glass-panel rounded-2xl z-20 flex flex-col overflow-hidden transition-transform duration-300">
     <div class="px-3.5 py-2.5 border-b border-emerald-200/10 flex items-center justify-between">
       <div>
-        <span class="text-xs font-semibold uppercase tracking-wider text-emerald-300">西湖八景</span>
-        <span class="sx-drawer-sub">EIGHT VIEWS</span>
+        <span class="text-xs font-semibold uppercase tracking-wider text-emerald-300">场景节点</span>
+        <span class="sx-drawer-sub">SCENE NODES</span>
       </div>
-      <button id="btn-close-sidebar" aria-label="收起八景" class="p-1 rounded-lg hover:bg-white/10 text-emerald-200/70">
+      <button id="btn-close-sidebar" aria-label="收起场景节点" class="p-1 rounded-lg hover:bg-white/10 text-emerald-200/70">
         <i data-lucide="x" class="w-3.5 h-3.5"></i>
       </button>
     </div>
@@ -467,7 +467,7 @@
         <span class="text-[10px] text-emerald-400/80">LAYERS</span>
       </div>
       <div class="grid grid-cols-3 gap-1">
-        <button id="toggle-dem" class="py-1 px-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-[11px] transition">DEM 线框</button>
+        <button id="toggle-dem" class="py-1 px-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-[11px] transition">地形线框</button>
         <button id="toggle-city" class="py-1 px-1.5 rounded-lg active text-[11px] transition">东岸城区</button>
         <button id="toggle-pins" class="py-1 px-1.5 rounded-lg active text-[11px] transition">3D 标注</button>
       </div>
@@ -481,9 +481,9 @@
         <div>
           <div class="flex items-center gap-2">
             <h2 id="card-title" class="text-base font-bold text-white">雷峰塔</h2>
-            <span id="card-tag" class="text-[10px] px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30">西湖十景</span>
+            <span id="card-tag" class="text-[10px] px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30">场景节点</span>
           </div>
-          <p id="card-coords" class="text-[11px] font-mono text-emerald-300/85 mt-0.5">30.2339°N, 120.1450°E</p>
+          <p id="card-coords" class="text-[11px] font-mono text-emerald-300/85 mt-0.5">模型参考位置</p>
         </div>
         <button id="btn-close-card" class="p-1 rounded-lg hover:bg-white/10 text-emerald-200/70">
           <i data-lucide="x" class="w-4 h-4"></i>
@@ -501,7 +501,7 @@
         </button>
         <button id="btn-checkin" class="py-2 px-3 rounded-xl bg-amber-400/15 hover:bg-amber-400/30 text-amber-200 border border-amber-300/30 font-semibold text-xs flex items-center gap-1.5 transition">
           <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
-          <span id="btn-checkin-text">打卡</span>
+          <span id="btn-checkin-text">标记已浏览</span>
         </button>
       </div>
     </div>
@@ -512,10 +512,10 @@
     <div class="glass-panel rounded-xl px-3 py-1.5 text-[11px] font-mono text-emerald-200/90 flex items-center gap-3 pointer-events-auto">
       <span class="flex items-center gap-1.5">
         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span id="telemetry-coords">30.2469°N, 120.1442°E · 海拔 10.0m</span>
+        <span id="telemetry-coords">场景坐标 · 高度示意</span>
       </span>
       <span class="hidden md:inline text-emerald-200/40">|</span>
-      <span class="hidden md:inline text-emerald-200/70">拖拽环视 · 滚轮远近 · 点击八景</span>
+      <span class="hidden md:inline text-emerald-200/70">拖拽环视 · 滚轮远近 · 浏览场景节点</span>
     </div>
     <div id="toast-msg" class="glass-panel rounded-xl px-3 py-1.5 text-xs text-amber-200 opacity-0 transition-opacity duration-300 pointer-events-none"></div>
   </footer>
@@ -526,28 +526,27 @@
       <div class="px-5 py-3.5 border-b border-emerald-200/15 flex items-center justify-between">
         <div class="flex items-center gap-2">
           <i data-lucide="layers" class="w-4 h-4 text-emerald-300"></i>
-          <h3 class="text-sm font-bold text-white">Blender + QGIS 真实资产无缝接入规范</h3>
+          <h3 class="text-sm font-bold text-white">场景坐标与模型导出说明</h3>
         </div>
         <button id="btn-close-modal" class="p-1 rounded-lg hover:bg-white/10 text-emerald-200/70">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
       <div class="p-5 overflow-y-auto custom-scroll space-y-4 text-xs leading-relaxed text-emerald-50/85">
-        <p>当前场景已按真实西湖 WGS-84 地理坐标构建局部米制坐标系，所有地标均经过水陆高程校准。后续在 Blender 中完成高精 DEM 或古建精模后，可按以下基准导出 <code class="px-1 py-0.5 rounded bg-black/40 text-emerald-300">.glb</code> 无缝替换：</p>
+        <p>以下坐标用于本页面的场景摆放与模型替换参考，不代表经测绘核验的地形或水陆高程；模型位置和尺寸均为示意。</p>
         <div class="grid grid-cols-2 gap-2.5 bg-black/30 rounded-xl p-3 font-mono text-[11px]">
-          <div><span class="text-emerald-400">投影基准：</span>WGS-84 / UTM 51N</div>
-          <div><span class="text-emerald-400">局部原点：</span>30.24694°N, 120.14417°E</div>
-          <div><span class="text-emerald-400">场景比例：</span>1 Three.js unit = 10 m</div>
-          <div><span class="text-emerald-400">常水位面：</span>Y = 0.0 (对应海拔 10 m)</div>
+          <div><span class="text-emerald-400">投影参考：</span>简化局部坐标模型</div>
+          <div><span class="text-emerald-400">参考原点（代码设定）：</span>30.24694°N, 120.14417°E</div>
+          <div><span class="text-emerald-400">模型比例（代码设定）：</span>1 Three.js unit = 10 m</div>
+          <div><span class="text-emerald-400">场景水面基准：</span>Y = 0.0（模型单位）</div>
         </div>
         <div>
-          <h4 class="font-semibold text-emerald-300 mb-1.5">实测地标局部坐标表 (X 东 / Z 南)</h4>
+          <h4 class="font-semibold text-emerald-300 mb-1.5">场景中的参考坐标 (X 东 / Z 南)</h4>
           <div id="modal-coord-table" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 font-mono text-[11px]"></div>
         </div>
         <div class="bg-emerald-500/10 border border-emerald-400/20 rounded-xl p-3 space-y-1">
-          <div class="font-semibold text-emerald-300">Blender 导出建议</div>
-          <p class="text-emerald-100/80">1. QGIS 中使用 ALOS PALSAR 12.5m DEM + 纠偏 WGS-84 影像，重投影至 EPSG:32651 并以 OSM 水体多边形压平湖面。</p>
-          <p class="text-emerald-100/80">2. Blender 导出 glTF 2.0 (.glb) 时勾选 <strong>+Y Up</strong>、<strong>Draco Compression</strong>，纹理转为 KTX2 以控制单模型 &lt; 5MB。</p>
+          <div class="font-semibold text-emerald-300">外部模型接入提示</div>
+        <p class="text-emerald-100/80">坐标与比例是示意参数，不代表真实测绘成果。若导入外部地形或模型，请自行匹配坐标、比例与原点；这些建议不意味着当前场景已使用所列数据。</p>
         </div>
       </div>
     </div>
@@ -555,11 +554,10 @@
 
   <script>
     // =========================================================================
-    // 1. 经核验的真实西湖 WGS-84 地理数据与坐标系投影 (1 unit = 10 meters)
+    // 1. 场景局部坐标（用于模型摆放，不代表精确测绘）
     // =========================================================================
     const ORIGIN_LAT = 30.24694;
     const ORIGIN_LNG = 120.14417;
-    const WATER_ELEV_M = 10.0;
     const METERS_PER_DEG_LAT = 110852;
     const METERS_PER_DEG_LNG = 111320 * Math.cos(ORIGIN_LAT * Math.PI / 180);
     const UNIT_SCALE = 0.1;
@@ -570,72 +568,60 @@
       return { x, z };
     }
 
-    function xzToLatLng(x, z) {
-      const lng = ORIGIN_LNG + (x / UNIT_SCALE) / METERS_PER_DEG_LNG;
-      const lat = ORIGIN_LAT - (z / UNIT_SCALE) / METERS_PER_DEG_LAT;
-      return { lat, lng };
-    }
-
     const SCENIC_SPOTS = [
       {
         id: 'leifeng',
         name: '雷峰塔',
         en: 'Leifeng Pagoda',
-        tag: '雷峰夕照',
+        tag: '节点视角',
         lat: 30.2339,
         lng: 120.1450,
-        desc: '巍然矗立于西湖南岸夕照山巅，五层八面楼阁式铜木重檐宝塔，始建于公元975年，2002年重建。双层汉白玉须弥座、回廊红柱与鎏金塔刹层次分明。',
-        metrics: [
-          { label: '塔身 / 塔刹', value: '45 m / 16.1 m' },
-          { label: '坐落地形', value: '夕照山巅 (干地)' }
-        ],
+        desc: '画面中的雷峰塔模型位于湖岸山体上，可选中后切换到对应观察视角。这里呈现的是本页面制作的场景模型，不用于说明塔体实测尺寸或结构。',
+        metrics: [],
         camOffset: { x: 18, y: 12, z: 22 },
-        actionLabel: '登塔 360° 俯瞰西湖',
+        actionLabel: '查看雷峰塔视角',
         actionType: 'climb_leifeng'
       },
       {
         id: 'baoshu',
         name: '保俶塔',
         en: 'Baoshu Pagoda',
-        tag: '宝石流霞',
+        tag: '夕照预设',
         lat: 30.2633,
         lng: 120.1436,
-        desc: '矗立于西湖北岸宝石山赭红流纹岩峭壁之巅，七层八面仿木叠涩出檐砖石实心塔，修长秀丽，与南岸雷峰塔隔湖呼应。',
-        metrics: [
-          { label: '塔高', value: '45.3 m (七层)' },
-          { label: '山体高差', value: '约 78 m' }
-        ],
+        desc: '画面中的保俶塔模型位于北岸山体上，与雷峰塔隔湖相望。此处用于查看场景里的位置关系，不代表实测地形或塔体尺寸。',
+        metrics: [],
         camOffset: { x: 15, y: 10, z: 18 },
-        actionLabel: '切换夕照黄金光影',
+        actionLabel: '切换夕照光照预设',
         actionType: 'sunset_mode'
       },
       {
         id: 'santan',
         name: '三潭印月',
         en: 'Three Pools Mirroring the Moon',
-        tag: '西湖十景',
+        tag: '场景节点',
         lat: 30.2408,
         lng: 120.1403,
-        desc: '小瀛洲呈“湖中有岛、岛中有湖”田字形格局，内湖九曲桥与我心相印重檐亭相连，荷花满池；南侧外湖水面矗立三座五孔镂空石塔。',
+        desc: '小瀛洲与三座石塔是本场景中供观察的地标模型；岛内桥、亭和植被为简化呈现。镜头可切换到夜景效果，光影不对应实际月相或现场照明。',
         metrics: [
-          { label: '岛屿格局', value: '田字形内湖岛' },
-          { label: '标志景观', value: '三潭石塔 / 九曲桥' }
+          { label: '模型元素', value: '三座石塔 / 桥亭' },
+          { label: '显示效果', value: '夜景光照预设' }
         ],
         camOffset: { x: 18, y: 10, z: 26 },
-        actionLabel: '点亮中秋月影夜景',
+        actionLabel: '切换到夜景光照',
         actionType: 'night_lanterns'
       },
       {
         id: 'duanqiao',
         name: '断桥残雪',
         en: 'Broken Bridge & Bai Causeway',
-        tag: '西湖十景',
+        tag: '场景节点',
         lat: 30.2606,
         lng: 120.1468,
-        desc: '凌架于北里湖与外西湖交界水口之上的单孔石拱桥，西接白堤、东连北山街，桥畔立有御碑亭。桥洞通水、晴雪时阴坡留白宛若桥断。',
+        desc: '断桥与白堤以简化模型呈现。可切换残雪外观，观察场景中的雪色变化；这不是实时天气或真实雪景还原。',
         metrics: [
-          { label: '相连长堤', value: '白堤 (约 1 km)' },
-          { label: '桥畔建筑', value: '单孔拱桥 / 御碑亭' }
+          { label: '场景元素', value: '白堤 / 单孔拱桥模型' },
+          { label: '可选效果', value: '残雪外观' }
         ],
         camOffset: { x: 13, y: 7, z: 14 },
         actionLabel: '切换冬日残雪模式',
@@ -643,66 +629,66 @@
       },
       {
         id: 'sudi',
-        name: '苏堤春晓',
+        name: '苏堤',
         en: 'Su Causeway',
-        tag: '西湖十景',
+        tag: '场景节点',
         lat: 30.2515,
         lng: 120.1315,
-        desc: '公元1089年苏轼主持疏浚西湖淤泥筑成，全长2.8公里，纵贯西湖南北，六座单孔石拱桥下均开凿通水河道，夹岸桃红柳绿相映成趣。',
+        desc: '苏堤在本场景中以湖面长堤和桥梁模型呈现。场景未按测绘数据复原长度、桥梁结构或沿线植被；按钮会启动或退出画舫跟随镜头。',
         metrics: [
-          { label: '堤长', value: '2.8 km (六桥通水)' },
-          { label: '修筑年代', value: '北宋 1089 年' }
+          { label: '场景元素', value: '长堤 / 桥梁模型' },
+          { label: '观察方式', value: '画舫跟随视角' }
         ],
         camOffset: { x: 22, y: 10.5, z: 17 },
-        actionLabel: '登上雕花画舫游湖',
+        actionLabel: '切换到画舫跟随视角',
         actionType: 'toggle_boat'
       },
       {
         id: 'gushan',
-        name: '孤山与平湖秋月',
+        name: '孤山',
         en: 'Gushan Island',
-        tag: '人文岛屿',
+        tag: '清晨预设',
         lat: 30.2535,
         lng: 120.1386,
-        desc: '西湖最大自然岛屿，南麓临水建有平湖秋月飞檐重檐亭台，山坡错落粉墙黛瓦马头墙的西泠印社与浙江省博物馆孤山馆区。',
+        desc: '孤山与平湖秋月亭在场景中作为岸边地标呈现。可切换到清晨光照预设；植被、屋面和地形均为简化模型。',
         metrics: [
-          { label: '岛屿性质', value: '西湖最大自然岛' },
-          { label: '核心地标', value: '平湖秋月 / 浙博' }
+          { label: '场景元素', value: '山体 / 亭阁模型' },
+          { label: '可选效果', value: '清晨光照预设' }
         ],
         camOffset: { x: 20, y: 11, z: 21 },
-        actionLabel: '切换清晨薄雾氛围',
+        actionLabel: '切换清晨光照预设',
         actionType: 'morning_mode'
       },
       {
         id: 'huagang',
         name: '花港观鱼',
         en: 'Flower Harbor',
-        tag: '西湖十景',
+        tag: '场景节点',
         lat: 30.2309,
         lng: 120.1370,
-        desc: '西湖西南岸紧邻苏堤，朱红曲桥架设于清澈红鱼池水上木桩之上，东侧池岸建有观鱼亭，池中摆尾锦鲤成群游弋。',
+        desc: '花港观鱼以水池、曲桥和鱼群的场景模型呈现。模型不对应园内设施的精确位置；按钮会播放由振荡器合成的模拟钟声音效。',
         metrics: [
-          { label: '空间位置', value: '西湖西南岸' },
-          { label: '互动特色', value: '曲桥观鱼 / 南屏钟声' }
+          { label: '场景元素', value: '水池 / 曲桥 / 鱼群模型' },
+          { label: '音频', value: '模拟钟声效果' }
         ],
         camOffset: { x: 14, y: 8.5, z: 15 },
-        actionLabel: '敲响南屏晚钟',
+        actionLabel: '播放模拟钟声音效',
         actionType: 'ring_bell'
       },
       {
         id: 'hubin',
-        name: '湖滨音乐喷泉',
+        name: '湖滨喷泉',
         en: 'Hubin Park & Fountain',
-        tag: '东岸天际线',
+        tag: '场景节点',
         lat: 30.2573,
         lng: 120.1588,
-        desc: '西湖东岸湖滨三公园开阔水域，亲水石阶与暖光灯廊紧邻现代城市天际线，水中双环彩灯与多级律动水柱构成西湖夜间视觉焦点。',
+        desc: '湖滨场景包含湖岸、城市天际线和喷泉效果。可启动或暂停水柱动画；建筑轮廓与喷泉灯光为场景创作，不表示现场实时状态。',
         metrics: [
-          { label: '区域定位', value: '湖滨步行街东岸' },
-          { label: '互动特色', value: '水中多环律动喷泉' }
+          { label: '场景元素', value: '湖岸 / 城市轮廓 / 喷泉粒子' },
+          { label: '操作', value: '播放或暂停粒子动画' }
         ],
         camOffset: { x: -24, y: 11, z: 18 },
-        actionLabel: '启停湖滨音乐喷泉',
+        actionLabel: '播放喷泉动画',
         actionType: 'toggle_fountain'
       }
     ].map(s => ({ ...s, pos: latLngToXZ(s.lat, s.lng) }));
@@ -2811,7 +2797,7 @@
       audioButton.setAttribute('aria-label', `环境声音：${state.audioEnabled ? '开启' : '关闭'}`);
       audioButton.querySelector('.sx-label').textContent = state.audioEnabled ? '静音' : '声音';
       lucide.createIcons();
-      showToast(state.audioEnabled ? '已开启西湖湖畔白噪音' : '已静音');
+      showToast(state.audioEnabled ? '湖畔白噪音已开启' : '湖畔白噪音已关闭');
     }
 
     function ringNanpingBell() {
@@ -2832,11 +2818,11 @@
         osc.start(now);
         osc.stop(now + 4.6);
       });
-      showToast('南屏晚钟已敲响 · 净慈寺钟声回荡湖面');
+      showToast('模拟钟声音效已播放');
     }
 
     // =========================================================================
-    // 16. UI 交互、3D 标注与打卡系统
+    // 16. UI 交互、3D 标注与浏览标记
     // =========================================================================
     const pinsLayer = document.getElementById('pins-layer');
     const pinElements = {};
@@ -2907,7 +2893,7 @@
       document.getElementById('card-title').textContent = spot.name;
       document.getElementById('card-tag').textContent = spot.tag;
       document.getElementById('card-coords').textContent =
-        `${spot.lat.toFixed(4)}°N, ${spot.lng.toFixed(4)}°E · X:${spot.pos.x.toFixed(1)} Z:${spot.pos.z.toFixed(1)}`;
+        `模型参考位置 · X:${spot.pos.x.toFixed(1)} Z:${spot.pos.z.toFixed(1)}`;
       document.getElementById('card-desc').textContent = spot.desc;
       document.getElementById('card-action-label').textContent = spot.actionLabel;
 
@@ -2935,7 +2921,7 @@
       document.getElementById('checkin-counter').textContent = `${state.checkedInIds.size} / ${SCENIC_SPOTS.length}`;
       const isChecked = state.activeSpotId && state.checkedInIds.has(state.activeSpotId);
       const btnText = document.getElementById('btn-checkin-text');
-      if (btnText) btnText.textContent = isChecked ? '已打卡' : '打卡';
+      if (btnText) btnText.textContent = isChecked ? '已浏览' : '标记已浏览';
 
       SCENIC_SPOTS.forEach(s => {
         const checked = state.checkedInIds.has(s.id);
@@ -2956,16 +2942,16 @@
           const topPos = new THREE.Vector3(spot.pos.x, leifengMeta.topY + 1.8, spot.pos.z - 2.4);
           const lookAtLake = new THREE.Vector3(-18, 2.0, -40);
           flyCameraTo(lookAtLake, topPos, 1300);
-          showToast('已切换至雷峰塔顶层 360° 俯瞰视角');
+          showToast('已切换到雷峰塔观察视角');
           break;
         }
         case 'sunset_mode':
           setAtmospherePreset('sunset');
-          showToast('已切换至雷峰夕照黄金光影');
+          showToast('已切换至夕照光照预设');
           break;
         case 'night_lanterns':
           setAtmospherePreset('night');
-          showToast('中秋月影模式已开启 · 三潭石塔已点亮');
+          showToast('夜景光照预设已切换');
           break;
         case 'toggle_snow':
           toggleSnowMode();
@@ -2975,7 +2961,7 @@
           break;
         case 'morning_mode':
           setAtmospherePreset('morning');
-          showToast('已切换至孤山清晨薄雾氛围');
+          showToast('已切换至清晨光照预设');
           break;
         case 'ring_bell':
           ringNanpingBell();
@@ -2984,7 +2970,7 @@
           state.fountainEnabled = !state.fountainEnabled;
           fountainPoints.visible = state.fountainEnabled;
           fountainRing.visible = state.fountainEnabled;
-          showToast(state.fountainEnabled ? '湖滨音乐喷泉已开启' : '湖滨音乐喷泉已关闭');
+          showToast(state.fountainEnabled ? '喷泉粒子效果已开启' : '喷泉粒子效果已关闭');
           break;
       }
     }
@@ -2998,7 +2984,7 @@
       colAttr.needsUpdate = true;
       const btn = document.getElementById('btn-snow');
       btn.classList.toggle('sx-on', state.snowEnabled);
-      showToast(state.snowEnabled ? '断桥残雪冬季覆雪模式已开启' : '已恢复江南青绿地貌');
+      showToast(state.snowEnabled ? '残雪外观已开启' : '已恢复原场景配色');
     }
 
     function updateBoatButtonUI() {
@@ -3010,7 +2996,7 @@
       state.boatFollowMode = !state.boatFollowMode;
       cancelFly();
       updateBoatButtonUI();
-      showToast(state.boatFollowMode ? '已登雕花画舫 · 跟随摇橹船游览外西湖' : '已退出画舫视角，可自由拖拽探索');
+      showToast(state.boatFollowMode ? '已切换至画舫跟随视角' : '已退出画舫跟随视角');
     }
 
     let toastTimer = null;
@@ -3036,10 +3022,8 @@
       const hits = raycaster.intersectObjects([terrainMesh, waterMesh]);
       if (hits.length > 0) {
         const pt = hits[0].point;
-        const geo = xzToLatLng(pt.x, pt.z);
-        const elevM = WATER_ELEV_M + Math.max(0, pt.y) * 10;
         document.getElementById('telemetry-coords').textContent =
-          `${geo.lat.toFixed(4)}°N, ${geo.lng.toFixed(4)}°E · 海拔 ${elevM.toFixed(1)}m`;
+          `场景坐标 · X ${pt.x.toFixed(1)} / Y ${pt.y.toFixed(1)} / Z ${pt.z.toFixed(1)}`;
       }
     }
 
@@ -3094,11 +3078,11 @@
       if (!state.activeSpotId) return;
       if (state.checkedInIds.has(state.activeSpotId)) {
         state.checkedInIds.delete(state.activeSpotId);
-        showToast('已取消该景点打卡');
+        showToast('已取消浏览标记');
       } else {
         state.checkedInIds.add(state.activeSpotId);
         const spot = SCENIC_SPOTS.find(s => s.id === state.activeSpotId);
-        showToast(`打卡成功：${spot ? spot.name : ''} (${state.checkedInIds.size}/8)`);
+        showToast(`已标记浏览：${spot ? spot.name : ''} (${state.checkedInIds.size}/${SCENIC_SPOTS.length})`);
       }
       updateCheckinUI();
     });

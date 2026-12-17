@@ -1,7 +1,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="../../../../../_shared/vendor/msz/msz.css">
-<title>千里江山圖 · 過程</title>
+<meta name="description" content="《千里江山图》的程序绘制演示，分阶段呈现山水画面与题跋样式文字。可播放、调速或拖动进度查看；页面步骤、文字和印章样式均为展示设计，不是原作工序或书迹考证。">
 <style>
 :root{
   --bg:#EDE6D6; --panel:#F6F1E4; --ink:#22211C; --ink-2:#5A574C; --ink-3:#8E8A7B; --rule:#D6CDB8;
@@ -58,8 +57,8 @@ label{display:flex;align-items:center;gap:6px}
 
 <main>
 <header>
-  <div id="ttl" aria-hidden="true"></div><h1 class="sr">千里江山圖 · 過程</h1>
-  <p>北宋 · 王希孟 · 政和三年(1113)· 絹本設色 · 51.5 × 1191.5 cm · 故宮博物院藏。此卷為 p5.js 程序生成的意臨,按青綠山水的實際工序逐層畫出。</p>
+  <div id="ttl" aria-hidden="true"></div><h1 class="sr">千里江山图 · 数字演示</h1>
+  <p>北宋 · 王希孟 · 绢本设色 · 51.5 × 1191.5 cm · 故宫博物院藏。页面以 p5.js 程序绘制青绿山水意象，分阶段呈现画面；阶段划分是演示设计，不是对原作工序的考证。题跋区域为数字创作的文字与印章样式，并非原作书迹或印章的摹本。</p>
 </header>
 
 <div class="stage-wrap" id="stage"></div>
@@ -67,15 +66,15 @@ label{display:flex;align-items:center;gap:6px}
 <div class="bar">
   <button class="primary" id="play">▶ 播放</button>
   <label>速度 <select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
-  <input type="range" id="prog" min="0" max="1000" value="0" aria-label="绘画进度">
+  <input type="range" id="prog" min="0" max="1000" value="0" aria-label="演示进度">
   <output id="pct" style="min-width:4ch;color:var(--ink)">0%</output>
-  <label><input type="checkbox" id="follow" checked> 镜头自右向左展卷</label>
+  <label><input type="checkbox" id="follow" checked> 镜头跟随画卷</label>
 </div>
 <div class="steps" id="steps"></div>
-<div class="desc"><div><h2 id="dname">矾绢</h2><div class="sub" id="dsub"></div></div><p id="dtext"></p></div>
+<div class="desc"><div><h2 id="dname">底色</h2><div class="sub" id="dsub"></div></div><p id="dtext"></p></div>
 
-<p class="note"><b>怎么看:</b>手卷自右向左展读,直接拖动画面或下方缩略图即可卷动;拖进度条可回到任何一道工序中间。空格键播放/暂停,← → 卷动。</p>
-<p class="note">p5.js 程序生成 · ALIGN 项目 reference-art-loop(MIT)· 作者 Yang Ruofeng。</p>
+<p class="note"><b>怎么看:</b>播放或点选阶段查看页面如何逐层绘制；拖动画面或进度条可浏览不同位置。这里的分层是网页演示设计，不代表原作实际绘制顺序。空格键播放/暂停，← → 移动演示进度。</p>
+<p class="note"><b>项目来源:</b>基于 ALIGN 项目的程序生成示例改编；画面为数字创作，不是原作复制、材料复原或文物研究结论。</p>
 </main>
 
 <script src="vendor/p5.min.js"></script>
@@ -162,17 +161,18 @@ const CW=185, PW=4000, SW=CW+PW, SH=500, VW=930, VH=500, MMH=Math.round(VW/SW*SH
 const C={silk:[170,146,102], silkDk:[124,98,62], paper:[204,186,148], ink:[42,39,33], ochre:[176,130,80], ochre2:[150,104,60], zhilv:[108,138,82], shilv:[78,134,104], shilv2:[104,158,126],
   shiqing:[48,86,146], shiqing2:[78,118,176], shiqing3:[34,60,110], huaqing:[72,103,124], waterInk:[48,62,63], far:[112,132,156], red:[182,50,36], tree:[38,62,40], tree2:[58,92,54], trunk:[74,54,32]};
 const STAGES=[
- ['矾绢','silk ground · 胶矾水','先在细绢上刷胶矾水(矾绢),使绢面不洇。绢本身是暖黄色,九百年氧化后偏深褐,这层底色会透过之后所有薄染的颜色。左端另接一段拖尾纸,留给题跋。'],
- ['勾勒','ink outline · 淡墨起稿','用淡墨勾出山石轮廓、峰峦脉络与曲折的岸线。线条瘦劲,山头尖峭、一面陡一面缓,是全卷的骨架;之后每一层颜色都顺着这些线来。'],
- ['皴擦','texture strokes · 披麻皴','从每个峰头向两侧分"道"向下放射短线,皴出山石的结构与向背:左侧背阴一面皴得密而重,右侧向阳一面留得空。近披麻皴一路,笔触松秀。'],
- ['赭石打底','ochre underpainting','山体普遍薄罩一层赭石,坡脚与峰瓣之间的谷口再加一遍;沙洲也在这一步铺赭。矿物色直接上绢会飘,先有赭石打底,青绿才沉得住、有暖意。'],
- ['汁绿·水色','vegetation green & water tint · 花青','用植物性的汁绿(花青调藤黄)统罩山体中下部,与赭石过渡;江面先薄罩花青,再罩一遍极淡汁绿,把黄绢压成冷灰绿的水色。'],
- ['石绿','malachite · 矿物石绿','矿物石绿分几次积染在每个峰瓣的下半面,颜料有颗粒,越积越厚、越亮。峰与峰之间的谷口只到半山就停,留着赭石。'],
- ['石青','azurite · 头青、二青','头青、二青沿每个峰头的脊线向下敷,主峰脊线可下到四成,向阳一面比背阴多敷一分。青与绿的边界跟着峰瓣走,不是一条水平线。'],
- ['水纹·远山','water lines & distant hills','以细笔勾网巾纹:一行行连续的波线,相邻两行错开半个波长,结成网;近处略密而重,远处略疏而淡,遇岸即止、近岸微弯。远山分三层,只用淡花青染出,无轮廓。'],
- ['复勾·点景','re-outline, moss dots & staffage','青绿上完后用淡墨把轮廓重新提一遍(复勾),沿山脊、脉络疏疏点苔;树分点叶、夹叶、松、柳四种,岸边柳与点叶为主,山腰夹叶,松只在岩脊高处;村落是有院墙的院落,门前小径爬向山腰;桥两端落在岸上;江上有篷船与渔舟。'],
- ['云气·题跋','mist as blank silk, seals & colophon','云气不是白颜料,是留白:在两峰鞍部和大山脚下以绢色薄罩,把山与山之间松开。画心之后的拖尾纸上录蔡京跋,记王希孟十八岁作此卷、徽宗亲授其法;最后钤印。']];
-const COLOPHON='政和三年閏四月八日賜希孟年十八歲昔在畫學為生徒召入禁中文書庫數以畫獻未甚工上知其性可教遂誨諭之親授其法不踰半歲乃以此圖進上嘉之因以賜臣京謂天下士在作之而已';
+ ['底色','silk-tone · 页面绘制设定','页面先铺一层暖色背景，模拟绢本底色的视觉效果。背景材质与色调是网页的绘制设定，不代表原作绢料或胶矾处理。'],
+ ['轮廓','outline · 页面绘制设定','页面逐步描出山体、水岸和峰峦的轮廓，作为后续色块的构图线索；不对应原作的具体起稿方式。'],
+ ['纹理','texture · 页面绘制设定','页面用短线和重复笔触表现山石纹理。此处是数字绘制效果，不是对原画皴法的鉴定。'],
+ ['暖色层','ochre tone · 页面绘制设定','页面叠加赭色区域，拉开山体与岸边的层次；颜色顺序仅用于本演示，不代表原作颜料配方或上色顺序。'],
+ ['绿意','green tone · 页面绘制设定','页面增加绿色区域，并在水面加入淡色变化，作为画面层次的一部分。'],
+ ['绿色层','green layer · 页面绘制设定','页面在部分山体上叠加绿色色块，形成冷暖对比；不是文物颜料分析或复原。'],
+ ['蓝色层','blue layer · 页面绘制设定','页面加入蓝色色块强化山脊与远近关系。这里的配色仅是数字演示方案。'],
+ ['水纹与远山','water & distance · 页面绘制设定','页面补入水面线条与淡色远山，让横向画面延伸；不是对原作笔迹的逐笔复刻。'],
+ ['点景','details · 页面绘制设定','页面加入树木、屋舍与船只等细节，帮助呈现山水长卷的空间感；元素位置和细节属于创作处理。'],
+ ['留白与题跋','mist & colophon · 页面绘制设定','页面以留白表现云气，并加入题跋样式的文字区域。此展示不用于考证原作的题跋内容或绘制流程。']
+];
+const COLOPHON='青山如黛碧水相依雲氣往來山川入畫';
 
 new p5(p=>{
   let g, silkImg, strokes=[], stageStart=[], drawn=0, progress=0.15, playing=false, dirty=true, camX=SW-VW, follow=true, speed=1, T=120, built=false;
@@ -399,14 +399,15 @@ new p5(p=>{
         c.fillStyle='rgba(241,231,210,0.92)'; c.font=`bold ${Math.round(sz*(chars.length>2?0.42:0.5))}px "Ma Shan Zheng","Kaiti SC",serif`; c.textAlign='center'; c.textBaseline='middle';
         chars.forEach((ch,i)=>{ const cx=chars.length>2?(i%2===0?0.5:-0.5)*cell:0, cy=chars.length>2?(i<2?-0.5:0.5)*cell:(i===0?-0.5:0.5)*cell; c.fillText(ch,cx,cy+1); });
         c.fillStyle='rgba(214,196,160,0.75)'; for(const q of chips){ c.beginPath(); c.arc(q[0],q[1],q[2],0,Math.PI*2); c.fill(); } c.restore(); }); };
-    // colophon paper (left): Cai Jing's colophon written stroke by stroke with the brush engine, right to left
-    { const B=makeBrushText(R), per=14, colGap=24, x0=CW-32;   // 78 characters → 6 columns of 14, 6×24 = 144 px inside a 185 px sheet
+    // Decorative digital text in the colophon area; not an inscription attributed to a historical person
+    { const B=makeBrushText(R), per=14, colGap=24, x0=CW-32;
       const items=B.brushText({text:COLOPHON,x:x0,y:50,size:18,font:'"Xingkai SC","Ma Shan Zheng"',colGap,perCol:per,dir:-1,over:6,ink:0.82,wander:0.3});
       for(const it of items)add(9,it.x,g=>{ for(const c of it.comps)B.stampDabs(g,c,C.ink); });
-      const xl=x0-(Math.ceil(COLOPHON.length/per)-1)*colGap, yEnd=50+(COLOPHON.length-(Math.ceil(COLOPHON.length/per)-1)*per)*18*1.08; sealStamp(9,xl-10,yEnd+14,20,'蔡京'); sealStamp(9,xl-8,yEnd+42,16,'元長');
+      const xl=x0-(Math.ceil(COLOPHON.length/per)-1)*colGap, yEnd=50+(COLOPHON.length-(Math.ceil(COLOPHON.length/per)-1)*per)*18*1.08;
+      sealStamp(9,xl-10,yEnd+14,20,'演示'); sealStamp(9,xl-8,yEnd+42,16,'数字');
       add(9,CW-2,g=>{ g.stroke(...col(C.silkDk,120)); g.strokeWeight(1); g.line(CW,0,CW,SH); }); }
-    // collector seals at the right end of the painting
-    sealStamp(9,SW-36,30,16,'珍藏'); sealStamp(9,SW-36,52,16,'審定'); sealStamp(9,SW-62,SH-48,20,'神品');
+    // decorative seals for this digital interpretation, not original collection or authentication marks
+    sealStamp(9,SW-36,30,16,'演示'); sealStamp(9,SW-36,52,16,'数字'); sealStamp(9,SW-62,SH-48,20,'山水');
     // ---------------- ordering: right to left within each stage
     let idx=0; S.forEach((arr,i)=>{ arr.sort((a,b)=>b.x-a.x); stageStart[i]=idx; for(const s of arr)strokes.push(s); idx+=arr.length; }); stageStart.push(idx);
     boundaries=new Set([4,8].map(i=>stageStart[i]));
@@ -443,7 +444,7 @@ new p5(p=>{
   var renderDensity=mobileRender?1:2;
   p.setup=()=>{ p.pixelDensity(renderDensity); p.createCanvas(VW,CH).parent('stage'); window.__skyroamDensity=renderDensity; p.frameRate(30); g=p.createGraphics(SW,SH); g.pixelDensity(renderDensity); window.__skyroamGraphicsDensity=renderDensity; base();
     const hp=new URLSearchParams(location.hash.slice(1)); if(hp.has('p'))progress=Math.max(0,Math.min(1,+hp.get('p'))); if(hp.has('cam'))camX=Math.max(0,Math.min(1,+hp.get('cam')))*(SW-VW); if(hp.has('seq'))window.__seq=hp.get('seq').split(',').map(Number);
-    Promise.all([document.fonts.load('13px "Ma Shan Zheng"',COLOPHON+'千里江山圖過程珍藏審定神品蔡京元長')]).catch(()=>{}).finally(()=>{ bakeSilk(p,renderDensity); build(); if(window.__seq){ for(const v of window.__seq)syncTo(v); progress=window.__seq[window.__seq.length-1]; } if(!hp.has('p')&&!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)){ playing=true; dirty=true; } ui(); }); ui(); };
+    Promise.all([document.fonts.load('13px "Ma Shan Zheng"',COLOPHON+'千里江山圖演示数字山水')]).catch(()=>{}).finally(()=>{ bakeSilk(p,renderDensity); build(); if(window.__seq){ for(const v of window.__seq)syncTo(v); progress=window.__seq[window.__seq.length-1]; } if(!hp.has('p')&&!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)){ playing=true; dirty=true; } ui(); }); ui(); };
   p.mousePressed=()=>{ if(p.mouseX<0||p.mouseX>VW||p.mouseY<0||p.mouseY>CH)return; if(p.mouseY>VH+GAP){ dragging='mm'; camX=Math.max(0,Math.min(SW-VW,p.mouseX/VW*SW-VW/2)); dirty=true; } else { dragging='v'; dragX0=p.mouseX; camX0=camX; } };
   p.mouseDragged=()=>{ if(dragging==='v'){ camX=Math.max(0,Math.min(SW-VW,camX0-(p.mouseX-dragX0))); dirty=true; } else if(dragging==='mm'){ camX=Math.max(0,Math.min(SW-VW,p.mouseX/VW*SW-VW/2)); dirty=true; } if(dragging)return false; };
   p.mouseReleased=()=>{ dragging=null; };
