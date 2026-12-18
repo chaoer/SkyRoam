@@ -3970,7 +3970,14 @@ var WATER=(function(){
           for(k=0;k<=m;k++){ var uu=u+L*k/m, q=at(uu,v+(j%2?1:-1)*Math.sin(uu*0.05+j)*0.6); if(!inWater(q[0],q[1])||!clear(q[0],q[1])){ if(pts.length>=3){ ctx.pline(ST.INDIGO,pts[pts.length-1][0],col,Math.round(al*(1-0.5*ss(seamLen*0.6,seamLen*1.1,uu))),TW*rr(1.05,1.25),pts,true); } pts=[]; continue; } pts.push(q); }
           if(pts.length>=3)ctx.pline(ST.INDIGO,pts[pts.length-1][0],col,Math.round(al*(1-0.5*ss(seamLen*0.6,seamLen*1.1,u+L))),TW*rr(1.05,1.25),pts,true);
           u+=L+rr(20,55); } }
-      // the head: a small feather where the two waters first touch, each colour a few px over the seam
+      // At the mouth the two waters keep their own broken lines, but their pigments feather into a short downstream plume.
+      // This is a local contact wash, not a continuous band: the taper and irregular holes keep the open river clear.
+      var plumeLen=62, px0=seam[0], py0=seam[1], px1=px0+flow[0]*plumeLen, py1=py0+flow[1]*plumeLen;
+      var plumeReg={x0:Math.min(px0,px1)-18,x1:Math.max(px0,px1)+18,y0:Math.min(py0,py1)-18,y1:Math.max(py0,py1)+18,z:1,
+        inside:function(px,py){ var dx=px-px0, dy=py-py0, u=dx*flow[0]+dy*flow[1], v=dx*nrmF[0]+dy*nrmF[1], hw=4+11*Math.sin(Math.PI*Math.max(0,Math.min(1,u/plumeLen))); return u>=-5&&u<=plumeLen&&Math.abs(v)<=hw&&fp.inside(px,py); }};
+      function plumePigment(c,side){ ctx.dabs(ST.INDIGO,plumeReg,c,0.065,3.6,2.6,function(px,py){ var dx=px-px0, dy=py-py0, u=dx*flow[0]+dy*flow[1], v=dx*nrmF[0]+dy*nrmF[1], hw=4+11*Math.sin(Math.PI*Math.max(0,Math.min(1,u/plumeLen))), bias=side*(2.2+2.4*u/plumeLen);
+          return u>2&&Math.abs(v-bias)<hw*0.72&&inWater(px,py)&&clear(px,py)&&noise(px*0.045+side*13,py*0.045+7)>0.34+0.2*u/plumeLen; }); }
+      plumePigment(C.ochre,-hanSign); plumePigment(C.huaqing,hanSign);
       var H=rr(10,14), hx=seam[0]+flow[0]*H, hy=seam[1]+flow[1]*H;
       function head(sign,c){ var reg={x0:hx-H-6,x1:hx+H+6,y0:hy-H-6,y1:hy+H+6,z:1,inside:function(px,py){ var dx=px-hx, dy=py-hy; return fp.inside(px,py)&&dx*dx+dy*dy<H*H; }};
         ctx.dabs(ST.INDIGO,reg,c,0.09,3.2,2.6,function(px,py){ var v=((px-seam[0])*nrmF[0]+(py-seam[1])*nrmF[1])*sign; return R()<ss(-5,3,v)&&R()>ss(0,H,Math.abs(v))*0.7; }); }

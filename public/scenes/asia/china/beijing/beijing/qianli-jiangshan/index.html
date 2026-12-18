@@ -339,10 +339,10 @@ new p5(p=>{
         if(b===pts.length-1)break; a=b; } }
     for(let y=YW+10;y<SH-2;y+=5){ const q=(y-YW-10)/(SH-YW-10), al=(5+4*q)*Math.min(1,0.3+q*4); let run=[]; const fl=()=>{ if(run.length>3)chunks(4,run,C.huaqing,al,16,1e9); run=[]; }; for(let x=CW;x<=SW;x+=4){ if(clearWater(x,y,6))run.push([x,y+0.25*Math.sin(x*0.1)]); else fl(); } fl(); }
     for(let y=YW+15;y<SH-2;y+=8){ let run=[]; for(let x=CW;x<=SW;x+=4){ if(clearWater(x,y,6))run.push([x,y]); else { if(run.length>3)chunks(4,run,C.zhilv,3,16,1e9); run=[]; } } if(run.length>3)chunks(4,run,C.zhilv,3,16,1e9); }
-    { let y=YW+8,row=0; while(y<SH-3){ const q=clamp((y-YW-8)/(SH-YW-8),0,1), lam=24+16*Math.pow(q,0.75), amp=0.28+0.45*Math.pow(q,0.8), ph=row*Math.PI+0.12*Math.sin(row*0.79), al=(14+14*Math.pow(q,0.82))*(0.3+0.7*smoothstep(0,0.26,q)), sw=0.32+0.14*q;
-        let run=[]; const flush=()=>{ if(run.length>2&&R()>0.08)chunks(7,run,C.waterInk,al,sw); run=[]; };
-        for(let x=CW+2;x<=SW-2;x+=2){ const y0=y+amp*Math.sin(2*Math.PI*x/lam+ph)+amp*0.16*Math.sin(2*Math.PI*x/(3.7*lam)+row*0.31), yy=y0+shoreBend(x,y0); if(clearWater(x,yy,2)&&nearLand(x,yy)&&p.noise(x*0.012,row*0.9)>0.48)run.push([x,yy]); else flush(); }
-        flush(); y+=(1.7+0.9*Math.pow(q,0.7))*rr(0.92,1.1); row++; } }
+    { let y=YW+8,row=0; while(y<SH-3){ const q=clamp((y-YW-8)/(SH-YW-8),0,1), band=row%6, quiet=band===5, lam=(24+16*Math.pow(q,0.75))*(band<2?0.82:band<4?1.12:1.38), amp=(0.28+0.45*Math.pow(q,0.8))*(band===2||band===3?1.18:0.82), ph=row*Math.PI+0.12*Math.sin(row*0.79), al=(14+14*Math.pow(q,0.82))*(0.3+0.7*smoothstep(0,0.26,q))*(quiet?0.45:1), sw=(0.32+0.14*q)*(quiet?0.78:1);
+        let run=[]; const flush=()=>{ if(run.length>2&&R()>(quiet?0.42:0.08))chunks(7,run,C.waterInk,al,sw); run=[]; };
+        for(let x=CW+2;x<=SW-2;x+=2){ const y0=y+amp*Math.sin(2*Math.PI*x/lam+ph)+amp*0.16*Math.sin(2*Math.PI*x/(3.7*lam)+row*0.31), yy=y0+shoreBend(x,y0); if(!quiet&&clearWater(x,yy,2)&&nearLand(x,yy)&&p.noise(x*0.012,row*0.9)>0.48)run.push([x,yy]); else flush(); }
+        flush(); y+=(quiet?3.8:1.7+0.9*Math.pow(q,0.7))*rr(0.92,1.1); row++; } }
     // ---------------- stage 8: moss, trees, compounds, paths, bridges, boats, waterfalls
     const dianYe=(x,y,h,flip)=>{ const s=h/12, leaf=[[-4,-8],[-2,-10],[1,-9],[4,-7],[-3,-6],[0,-6],[3,-5]].map(v=>[x+v[0]*flip*s+(R()-0.5)*s,y+v[1]*s+(R()-0.5)*s,(R()<0.3?1.65:1.25)*s]);
       add(8,x,g=>{ g.noFill(); g.stroke(...col(C.ink,225)); g.strokeWeight(0.55); g.bezier(x,y,x+flip,y-4*s,x-2*flip*s,y-7*s,x,y-10*s); g.line(x,y-6*s,x-4*flip*s,y-8*s); g.line(x,y-7*s,x+4*flip*s,y-7*s); g.stroke(...col(C.ink,230)); for(const v of leaf){ g.strokeWeight(v[2]); g.point(v[0],v[1]); } }); };

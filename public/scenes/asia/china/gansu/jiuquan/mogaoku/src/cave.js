@@ -363,6 +363,40 @@ export function buildCave(T) {
   lotus.position.set(0, 7.35, -9);
   group.add(lotus);
 
+  // ——— 佛龛门套：层叠券脸、立柱与供台，强化石窟主视觉的纵深 ———
+  const archStone = new THREE.MeshStandardMaterial({ color: 0x8a6547, roughness: .96 });
+  const archLight = new THREE.MeshStandardMaterial({ color: 0xb28a5d, roughness: .9 });
+  const archDark = new THREE.MeshStandardMaterial({ color: 0x38271e, roughness: .98 });
+  // 三道拱券由拱形曲线管构成，前后错开，呈现凿入岩壁的厚重门套。
+  for (const [radius, tube, z, mat] of [[1.77, .13, -13.16, archDark], [1.66, .09, -13.3, archStone], [1.52, .055, -13.42, archLight]]) {
+    const pts = [];
+    for (let i = 0; i <= 32; i++) {
+      const a = Math.PI - (i / 32) * Math.PI;
+      pts.push(new THREE.Vector3(Math.cos(a) * radius, 2.3 + Math.sin(a) * radius, z));
+    }
+    const curve = new THREE.CatmullRomCurve3(pts);
+    const band = new THREE.Mesh(new THREE.TubeGeometry(curve, 48, tube, 8, false), mat);
+    band.castShadow = true; band.receiveShadow = true;
+    group.add(band);
+  }
+  // 拱券脚线与两侧方形壁柱，按洞口宽度落地。
+  for (const sgn of [-1, 1]) {
+    const pilaster = new THREE.Mesh(new THREE.BoxGeometry(.22, 2.42, .25), archStone);
+    pilaster.position.set(sgn * 1.72, 2.0, -13.18);
+    pilaster.castShadow = true; pilaster.receiveShadow = true;
+    group.add(pilaster);
+    const capital = new THREE.Mesh(new THREE.BoxGeometry(.42, .16, .38), archLight);
+    capital.position.set(sgn * 1.72, 3.2, -13.18); group.add(capital);
+    const base = new THREE.Mesh(new THREE.BoxGeometry(.38, .18, .34), archDark);
+    base.position.set(sgn * 1.72, .88, -13.18); group.add(base);
+  }
+  // 佛座：多层须弥座置于龛内，不再让造像直接落地。
+  for (const [w, h, d, y, mat] of [[2.55, .22, 1.0, .17, archDark], [2.2, .2, .82, .38, archStone], [1.9, .2, .68, .7, archLight]]) {
+    const step = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+    step.position.set(0, y, -14.18); step.castShadow = true; step.receiveShadow = true;
+    group.add(step);
+  }
+
   // ——— 佛像 ———
   const buddha = new THREE.Group();
   buddha.position.set(0, 0, -14.02);

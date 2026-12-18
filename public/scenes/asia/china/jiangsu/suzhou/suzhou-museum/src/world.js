@@ -275,7 +275,7 @@ export function buildWorld(scene, renderer) {
   plane(12.4, 11.6, M.paveInner, -9.8, 0.006, 11.8, -Math.PI / 2);
 
   /* ================= 北墙（片石山的纸） ================= */
-  whiteWall(-20, LAYOUT.northWallZ, 20, LAYOUT.northWallZ, 8.8, { thick: 0.5 });
+  whiteWall(-20, LAYOUT.northWallZ, 20, LAYOUT.northWallZ, 2.7, { thick: 0.5 });
   whiteWall(-20, 18, -20, LAYOUT.northWallZ, 8.4);
   whiteWall(15, 18, 15, 22, 8.6);
 
@@ -317,73 +317,82 @@ export function buildWorld(scene, renderer) {
     for (const x of [2.4, 5.0, 7.6]) box(0.26, 0.8, 0.26, M.darkSmooth, x, -0.25, B.zLeg);
   }
 
-  /* ================= 片石假山 ================= */
+  /* ================= 片石假山：层叠太湖石群峰 ================= */
   {
-    const slabs = [];
-    const layers = [
-      { z: 37.52, n: 10, hMin: 0.7, hMax: 1.9, wMin: 1.0, wMax: 2.0, th: 0.08 },
-      { z: 37.96, n: 11, hMin: 1.1, hMax: 3.0, wMin: 1.1, wMax: 2.2, th: 0.10 },
-      { z: 38.40, n: 12, hMin: 1.5, hMax: 4.2, wMin: 1.2, wMax: 2.4, th: 0.11 },
-      { z: 38.82, n: 10, hMin: 2.1, hMax: 5.0, wMin: 1.0, wMax: 2.0, th: 0.12 },
-      { z: 39.14, n: 7, hMin: 2.8, hMax: 5.2, wMin: 0.9, wMax: 1.7, th: 0.10 },
+    // 连续的起伏轮廓由有棱面的自然石体叠成，不再像一排薄片屏风。
+    const rocks = [];
+    const caps = [];
+    const peaks = [
+      { x: -2.6, z: 35.7, h: 4.9, r: 2.0, weight: 1.0 },
+      { x: 3.25, z: 35.9, h: 3.2, r: 1.55, weight: 0.74 },
+      { x: -7.4, z: 36.0, h: 2.2, r: 1.35, weight: 0.56 },
     ];
-    for (const L of layers) {
-      for (let i = 0; i < L.n; i++) {
-        const t = (i + 0.5) / L.n;
-        const x = -9.8 + t * 15.4 + T.rr(-0.3, 0.3);
-        // 双峰：主峰偏右，次峰偏左，两端收低
-        const g1 = Math.exp(-Math.pow((x + 2.0) / 3.9, 2));
-        const g2 = 0.62 * Math.exp(-Math.pow((x - 3.4) / 2.4, 2));
-        const env = Math.min(1, g1 + g2 + 0.1);
-        const h = L.hMin + (L.hMax - L.hMin) * THREE.MathUtils.clamp(env * T.rr(0.76, 1.08), 0.12, 1);
-        const w = T.rr(L.wMin, L.wMax);
-        const hw = w / 2, j = T.rr(-0.1, 0.1);
-        const t1 = 0.72 + T.rr(-0.12, 0.08);
-        const t2 = 0.90 + T.rr(-0.08, 0.07);
-        const t3 = 0.84 + T.rr(-0.10, 0.12);
-        const t4 = 0.64 + T.rr(-0.10, 0.10);
-        const shape = new THREE.Shape();
-        shape.moveTo(-hw, 0);
-        shape.lineTo(-hw * 0.97, h * 0.4);
-        shape.lineTo(-hw * 0.82, h * t1);
-        shape.lineTo(-hw * 0.46 + j, h * t2);
-        shape.lineTo(-hw * 0.08, h * t3);
-        shape.lineTo(hw * 0.32, h * t4);
-        shape.lineTo(hw * 0.7, h * 0.7);
-        shape.lineTo(hw, h * 0.28);
-        shape.lineTo(hw * 0.94, 0);
-        const depth = L.th * T.rr(0.8, 1.45);
-        const geo = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: false });
-        geo.translate(0, 0, -depth / 2);
-        const q = new THREE.Quaternion().setFromEuler(
-          new THREE.Euler(T.rr(-0.02, 0.02), T.rr(-0.15, 0.15), T.rr(-0.03, 0.03))
-        );
-        const mtx = new THREE.Matrix4().compose(
-          new THREE.Vector3(x, -0.12, L.z + T.rr(-0.04, 0.04)), q, new THREE.Vector3(1, 1, 1)
-        );
-        geo.applyMatrix4(mtx);
-        // 墨色渐变：山脚沉、峰头亮，像宣纸上的浓淡
-        const posAttr = geo.attributes.position;
-        const ca = new Float32Array(posAttr.count * 3);
-        const hue = 0.55 + T.rr(-0.014, 0.014);
-        const sat = 0.055 + T.rr(-0.015, 0.02);
-        const baseL = T.rr(0.58, 0.7);
-        const cTmp = new THREE.Color();
-        for (let k = 0; k < posAttr.count; k++) {
-          const yy = posAttr.getY(k);
-          const hi = THREE.MathUtils.clamp((yy + 0.12) / 5.2, 0, 1);
-          const l = THREE.MathUtils.clamp(baseL + hi * 0.22 + T.rr(-0.025, 0.025), 0.5, 0.98);
-          cTmp.setHSL(hue, sat, l);
-          ca[k * 3] = cTmp.r; ca[k * 3 + 1] = cTmp.g; ca[k * 3 + 2] = cTmp.b;
+    const rockGeo = new THREE.DodecahedronGeometry(1, 0);
+    const cTmp = new THREE.Color();
+    for (const peak of peaks) {
+      // 底层宽石稳住山脚，上层石体向峰顶收束，形成可读的双峰山势。
+      // 少量大体量石块比密集碎片更接近片石叠山的连续轮廓。
+      const count = Math.round(peak.h * 3.1);
+      for (let i = 0; i < count; i++) {
+        const t = (i + 0.5) / count;
+        const a = i * 2.39996 + T.rr(-0.24, 0.24);
+        const radial = peak.r * Math.sqrt(T.rr(0.04, 1)) * (1 - 0.28 * t);
+        const y = 0.18 + t * peak.h + T.rr(-0.22, 0.22);
+        const width = peak.r * (0.72 - 0.34 * t) * T.rr(0.72, 1.18);
+        const depth = peak.r * (0.56 - 0.20 * t) * T.rr(0.72, 1.22);
+        const geo = rockGeo.clone();
+        const pos = geo.attributes.position;
+        for (let v = 0; v < pos.count; v++) {
+          const n = 0.88 + T.rr(-0.15, 0.13);
+          pos.setXYZ(v, pos.getX(v) * n, pos.getY(v) * (0.9 + T.rr(-0.1, 0.1)), pos.getZ(v) * n);
         }
-        geo.setAttribute('color', new THREE.BufferAttribute(ca, 3));
-        slabs.push(geo);
+        pos.needsUpdate = true;
+        geo.computeVertexNormals();
+        const color = new Float32Array(pos.count * 3);
+        const base = T.rr(0.40, 0.57);
+        const hue = 0.10 + T.rr(-0.018, 0.018);
+        const sat = 0.07 + T.rr(0.02, 0.05);
+        for (let v = 0; v < pos.count; v++) {
+          const shade = THREE.MathUtils.clamp(base + pos.getY(v) * 0.08 + T.rr(-0.035, 0.02), 0.34, 0.68);
+          cTmp.setHSL(hue, sat, shade);
+          color[v * 3] = cTmp.r; color[v * 3 + 1] = cTmp.g; color[v * 3 + 2] = cTmp.b;
+        }
+        geo.setAttribute('color', new THREE.BufferAttribute(color, 3));
+        const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(T.rr(-0.34, 0.34), T.rr(0, 6.28), T.rr(-0.28, 0.28)));
+        const x = peak.x + Math.cos(a) * radial;
+        const z = peak.z + Math.sin(a) * radial * 0.42;
+        const scale = new THREE.Vector3(width * 1.16, Math.max(0.62, peak.h / Math.sqrt(count) * T.rr(1.35, 2.15)), depth * 1.12);
+        const matrix = new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), q, scale);
+        geo.applyMatrix4(matrix);
+        rocks.push(geo);
+      }
+      // 峰顶露出少量尖棱石，避免圆润土堆感.
+      for (let i = 0; i < 4; i++) {
+        const geo = new THREE.ConeGeometry(T.rr(0.42, 0.68), T.rr(0.9, 1.55), 5, 1);
+        geo.rotateY(T.rr(0, 6.28));
+        geo.rotateZ(T.rr(-0.16, 0.16));
+        const capColor = new Float32Array(geo.attributes.position.count * 3);
+        const capTone = T.rr(0.62, 0.78);
+        for (let v = 0; v < geo.attributes.position.count; v++) {
+          cTmp.setHSL(0.10 + T.rr(-0.012, 0.012), 0.09, T.rr(0.43, 0.58));
+          capColor[v * 3] = cTmp.r; capColor[v * 3 + 1] = cTmp.g; capColor[v * 3 + 2] = cTmp.b;
+        }
+        geo.setAttribute('color', new THREE.BufferAttribute(capColor, 3));
+        geo.translate(peak.x + T.rr(-0.72, 0.72), peak.h + T.rr(-0.25, 0.48), peak.z + T.rr(-0.16, 0.16));
+        caps.push(geo);
       }
     }
-    const merged = mergeGeometries(slabs);
-    const mesh = new THREE.Mesh(merged, M.slab);
+    const merged = mergeGeometries(rocks, false);
+    const stoneMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.94, vertexColors: true, flatShading: true });
+    const mesh = new THREE.Mesh(merged, stoneMat);
     mesh.castShadow = true; mesh.receiveShadow = true;
     scene.add(mesh);
+    const capMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.94, vertexColors: true, flatShading: true });
+    for (const cap of caps) {
+      const capMesh = new THREE.Mesh(cap, capMat);
+      capMesh.castShadow = true; capMesh.receiveShadow = true;
+      scene.add(capMesh);
+    }
     // 墙脚压石
     box(29, 0.35, 0.5, M.dark, 0, 0.1, 39.28);
   }

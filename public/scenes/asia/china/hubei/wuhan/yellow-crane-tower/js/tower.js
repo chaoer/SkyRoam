@@ -243,6 +243,23 @@ function buildTower() {
       else if (side === 2) { px = L.hw - f * 2 * L.hw; pz = -L.hw - 0.55; }
       else { px = -L.hw - 0.55; pz = -L.hw + f * 2 * L.hw; }
       lvl.add(cyl(0.28, 0.3, L.bh, 10, MAT.column, px, L.bh / 2, pz));
+      // 石柱础与承托斗：把柱脚、柱头从平涂红柱中读出来，强调楼层节奏。
+      lvl.add(cyl(0.39, 0.43, 0.28, 10, MAT.stone, px, 0.14, pz));
+      lvl.add(cyl(0.34, 0.37, 0.16, 10, MAT.gold, px, 0.34, pz));
+      lvl.add(cyl(0.38, 0.34, 0.18, 10, MAT.bracket, px, L.bh - 0.12, pz));
+      lvl.add(cyl(0.31, 0.34, 0.12, 10, MAT.gold, px, L.bh + 0.02, pz));
+    }
+    // 每层外檐下加一道连续彩画腰线，收束深色斗栱与暖金屋瓦的交界。
+    const fasciaY = L.bh - 0.58;
+    for (const [x, z, ry, w] of [
+      [0, L.hw + 0.48, 0, L.hw * 2 + 0.72],
+      [0, -L.hw - 0.48, Math.PI, L.hw * 2 + 0.72],
+      [L.hw + 0.48, 0, Math.PI / 2, L.hw * 2 + 0.72],
+      [-L.hw - 0.48, 0, -Math.PI / 2, L.hw * 2 + 0.72],
+    ]) {
+      const line = box(w, 0.16, 0.22, MAT.ridge, x, fasciaY, z);
+      line.rotation.y = ry;
+      lvl.add(line);
     }
     lvl.add(beamBand(L.hw, L.bh));
     lvl.add(bracketRingSimple(L.hw, L.bh));

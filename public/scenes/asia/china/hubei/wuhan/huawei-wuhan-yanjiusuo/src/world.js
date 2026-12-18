@@ -954,6 +954,32 @@
         const apron = shapePlane(rectShape(u, v, w.len + 11, w.wid + 11, 4.2), M.pavingWarm, 0.026 + (wingIdCounter % 7) * 0.0006);
         grp.add(apron);
 
+        // 成组的浅色遮阳片与层间阴影缝：按窗格分段，避免长翼立面被连续竖条切成梳齿。
+        const finMat = M.whiteBright;
+        const facadeTop = H - floorH;
+        const finH = Math.max(0, facadeTop - 0.55);
+        if (finH > 1.4) {
+          const bayCount = Math.max(2, Math.floor(w.len / 24));
+          const bayStep = w.len / bayCount;
+          const finGeo = new THREE.BoxGeometry(0.12, finH, 0.24);
+          for (const side of [-1, 1]) {
+            for (let bay = 0; bay < bayCount; bay++) {
+              if (bay % 3 === 2) continue;
+              const x = u - w.len / 2 + bayStep * (bay + 0.5);
+              const fin = new THREE.Mesh(finGeo, finMat);
+              fin.position.set(x, floorH + finH / 2 + 0.16, v + side * (w.wid / 2 + 0.08));
+              fin.rotation.y = side * 0.16;
+              fin.castShadow = true;
+              grp.add(fin);
+            }
+            for (let floor = 1; floor < data.floors; floor++) {
+              const band = new THREE.Mesh(new THREE.BoxGeometry(w.len - 0.8, 0.075, 0.12), M.concrete);
+              band.position.set(u, floor * floorH + 0.045, v + side * (w.wid / 2 + 0.02));
+              grp.add(band);
+            }
+          }
+        }
+
         // 女儿墙
         const pw = 0.22, ph = 1.15;
         const mkBar = (cx, cy, len, wid) => {
@@ -3314,6 +3340,48 @@
           if (rand() < 0.35) spots.push({ x: x + 1.4, z: z - 1.2, kind: 'shrub', s: 0.55 + rand() * 0.3 });
         }
       }
+      // 绿地边缘的低矮花境：沿步道外缘点状布置，避开道路、水体、建筑及场地标注
+      {
+        const pathsW = L.paths.map(p => p.pts.map(q => L.pWorld(q[0], q[1])));
+        const flowerBeds = [];
+        let bedSeed = 20261217;
+        const bedRand = () => {
+          bedSeed = (Math.imul(bedSeed, 1664525) + 1013904223) >>> 0;
+          return bedSeed / 4294967296;
+        };
+        for (const zone of L.treeZones) {
+          for (let i = 0; i < 95 && flowerBeds.length < 54; i++) {
+            const x = zone[0] + bedRand() * (zone[2] - zone[0]);
+            const z = zone[1] + bedRand() * (zone[3] - zone[1]);
+            if (treeBlocked(x, z)) continue;
+            let pathD = 1e9;
+            for (const pts of pathsW) pathD = Math.min(pathD, polyDist(x, z, pts));
+            if (pathD < 4.5 || pathD > 26) continue;
+            if (flowerBeds.some(p => Math.hypot(p.x - x, p.z - z) < 9)) continue;
+            flowerBeds.push({ x, z, s: 0.75 + bedRand() * 0.55, phase: bedRand() * Math.PI * 2 });
+          }
+        }
+        const bedGeo = new THREE.SphereGeometry(1, 10, 7);
+        bedGeo.scale(1.65, 0.13, 1.05);
+        const bedMats = [0x68784a, 0x788454, 0x5c7148].map(color => new THREE.MeshStandardMaterial({ color, roughness: 1 }));
+        // 分色实例分别建组，低矮轮廓只丰富绿地，不遮挡步道视线
+        for (let variant = 0; variant < bedMats.length; variant++) {
+          const batch = flowerBeds.filter((_, i) => i % bedMats.length === variant);
+          if (!batch.length) continue;
+          const mesh = new THREE.InstancedMesh(bedGeo, bedMats[variant], batch.length);
+          const dummy = new THREE.Object3D();
+          batch.forEach((p, i) => {
+            dummy.position.set(p.x, groundAt(p.x, p.z) + 0.08, p.z);
+            dummy.rotation.y = p.phase;
+            dummy.scale.setScalar(p.s);
+            dummy.updateMatrix(); mesh.setMatrixAt(i, dummy.matrix);
+          });
+          mesh.receiveShadow = true;
+          scene.add(mesh);
+        }
+        out.flowerBedCount = flowerBeds.length;
+      }
+
       // 最终检查：任何树点都不能落在道路范围内
       {
         const rds = [
