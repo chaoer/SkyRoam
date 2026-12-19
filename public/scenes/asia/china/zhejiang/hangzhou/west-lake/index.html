@@ -1622,106 +1622,141 @@
     // 9. 八大核心景点精雕建造 (全部经过水陆坐标校准)
     // =========================================================================
 
-    // 9.1 雷峰塔 (稳坐夕照山巅 h ≈ +5.5，双层须弥座 + 外廊红柱 + 零穿模铜瓦飞檐 + 鎏金相轮塔刹)
+    // 9.1 雷峰塔：放大五层塔身与重檐轮廓，让默认全景中也能一眼读出层级。
     function createLeifengPagoda() {
       const group = new THREE.Group();
       const spot = SCENIC_SPOTS.find(s => s.id === 'leifeng');
       const baseH = getTerrainHeight(spot.pos.x, spot.pos.z);
+      const pagodaStone = new THREE.MeshStandardMaterial({ color: 0xd8cbb4, roughness: 0.78 });
+      const pagodaWall = new THREE.MeshStandardMaterial({ color: 0xefe1c7, roughness: 0.76 });
+      const pagodaShadow = new THREE.MeshStandardMaterial({ color: 0x49372a, roughness: 0.82 });
+      const pagodaRoof = new THREE.MeshStandardMaterial({
+        map: TEX_BRONZE_ROOF, color: 0x9a7650, roughness: 0.48, metalness: 0.22
+      });
+      const pagodaTileLine = new THREE.MeshStandardMaterial({ color: 0x71583e, roughness: 0.72, metalness: 0.08 });
+      const pagodaWindow = new THREE.MeshStandardMaterial({
+        map: TEX_LATTICE, emissiveMap: TEX_LATTICE, emissive: 0xffa333,
+        emissiveIntensity: 0.28, roughness: 0.46
+      });
+      nightLights.push(pagodaWindow);
 
-      // 底层八角须弥石台 + 汉白玉栏杆 (深埋入山体坡面防止边缘悬空)
-      const foundation = new THREE.Mesh(new THREE.CylinderGeometry(6.0, 7.2, 2.6, 8), MAT_STONE_BASE);
-      foundation.position.y = 0.3;
-      foundation.receiveShadow = true;
-      foundation.castShadow = true;
+      // Broad, stepped stone terrace anchors the tower to the hill rather than reading as a tiny ornament.
+      const foundation = new THREE.Mesh(new THREE.CylinderGeometry(7.7, 8.7, 2.1, 8), pagodaStone);
+      foundation.position.y = 0.55;
+      foundation.castShadow = foundation.receiveShadow = true;
       group.add(foundation);
-      const rail1 = createPolygonBalustrade(5.7, 8, 0.45, MAT_MARBLE, true);
-      rail1.position.y = 1.6;
-      rail1.rotation.y = Math.PI; // 正门朝北面朝西湖
+      const terrace = new THREE.Mesh(new THREE.CylinderGeometry(6.9, 7.5, 0.65, 8), MAT_MARBLE);
+      terrace.position.y = 1.8;
+      terrace.castShadow = true;
+      group.add(terrace);
+      const rail1 = createPolygonBalustrade(6.45, 8, 0.5, MAT_MARBLE, true);
+      rail1.position.y = 2.05;
+      rail1.rotation.y = Math.PI;
       group.add(rail1);
 
-      // 二层遗址保护大厅台基
-      const hallBase = new THREE.Mesh(new THREE.CylinderGeometry(4.5, 5.0, 1.35, 8), MAT_STONE_BASE);
-      hallBase.position.y = 2.25;
-      hallBase.castShadow = true;
+      const hallBase = new THREE.Mesh(new THREE.CylinderGeometry(5.35, 5.85, 1.25, 8), pagodaStone);
+      hallBase.position.y = 2.65;
+      hallBase.castShadow = hallBase.receiveShadow = true;
       group.add(hallBase);
-      const rail2 = createPolygonBalustrade(4.3, 8, 0.4, MAT_MARBLE, false);
-      rail2.position.y = 2.92;
-      group.add(rail2);
+      const hallRim = new THREE.Mesh(new THREE.CylinderGeometry(5.0, 5.4, 0.3, 8), MAT_MARBLE);
+      hallRim.position.y = 3.42;
+      group.add(hallRim);
 
-      // 朝湖宽阔白玉石阶
+      // Six broad front steps reinforce the north-facing approach.
       for (let s = 0; s < 6; s++) {
-        const stair = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.28, 0.56), MAT_MARBLE);
-        stair.position.set(0, 0.55 + s * 0.22, -5.5 - (5 - s) * 0.42);
+        const stair = new THREE.Mesh(new THREE.BoxGeometry(3.2 + s * 0.22, 0.24, 0.62), MAT_MARBLE);
+        stair.position.set(0, 0.55 + s * 0.22, -6.0 - (5 - s) * 0.48);
+        stair.castShadow = true;
         group.add(stair);
       }
 
-      // 五层八面重檐铜木宝塔
-      let y = 2.92;
+      // Five readable storeys: generous wall height, separated eaves, pale masonry against warm tiled roofs.
+      let y = 3.55;
       for (let i = 0; i < 5; i++) {
-        const r = 3.25 - i * 0.34;
-        const h = 1.32 - i * 0.07;
+        const r = 3.55 - i * 0.43;
+        const h = 1.7 - i * 0.06;
+        const body = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.91, r, h, 8), pagodaWall);
+        body.position.y = y + h * 0.5;
+        body.castShadow = body.receiveShadow = true;
+        group.add(body);
 
-        const core = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.80, r * 0.82, h, 8), MAT_LATTICE_GLOW);
-        core.position.y = y + h * 0.5;
-        core.castShadow = true;
-        group.add(core);
+        // Recess-like dark octagonal reveals behind the repeated red posts make the wall bays read as depth.
+        for (let k = 0; k < 8; k++) {
+          const a = (k / 8) * Math.PI * 2;
+          const reveal = new THREE.Mesh(new THREE.BoxGeometry(r * 0.43, h * 0.66, 0.045), pagodaShadow);
+          reveal.position.set(Math.sin(a) * r * 0.905, y + h * 0.52, Math.cos(a) * r * 0.905);
+          reveal.rotation.y = a;
+          group.add(reveal);
+        }
+
+        const belt = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.98, r * 1.03, 0.2, 8), pagodaShadow);
+        belt.position.y = y + 0.18;
+        group.add(belt);
 
         for (let k = 0; k < 8; k++) {
           const a = (k / 8) * Math.PI * 2;
-          const col = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.11, h, 6), MAT_VERMILION);
-          col.position.set(Math.sin(a) * (r * 0.94), y + h * 0.5, Math.cos(a) * (r * 0.94));
+          const cx = Math.sin(a) * (r * 0.94), cz = Math.cos(a) * (r * 0.94);
+          const col = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.15, h * 0.91, 8), MAT_VERMILION);
+          col.position.set(cx, y + h * 0.51, cz);
+          col.castShadow = true;
           group.add(col);
+
+          if (k % 2 === 0) {
+            const window = new THREE.Mesh(new THREE.BoxGeometry(r * 0.36, h * 0.48, 0.11), pagodaWindow);
+            window.position.set(Math.sin(a) * r * 0.81, y + h * 0.52, Math.cos(a) * r * 0.81);
+            window.rotation.y = a;
+            group.add(window);
+          }
         }
 
-        const bal = createPolygonBalustrade(r * 0.96, 8, 0.26, MAT_DARK_WOOD, false);
-        bal.position.y = y + 0.02;
+        const bal = createPolygonBalustrade(r * 0.99, 8, 0.22, pagodaShadow, false);
+        bal.position.y = y + 0.08;
         group.add(bal);
 
-        const eave = createSweptEaveRoof(
-          i === 4 ? 0.14 : r * 0.72,
-          r * 1.44,
-          i === 4 ? 1.55 : 0.78,
-          8,
-          MAT_BRONZE_ROOF,
-          true
-        );
-        eave.position.y = y + h;
+        // Deep eaves and individually raised corner ridges make each roof silhouette survive at distance.
+        const roofR = r * (i === 4 ? 1.78 : 1.62);
+        const eave = createSweptEaveRoof(i === 4 ? 0.12 : r * 0.68, roofR, i === 4 ? 1.5 : 1.12, 8, pagodaRoof, true);
+        eave.position.y = y + h - 0.04;
         group.add(eave);
+        const fascia = new THREE.Mesh(new THREE.CylinderGeometry(roofR * 0.99, roofR, 0.18, 8), pagodaShadow);
+        fascia.position.y = y + h + 0.02;
+        group.add(fascia);
 
-        y += h + (i === 4 ? 1.50 : 0.42);
+        y += h + (i === 4 ? 1.15 : 0.74);
       }
 
-      // 鎏金莲花相轮塔刹
-      const lotusBase = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.88, 0.38, 8), MAT_GOLD);
+      // Distinct gilded finial, visible above the full roof stack.
+      const lotusBase = new THREE.Mesh(new THREE.CylinderGeometry(0.72, 0.94, 0.42, 8), MAT_GOLD);
       lotusBase.position.y = y;
       group.add(lotusBase);
-      for (let rIdx = 0; rIdx < 5; rIdx++) {
-        const ring = new THREE.Mesh(new THREE.TorusGeometry(0.44 - rIdx * 0.06, 0.055, 6, 12), MAT_GOLD);
+      for (let rIdx = 0; rIdx < 6; rIdx++) {
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(0.52 - rIdx * 0.065, 0.065, 8, 16), MAT_GOLD);
         ring.rotation.x = Math.PI / 2;
-        ring.position.y = y + 0.38 + rIdx * 0.25;
+        ring.position.y = y + 0.42 + rIdx * 0.29;
         group.add(ring);
       }
-      const spireRod = new THREE.Mesh(new THREE.ConeGeometry(0.14, 2.2, 8), MAT_GOLD);
-      spireRod.position.y = y + 1.32;
+      const spireRod = new THREE.Mesh(new THREE.ConeGeometry(0.17, 2.7, 8), MAT_GOLD);
+      spireRod.position.y = y + 1.55;
       group.add(spireRod);
-      const orb = new THREE.Mesh(new THREE.SphereGeometry(0.24, 10, 10), MAT_GOLD);
-      orb.position.y = y + 2.3;
+      const orb = new THREE.Mesh(new THREE.SphereGeometry(0.28, 12, 10), MAT_GOLD);
+      orb.position.y = y + 2.75;
       group.add(orb);
 
-      const snowTop = new THREE.Mesh(new THREE.ConeGeometry(2.55, 1.1, 8), MAT_SNOW_CAP);
-      snowTop.position.y = y - 0.42;
+      const snowTop = new THREE.Mesh(new THREE.ConeGeometry(3.1, 1.25, 8), MAT_SNOW_CAP);
+      snowTop.position.y = y - 0.5;
       snowTop.visible = false;
       snowCaps.push(snowTop);
       group.add(snowTop);
 
-      const ptLight = new THREE.PointLight(0xffb74d, 0.9, 44);
-      ptLight.position.set(0, 7.8, 0);
+      const ptLight = new THREE.PointLight(0xffb74d, 0.9, 52);
+      ptLight.position.set(0, 11, 0);
       group.add(ptLight);
       nightLights.push(ptLight);
 
+      group.scale.setScalar(1.12);
       group.position.set(spot.pos.x, baseH - 0.15, spot.pos.z);
       scene.add(group);
-      return { group, topY: baseH + y - 0.4 };
+      return { group, topY: baseH + y * 1.12 - 0.4 };
     }
 
     // 9.2 保俶塔 (宝石山赭红流纹岩峭壁 + 七层纤细叠涩砖塔)
@@ -2553,8 +2588,8 @@
       desiredTheta: sxCompact ? 0.33 : 0.62,
       phi: sxCompact ? 1.30 : 1.36,
       desiredPhi: sxCompact ? 1.30 : 1.36,
-      radius: sxCompact ? 280 : 218,
-      desiredRadius: sxCompact ? 280 : 218,
+      radius: sxCompact ? 248 : 190,
+      desiredRadius: sxCompact ? 248 : 190,
       isDragging: false,
       dragMode: 'rotate',
       lastX: 0,

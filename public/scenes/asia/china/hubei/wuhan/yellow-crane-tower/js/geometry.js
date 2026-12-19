@@ -12,7 +12,7 @@ const MAT = {
   get roof() {
     if (!this._roof) {
       const t = tileTexture().clone(); t.repeat.set(1, 1); t.needsUpdate = true;
-      this._roof = toon(t, 0xffe9c2, { side: THREE.DoubleSide });
+      this._roof = toon(t, 0xf1d7a8, { side: THREE.DoubleSide });
     }
     return this._roof;
   },
@@ -31,10 +31,13 @@ const MAT = {
     return this._eave;
   },
   get ridge() {
-    return this._ridge || (this._ridge = toon(null, 0xb76b1c));
+    return this._ridge || (this._ridge = toon(null, 0x8f4d18));
   },
   get ridgeDark() {
     return this._ridgeD || (this._ridgeD = toon(null, 0x8a4a12));
+  },
+  get roofSeam() {
+    return this._roofSeam || (this._roofSeam = toon(null, 0xb99a6d));
   },
   get red() {
     return this._red || (this._red = toon(lacquerTexture(), 0xffffff));
@@ -172,7 +175,7 @@ function faceGeometry(w, d, topW, topD, h, { lift = 1.0, sag = 0.22, curve = 1.5
  */
 function buildRoof({
   w, d = w, h = 2.0, topW = 0, topD = 0, lift = 1.15, sag = 0.22, curve = 1.5,
-  mats = MAT, bells = true, beasts = true, under = true, uSeg = 22, vSeg = 9,
+  mats = MAT, bells = true, beasts = true, under = true, tileCourses = true, uSeg = 22, vSeg = 9,
 }) {
   const group = new THREE.Group();
   const halfW = w / 2, halfD = d / 2;
@@ -194,6 +197,45 @@ function buildRoof({
       u.position.y = -0.09;
       group.add(u);
     }
+  }
+
+  // Four roof planes: meridional tile courses are subtle raised lines, merged into one mesh per roof.
+  if (tileCourses) {
+    const pos = [], idx = [];
+    const rows = 6, across = 32;
+    const pointOnRoof = (side, u, v) => {
+      const a = side < 2 ? lerp(halfW, tw, v) : lerp(halfD, td, v);
+      const b = side < 2 ? lerp(halfD, td, v) : lerp(halfW, tw, v);
+      const uc = Math.pow(Math.abs(u), 6);
+      const flare = 1 + 0.055 * uc * Math.pow(1 - v, 2.2);
+      const x = side < 2 ? a * u * flare : (side === 2 ? b : -b) * flare;
+      const z = side < 2 ? (side === 0 ? b : -b) * flare : a * u * flare;
+      let y = h * Math.pow(v, curve) + lift * uc * Math.pow(1 - v, 2.8);
+      y -= sag * (1 - uc) * Math.pow(1 - v, 3.2);
+      return [x, y + 0.014, z];
+    };
+    for (let side = 0; side < 4; side++) {
+      for (let row = 1; row <= rows; row++) {
+        const v = row / (rows + 1);
+        const start = pos.length / 3;
+        for (let i = 0; i <= across; i++) {
+          const u = -0.97 + 1.94 * i / across;
+          pos.push(...pointOnRoof(side, u, v));
+          pos.push(...pointOnRoof(side, u, Math.min(0.995, v + 0.008)));
+        }
+        for (let i = 0; i < across; i++) {
+          const a = start + i * 2;
+          idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2);
+        }
+      }
+    }
+    const courses = new THREE.BufferGeometry();
+    courses.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    courses.setIndex(idx);
+    courses.computeVertexNormals();
+    const courseMesh = new THREE.Mesh(courses, mats.roofSeam);
+    courseMesh.castShadow = true;
+    group.add(courseMesh);
   }
 
   // 檐口（曲线，翼角处上扬）

@@ -85,58 +85,42 @@ function makeFaceTexture() {
   const W = 512, H = 256;
   const c = canvas(W, H);
   const x = c.getContext('2d');
-  // 皮肤底
-  x.fillStyle = '#c9a274'; x.fillRect(0, 0, W, H);
+  // 暗赭石肤色与极轻微的壁画颗粒，避免塑料般的高饱和面部
+  x.fillStyle = '#9c8062'; x.fillRect(0, 0, W, H);
   const r = mulberry32(55);
-  for (let i = 0; i < 300; i++) {
-    x.fillStyle = r() < .5 ? `rgba(150,105,70,${.02 + r() * .05})` : `rgba(240,215,175,${.02 + r() * .05})`;
-    x.beginPath(); x.arc(r() * W, r() * H, 1 + r() * 7, 0, TAU); x.fill();
+  for (let i = 0; i < 420; i++) {
+    x.fillStyle = r() < .5 ? `rgba(55,40,29,${.025 + r() * .04})` : `rgba(224,204,174,${.018 + r() * .035})`;
+    x.beginPath(); x.arc(r() * W, r() * H, 1 + r() * 5, 0, TAU); x.fill();
   }
   const cx = W * .25; // 球面 +z 方向
-  // 发际
-  x.fillStyle = '#3c2c23';
+  // 低伏发际，不做卡通式高亮发髻
+  x.fillStyle = '#332a22';
   x.beginPath();
-  x.moveTo(cx - 100, 0);
-  x.lineTo(cx + 100, 0);
-  x.bezierCurveTo(cx + 94, 44, cx + 54, 58, cx + 12, 50);
-  x.bezierCurveTo(cx - 40, 40, cx - 92, 62, cx - 100, 0);
-  x.fill();
-  // 耳
+  x.moveTo(cx - 100, 0); x.lineTo(cx + 100, 0);
+  x.bezierCurveTo(cx + 92, 42, cx + 54, 52, cx + 12, 47);
+  x.bezierCurveTo(cx - 34, 43, cx - 86, 54, cx - 100, 0); x.fill();
+  // 耳部只留柔和色阶，不勾线
   for (const sgn of [-1, 1]) {
-    x.beginPath();
-    x.ellipse(cx + sgn * 88, 132, 14, 34, 0, 0, TAU);
-    x.fillStyle = '#b98f63'; x.fill();
-    x.strokeStyle = 'rgba(90,60,38,.3)'; x.lineWidth = 1.5; x.stroke();
+    x.beginPath(); x.ellipse(cx + sgn * 88, 132, 12, 29, 0, 0, TAU);
+    x.fillStyle = '#927557'; x.fill();
   }
-  // 眉
-  x.strokeStyle = 'rgba(55,38,26,.8)'; x.lineCap = 'round';
-  x.lineWidth = 4;
-  x.beginPath(); x.moveTo(cx - 58, 102); x.quadraticCurveTo(cx - 32, 92, cx - 9, 104); x.stroke();
-  x.beginPath(); x.moveTo(cx + 9, 104); x.quadraticCurveTo(cx + 32, 92, cx + 58, 102); x.stroke();
-  // 低垂的眼
-  x.lineWidth = 5;
-  x.beginPath(); x.arc(cx - 34, 124, 22, .12 * Math.PI, .9 * Math.PI); x.stroke();
-  x.beginPath(); x.arc(cx + 34, 124, 22, .12 * Math.PI, .9 * Math.PI); x.stroke();
-  x.strokeStyle = 'rgba(70,45,30,.45)'; x.lineWidth = 2;
-  x.beginPath(); x.moveTo(cx - 52, 118); x.quadraticCurveTo(cx - 34, 112, cx - 16, 118); x.stroke();
-  x.beginPath(); x.moveTo(cx + 16, 118); x.quadraticCurveTo(cx + 34, 112, cx + 52, 118); x.stroke();
-  // 鼻
-  x.strokeStyle = 'rgba(120,78,50,.55)'; x.lineWidth = 3;
-  x.beginPath(); x.moveTo(cx, 124); x.quadraticCurveTo(cx + 4, 152, cx - 12, 158); x.stroke();
-  // 唇
-  x.beginPath(); x.arc(cx, 182, 26, .12 * Math.PI, .88 * Math.PI);
-  x.fillStyle = 'rgba(150,66,52,.8)'; x.fill();
-  x.strokeStyle = 'rgba(90,40,32,.55)'; x.lineWidth = 2; x.stroke();
-  // 白毫
-  x.beginPath(); x.arc(cx, 86, 7, 0, TAU);
-  x.fillStyle = 'rgba(178,58,43,.9)'; x.fill();
-  x.strokeStyle = 'rgba(230,200,150,.6)'; x.stroke();
-  // 双颊淡染
-  for (const sgn of [-1, 1]) {
-    const g = x.createRadialGradient(cx + sgn * 56, 158, 0, cx + sgn * 56, 158, 34);
-    g.addColorStop(0, 'rgba(170,90,65,.18)'); g.addColorStop(1, 'rgba(170,90,65,0)');
-    x.fillStyle = g; x.beginPath(); x.arc(cx + sgn * 56, 158, 34, 0, TAU); x.fill();
-  }
+  // 收敛的眉眼：细线、低垂，避免表情化的弧形大眼
+  x.strokeStyle = 'rgba(48,37,29,.68)'; x.lineCap = 'round'; x.lineWidth = 3;
+  x.beginPath(); x.moveTo(cx - 57, 103); x.quadraticCurveTo(cx - 34, 98, cx - 12, 104); x.stroke();
+  x.beginPath(); x.moveTo(cx + 12, 104); x.quadraticCurveTo(cx + 34, 98, cx + 57, 103); x.stroke();
+  x.lineWidth = 3.2;
+  x.beginPath(); x.moveTo(cx - 53, 123); x.quadraticCurveTo(cx - 34, 132, cx - 15, 123); x.stroke();
+  x.beginPath(); x.moveTo(cx + 15, 123); x.quadraticCurveTo(cx + 34, 132, cx + 53, 123); x.stroke();
+  // 鼻梁以两道低对比阴影表现，不画硬朗卡通轮廓
+  x.strokeStyle = 'rgba(55,40,29,.32)'; x.lineWidth = 2;
+  x.beginPath(); x.moveTo(cx, 119); x.quadraticCurveTo(cx - 2, 146, cx - 10, 155); x.stroke();
+  x.beginPath(); x.moveTo(cx - 11, 157); x.quadraticCurveTo(cx, 161, cx + 11, 157); x.stroke();
+  // 闭合、平直的唇线
+  x.strokeStyle = 'rgba(62,42,32,.55)'; x.lineWidth = 2.5;
+  x.beginPath(); x.moveTo(cx - 17, 181); x.quadraticCurveTo(cx, 184, cx + 17, 181); x.stroke();
+  // 白毫仅用克制的矿物红点示意
+  x.beginPath(); x.arc(cx, 86, 4, 0, TAU);
+  x.fillStyle = 'rgba(135,65,48,.62)'; x.fill();
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   return t;
@@ -405,111 +389,135 @@ export function buildCave(T) {
   platform.position.y = .925;
   platform.castShadow = true; platform.receiveShadow = true;
   buddha.add(platform);
-  // 莲瓣
+  // 莲座只保留暗赭与灰绿的矿物色阶，不使用糖果式交替色
+  const petalMats = [
+    new THREE.MeshStandardMaterial({ color: 0x675746, roughness: 1 }),
+    new THREE.MeshStandardMaterial({ color: 0x4f5b4d, roughness: 1 })
+  ];
   for (let i = 0; i < 14; i++) {
     const a = i / 14 * TAU;
-    const petal = new THREE.Mesh(new THREE.SphereGeometry(.16, 8, 6),
-      new THREE.MeshStandardMaterial({ color: i % 2 ? 0x6f8a68 : 0x8e4a35, roughness: .9 }));
-    petal.scale.set(1.1, .4, 1.8);
-    petal.position.set(Math.cos(a) * .78, 1.09, Math.sin(a) * .36);
+    const petal = new THREE.Mesh(new THREE.SphereGeometry(.15, 10, 7), petalMats[i % 2]);
+    petal.scale.set(1.08, .32, 1.65);
+    petal.position.set(Math.cos(a) * .78, 1.08, Math.sin(a) * .34);
     petal.rotation.y = -a;
     petal.castShadow = true;
     buddha.add(petal);
   }
-  const robeMat = new THREE.MeshStandardMaterial({ color: 0xa4533a, roughness: .9 });
-  const underMat = new THREE.MeshStandardMaterial({ color: 0x4f6c58, roughness: .9 });
-  const goldMat = new THREE.MeshStandardMaterial({ color: 0xc39a5c, roughness: .55, metalness: .25 });
-  const skinMat = new THREE.MeshStandardMaterial({ color: 0xc8a377, roughness: .82 });
-  // 结跏趺坐的腿与膝
-  const lap = new THREE.Mesh(new THREE.SphereGeometry(.62, 24, 16), robeMat);
-  lap.scale.set(1.28, .34, .92);
-  lap.position.set(0, 1.22, .12);
+  const robeMat = new THREE.MeshStandardMaterial({ color: 0x594537, roughness: 1 });
+  const underMat = new THREE.MeshStandardMaterial({ color: 0x4c5145, roughness: 1 });
+  const seamMat = new THREE.MeshStandardMaterial({ color: 0x766247, roughness: 1 });
+  const skinMat = new THREE.MeshStandardMaterial({ color: 0x79634e, roughness: 1 });
+  // 结跏趺坐的腿与膝：压低轮廓，扩大横向体量以形成稳定、沉静的坐姿
+  const lap = new THREE.Mesh(new THREE.SphereGeometry(.68, 28, 18), robeMat);
+  lap.scale.set(1.34, .31, .88);
+  lap.position.set(0, 1.18, .1);
   lap.castShadow = true; lap.receiveShadow = true;
   buddha.add(lap);
   for (const sgn of [-1, 1]) {
-    const knee = new THREE.Mesh(new THREE.SphereGeometry(.3, 18, 12), robeMat);
-    knee.scale.set(1.1, .7, .9);
-    knee.position.set(sgn * .5, 1.28, .2);
+    const knee = new THREE.Mesh(new THREE.SphereGeometry(.31, 20, 14), robeMat);
+    knee.scale.set(1.18, .62, .92);
+    knee.position.set(sgn * .53, 1.23, .18);
     knee.castShadow = true;
     buddha.add(knee);
   }
-  const foot = new THREE.Mesh(new THREE.SphereGeometry(.15, 14, 10), skinMat);
-  foot.scale.set(1.2, .5, 1.4);
-  foot.position.set(0, 1.33, .48);
+  const foot = new THREE.Mesh(new THREE.SphereGeometry(.12, 14, 10), skinMat);
+  foot.scale.set(1.2, .45, 1.35);
+  foot.position.set(0, 1.29, .46);
   buddha.add(foot);
-  // 躯干
+  // 躯干以连续、宽肩收束的石塑轮廓表现袈裟下的坐姿
   const profile = [
-    [.02, 0], [.43, .02], [.42, .14], [.35, .3], [.37, .48],
-    [.36, .64], [.30, .78], [.18, .88], [.1, .94]
+    [.02, 0], [.46, .02], [.49, .16], [.46, .36], [.43, .56],
+    [.36, .74], [.25, .86], [.14, .94], [.1, .98]
   ].map(p => new THREE.Vector2(p[0], p[1]));
-  const body = new THREE.Mesh(new THREE.LatheGeometry(profile, 32), robeMat);
-  body.position.y = 1.24;
+  const body = new THREE.Mesh(new THREE.LatheGeometry(profile, 40), robeMat);
+  body.position.y = 1.22;
   body.castShadow = true; body.receiveShadow = true;
   buddha.add(body);
-  // 胸口内衬
-  const chest = new THREE.Mesh(new THREE.SphereGeometry(.3, 20, 14), underMat);
-  chest.scale.set(.75, .95, .28);
-  chest.position.set(0, 1.78, .27);
+  // 胸口内衬仅在领口处露出窄边
+  const chest = new THREE.Mesh(new THREE.SphereGeometry(.22, 24, 16), underMat);
+  chest.scale.set(.78, .8, .22);
+  chest.position.set(0, 1.88, .31);
   buddha.add(chest);
-  // 衣褶
+  // 袈裟折线以低对比曲线沿肩胸垂落
+  for (const sgn of [-1, 1]) {
+    const points = [
+      new THREE.Vector3(sgn * .34, 2.02, .1),
+      new THREE.Vector3(sgn * .4, 1.84, .28),
+      new THREE.Vector3(sgn * .31, 1.62, .37),
+      new THREE.Vector3(sgn * .18, 1.43, .4)
+    ];
+    const fold = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points), 18, .012, 5, false), seamMat);
+    buddha.add(fold);
+  }
+  // 衣缘只以暗赭色细线提示，避免金属装饰的玩具感
   for (let i = 0; i < 3; i++) {
-    const band = new THREE.Mesh(new THREE.TorusGeometry(.40 - i * .04, .012, 6, 40), goldMat);
+    const band = new THREE.Mesh(new THREE.TorusGeometry(.40 - i * .04, .008, 5, 40), seamMat);
     band.rotation.x = Math.PI / 2;
     band.position.y = 1.46 + i * .12;
     band.scale.z = .05;
     buddha.add(band);
   }
-  // 肩与手臂
+  // 交叉手印：袖筒向下收束，手掌在腹前相叠，避免张臂的玩偶姿态
   for (const sgn of [-1, 1]) {
-    const shoulder = new THREE.Mesh(new THREE.SphereGeometry(.19, 14, 12), robeMat);
-    shoulder.position.set(sgn * .3, 1.92, .04);
+    const shoulder = new THREE.Mesh(new THREE.SphereGeometry(.2, 16, 12), robeMat);
+    shoulder.scale.set(1.05, .9, .95);
+    shoulder.position.set(sgn * .31, 1.94, .02);
     buddha.add(shoulder);
-    const a0 = new THREE.Vector3(sgn * .37, 1.9, .06);
-    const a1 = new THREE.Vector3(sgn * .17, 1.44, .34);
+    const a0 = new THREE.Vector3(sgn * .39, 1.9, .04);
+    const a1 = new THREE.Vector3(sgn * .1, 1.48, .38);
     const dir = a1.clone().sub(a0);
-    const arm = new THREE.Mesh(new THREE.CapsuleGeometry(.13, dir.length() - .16, 6, 12), robeMat);
+    const arm = new THREE.Mesh(new THREE.CapsuleGeometry(.145, Math.max(.04, dir.length() - .18), 8, 14), robeMat);
     arm.position.copy(a0).add(dir.clone().multiplyScalar(.5));
     arm.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize());
     arm.castShadow = true;
     buddha.add(arm);
-    const hand = new THREE.Mesh(new THREE.SphereGeometry(.1, 12, 10), skinMat);
-    hand.scale.set(1.25, .65, 1.35);
+    const hand = new THREE.Mesh(new THREE.SphereGeometry(.09, 14, 10), skinMat);
+    hand.scale.set(1.25, .5, 1.5);
     hand.position.copy(a1);
     hand.castShadow = true;
     buddha.add(hand);
   }
-  // 头
-  const neck = new THREE.Mesh(new THREE.CylinderGeometry(.13, .16, .16, 16), skinMat);
-  neck.position.set(0, 2.16, 0); buddha.add(neck);
+  // 头部以完整轮廓塑形：微低头、发髻收束，避免漂浮的小球比例
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(.15, .19, .22, 20), skinMat);
+  neck.position.set(0, 2.12, 0); buddha.add(neck);
   const faceTex = makeFaceTexture();
-  const headMat = new THREE.MeshStandardMaterial({ map: faceTex, roughness: .8 });
-  const head = new THREE.Mesh(new THREE.SphereGeometry(.28, 32, 24), headMat);
-  head.scale.set(.95, 1.06, .96);
+  const headMat = new THREE.MeshStandardMaterial({ map: faceTex, color: 0x766452, roughness: 1 });
+  const head = new THREE.Mesh(new THREE.SphereGeometry(.36, 36, 28), headMat);
+  head.scale.set(.94, 1.04, .94);
   head.position.set(0, 2.42, .015);
+  head.rotation.x = -.045;
   head.castShadow = true;
   buddha.add(head);
-  const ushnisha = new THREE.Mesh(new THREE.SphereGeometry(.105, 20, 16), skinMat);
-  ushnisha.position.set(0, 2.68, 0);
+  const hairMat = new THREE.MeshStandardMaterial({ color: 0x332a22, roughness: 1 });
+  const hair = new THREE.Mesh(new THREE.SphereGeometry(.315, 32, 20, 0, TAU, 0, Math.PI * .34), hairMat);
+  hair.scale.set(.98, 1.06, .98);
+  hair.position.set(0, 2.44, 0);
+  buddha.add(hair);
+  const ushnisha = new THREE.Mesh(new THREE.SphereGeometry(.085, 18, 14), hairMat);
+  ushnisha.position.set(0, 2.71, 0);
   ushnisha.castShadow = true;
   buddha.add(ushnisha);
-  const hairMat = new THREE.MeshStandardMaterial({ color: 0x2e241f, roughness: 1 });
-  const hair = new THREE.Mesh(new THREE.SphereGeometry(.285, 28, 18, 0, TAU, 0, Math.PI * .34), hairMat);
-  hair.scale.set(.98, 1.06, .98);
-  hair.position.set(0, 2.43, 0);
-  buddha.add(hair);
   for (const sgn of [-1, 1]) {
-    const ear = new THREE.Mesh(new THREE.SphereGeometry(.06, 10, 8), skinMat);
-    ear.scale.set(.5, 1.8, .8);
-    ear.position.set(sgn * .255, 2.4, 0);
+    const ear = new THREE.Mesh(new THREE.SphereGeometry(.065, 12, 10), skinMat);
+    ear.scale.set(.48, 1.75, .8);
+    ear.position.set(sgn * .29, 2.39, 0);
     buddha.add(ear);
   }
-  // 头光
-  const halo = new THREE.Mesh(new THREE.PlaneGeometry(1.55, 1.55),
-    new THREE.MeshBasicMaterial({
-      map: makeHaloTexture(), transparent: true, depthWrite: false, side: THREE.DoubleSide,
-      color: 0xffd8a6, opacity: .72
-    }));
-  halo.position.set(0, 2.3, -.3);
+  // 薄而克制的圆光，不使用彩色火焰尖瓣
+  const haloTex = canvas(512, 512);
+  const hx = haloTex.getContext('2d');
+  const hg = hx.createRadialGradient(256, 256, 126, 256, 256, 196);
+  hg.addColorStop(0, 'rgba(190,163,119,0)');
+  hg.addColorStop(.72, 'rgba(190,163,119,0)');
+  hg.addColorStop(.88, 'rgba(190,163,119,.34)');
+  hg.addColorStop(1, 'rgba(190,163,119,0)');
+  hx.fillStyle = hg; hx.fillRect(0, 0, 512, 512);
+  const haloMap = new THREE.CanvasTexture(haloTex);
+  haloMap.colorSpace = THREE.SRGBColorSpace;
+  // 光轮缩成低对比圆环，把视觉重点留给雕像轮廓
+  const halo = new THREE.Mesh(new THREE.PlaneGeometry(1.48, 1.48),
+    new THREE.MeshBasicMaterial({ map: haloMap, transparent: true, depthWrite: false, side: THREE.DoubleSide, color: 0xb9a681, opacity: .3 }));
+  halo.position.set(0, 2.34, -.3);
   buddha.add(halo);
   group.add(buddha);
 
@@ -638,22 +646,22 @@ export function buildCave(T) {
   function update(t) {
     const fl = flicker(t);
     const lampOn = smoothstep(24.6, 26.2, t);
-    lampLight.intensity = 11 * lampOn * fl;
+    lampLight.intensity = 6.2 * lampOn * fl;
     flame.scale.set(.17 + .025 * fl, .34 + .07 * fl, 1);
     glow.material.opacity = .26 * lampOn * (.85 + .15 * fl);
     // 地灯逐盏亮起
     floorLamps.forEach((L, i) => {
       const on = smoothstep(24.8 + i * .35, 25.9 + i * .35, t);
-      L.light.intensity = 2.1 * on * (0.9 + .1 * Math.sin(t * 9 + L.phase));
+    L.light.intensity = 1.35 * on * (0.9 + .1 * Math.sin(t * 9 + L.phase));
       L.flame.material.opacity = on * .95;
       L.glow.material.opacity = on * .28;
       L.bowl.material.emissiveIntensity = on * 1.1;
       L.flame.scale.set(.055 + .015 * fl, .12 + .03 * fl, 1);
     });
     const inCave = smoothstep(22.0, 26.0, t);
-    fill.intensity = 2.2 * inCave * (0.92 + .08 * Math.sin(t * 1.7));
-    fill2.intensity = .65 * inCave;
-    fillAmb.intensity = .22 * inCave + .04;
+    fill.intensity = 1.35 * inCave * (0.92 + .08 * Math.sin(t * 1.7));
+    fill2.intensity = .38 * inCave;
+    fillAmb.intensity = .16 * inCave + .025;
     // 藻井化开
     const sh = lotusMat.userData.shader;
     if (sh) sh.uniforms.uDissolve.value = smoothstep(47.7, 50.4, t);

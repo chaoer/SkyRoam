@@ -954,27 +954,23 @@
         const apron = shapePlane(rectShape(u, v, w.len + 11, w.wid + 11, 4.2), M.pavingWarm, 0.026 + (wingIdCounter % 7) * 0.0006);
         grp.add(apron);
 
-        // 成组的浅色遮阳片与层间阴影缝：按窗格分段，避免长翼立面被连续竖条切成梳齿。
+        // 细窄竖向遮阳翼片与层间压顶，让长翼立面有明确节奏；不改变主体轮廓或可碰撞范围
         const finMat = M.whiteBright;
         const facadeTop = H - floorH;
-        const finH = Math.max(0, facadeTop - 0.55);
-        if (finH > 1.4) {
-          const bayCount = Math.max(2, Math.floor(w.len / 24));
-          const bayStep = w.len / bayCount;
-          const finGeo = new THREE.BoxGeometry(0.12, finH, 0.24);
+        const finH = Math.max(0, facadeTop - 0.35);
+        if (finH > 1) {
+          const finGeo = new THREE.BoxGeometry(0.14, finH, 0.22);
+          const finCount = Math.max(2, Math.floor(w.len / 13));
           for (const side of [-1, 1]) {
-            for (let bay = 0; bay < bayCount; bay++) {
-              if (bay % 3 === 2) continue;
-              const x = u - w.len / 2 + bayStep * (bay + 0.5);
+            for (let k = 0; k <= finCount; k++) {
               const fin = new THREE.Mesh(finGeo, finMat);
-              fin.position.set(x, floorH + finH / 2 + 0.16, v + side * (w.wid / 2 + 0.08));
-              fin.rotation.y = side * 0.16;
+              fin.position.set(u - w.len / 2 + w.len * k / finCount, floorH + finH / 2 + 0.08, v + side * (w.wid / 2 + 0.04));
               fin.castShadow = true;
               grp.add(fin);
             }
             for (let floor = 1; floor < data.floors; floor++) {
-              const band = new THREE.Mesh(new THREE.BoxGeometry(w.len - 0.8, 0.075, 0.12), M.concrete);
-              band.position.set(u, floor * floorH + 0.045, v + side * (w.wid / 2 + 0.02));
+              const band = new THREE.Mesh(new THREE.BoxGeometry(w.len - 0.4, 0.12, 0.16), M.whiteBright);
+              band.position.set(u, floor * floorH + 0.08, v + side * (w.wid / 2 + 0.035));
               grp.add(band);
             }
           }

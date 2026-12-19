@@ -928,6 +928,36 @@ function buildPark() {
   add(archway({ w: 18, h: 9, text: '四季牌坊' }), 338, -62, 0.9);
   add(pavilion({ s: 5.2, h: 3.0, roofH: 2.0, plaqueText: '岳飞亭' }), 282, -26);
 
+  // 南门前完整台地：铺装必须覆盖门体两侧与进场方向，边缘顺接地形
+  {
+    const sx = 118, sz = 172, sy = heightAt(sx, sz);
+    const forecourtGeo = new THREE.PlaneGeometry(78, 64, 12, 10);
+    const forecourtPos = forecourtGeo.attributes.position;
+    for (let i = 0; i < forecourtPos.count; i++) {
+      const lx = forecourtPos.getX(i), lz = forecourtPos.getY(i);
+      const x = sx + lx, z = sz + 11 + lz;
+      const edge = Math.max(Math.abs(lx) / 39, Math.abs(lz) / 32);
+      const blend = smoothstep(.72, 1, edge);
+      forecourtPos.setZ(i, lerp(sy + 0.06, heightAt(x, z) + 0.06, blend));
+    }
+    forecourtGeo.computeVertexNormals();
+    const forecourt = new THREE.Mesh(forecourtGeo, MAT.paving);
+    forecourt.rotation.x = -Math.PI / 2;
+    forecourt.position.set(sx, 0, sz + 11);
+    forecourt.receiveShadow = true;
+    group.add(forecourt);
+    for (const side of [-1, 1]) {
+      group.add(box(0.55, 0.34, 64, MAT.stone, sx + side * 38.5, sy + 0.18, sz + 11));
+    }
+    group.add(box(78, 0.34, 0.55, MAT.stone, sx, sy + 0.18, sz - 21));
+    // 从南门向南延伸的三段低台阶，给高差一个明确的落地关系。
+    for (let i = 0; i < 6; i++) {
+      const depth = 1.15, rise = 0.22;
+      const y = sy - (i + 1) * rise;
+      group.add(box(38 + i * 2.2, rise, depth, MAT.marble, sx, y + rise / 2, sz + 32 + i * depth));
+    }
+  }
+
   // 南区
   add(luomeiHall(), 256, 96, -0.5);
   add(goosePond(), 196, 120);

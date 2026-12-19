@@ -4,11 +4,11 @@
 
 /* 楼层剖面：外五层，内九层（暗层夹在相邻明层之间） */
 const LEVELS = [
-  { hw: 15.0, bh: 7.0, eave: 2.5, hc: 3.6, porch: true },
-  { hw: 13.4, bh: 6.4, eave: 2.5, hc: 3.5, porch: true },
-  { hw: 12.0, bh: 6.0, eave: 2.5, hc: 3.4, porch: true },
-  { hw: 13.0, bh: 5.6, eave: 2.6, hc: 3.3, porch: true },
-  { hw: 9.6, bh: 4.9, eave: 2.8, hc: 5.6, porch: false, top: true },
+  { hw: 15.0, bh: 6.6, eave: 3.4, hc: 4.0, porch: true },
+  { hw: 13.2, bh: 6.2, eave: 3.3, hc: 3.9, porch: true },
+  { hw: 11.6, bh: 5.8, eave: 3.2, hc: 3.8, porch: true },
+  { hw: 10.1, bh: 5.4, eave: 3.1, hc: 3.7, porch: true },
+  { hw: 8.8, bh: 5.0, eave: 3.0, hc: 5.4, porch: false, top: true },
 ];
 
 const emissiveMats = [];
@@ -53,7 +53,7 @@ function wallPanels(hw, bh, bays, y) {
 
 function beamBand(hw, bh) {
   const g = new THREE.Group();
-  const h = 0.95;
+  const h = 1.25;
   const y = bh - h / 2;
   for (const [x, z, ry, w] of [
     [0, hw + 0.35, 0, hw * 2 + 1.4],
@@ -77,7 +77,7 @@ function bracketRingSimple(hw, bh) {
     [hw + 0.95, 0, Math.PI / 2, hw * 2 + 1.6],
     [-hw - 0.95, 0, -Math.PI / 2, hw * 2 + 1.6],
   ]) {
-    const band = box(w, 0.72, 0.14, MAT.bracket, x, y + 0.36, z);
+    const band = box(w, 1.0, 0.2, MAT.bracket, x, y + 0.5, z);
     band.rotation.y = ry;
     g.add(band);
   }
@@ -86,9 +86,9 @@ function bracketRingSimple(hw, bh) {
 
 function makePorch(hw, bh, yFloor) {
   const g = new THREE.Group();
-  const pw = hw * 0.60;          // 抱厦半宽
-  const pd = 2.9;                // 出挑深度
-  const ph = bh * 0.90;          // 抱厦檐口高度
+  const pw = hw * 0.66;          // 抱厦半宽
+  const pd = 3.6;                // 出挑深度
+  const ph = bh * 0.82;          // 抱厦檐口高度
   const centers = [
     [-(hw + pd / 2 - 0.35), 0, Math.PI],      // 西
     [hw + pd / 2 - 0.35, 0, 0],                // 东
@@ -119,8 +119,8 @@ function makePorch(hw, bh, yFloor) {
   }
   // 抱厦屋顶（带歇山正脊）
   const roof = buildRoof({
-    w: pw * 2 + 2.2, d: pd + 2.4, h: 1.35,
-    topW: pw * 0.9, topD: 0, lift: 1.0, sag: 0.14, curve: 1.02,
+    w: pw * 2 + 2.6, d: pd + 3.0, h: 1.65,
+    topW: pw * 0.9, topD: 0, lift: 1.15, sag: 0.14, curve: 1.02,
     uSeg: 16, vSeg: 6,
   });
   for (const [cx, cz, ry] of centers) {
@@ -233,7 +233,7 @@ function buildTower() {
 
     // 柱网、墙面、额枋、斗栱
     lvl.add(wallPanels(L.hw, L.bh, i === 0 ? 4 : 4, y));
-    const cols = 12;
+    const cols = 16;
     for (let c = 0; c < cols; c++) {
       const t = (c / cols) * 4;
       const side = Math.floor(t), f = t - side;
@@ -242,25 +242,26 @@ function buildTower() {
       else if (side === 1) { px = L.hw + 0.55; pz = L.hw - f * 2 * L.hw; }
       else if (side === 2) { px = L.hw - f * 2 * L.hw; pz = -L.hw - 0.55; }
       else { px = -L.hw - 0.55; pz = -L.hw + f * 2 * L.hw; }
-      lvl.add(cyl(0.28, 0.3, L.bh, 10, MAT.column, px, L.bh / 2, pz));
+      lvl.add(cyl(0.35, 0.37, L.bh, 10, MAT.column, px, L.bh / 2, pz));
       // 石柱础与承托斗：把柱脚、柱头从平涂红柱中读出来，强调楼层节奏。
-      lvl.add(cyl(0.39, 0.43, 0.28, 10, MAT.stone, px, 0.14, pz));
-      lvl.add(cyl(0.34, 0.37, 0.16, 10, MAT.gold, px, 0.34, pz));
-      lvl.add(cyl(0.38, 0.34, 0.18, 10, MAT.bracket, px, L.bh - 0.12, pz));
-      lvl.add(cyl(0.31, 0.34, 0.12, 10, MAT.gold, px, L.bh + 0.02, pz));
+      lvl.add(cyl(0.46, 0.5, 0.34, 10, MAT.stone, px, 0.17, pz));
+      lvl.add(cyl(0.4, 0.42, 0.18, 10, MAT.gold, px, 0.4, pz));
+      lvl.add(cyl(0.43, 0.4, 0.24, 10, MAT.bracket, px, L.bh - 0.16, pz));
+      lvl.add(cyl(0.36, 0.4, 0.16, 10, MAT.gold, px, L.bh + 0.04, pz));
     }
     // 每层外檐下加一道连续彩画腰线，收束深色斗栱与暖金屋瓦的交界。
-    const fasciaY = L.bh - 0.58;
+    const fasciaY = L.bh - 0.72;
     for (const [x, z, ry, w] of [
-      [0, L.hw + 0.48, 0, L.hw * 2 + 0.72],
-      [0, -L.hw - 0.48, Math.PI, L.hw * 2 + 0.72],
-      [L.hw + 0.48, 0, Math.PI / 2, L.hw * 2 + 0.72],
-      [-L.hw - 0.48, 0, -Math.PI / 2, L.hw * 2 + 0.72],
+      [0, L.hw + 0.64, 0, L.hw * 2 + 1.05],
+      [0, -L.hw - 0.64, Math.PI, L.hw * 2 + 1.05],
+      [L.hw + 0.64, 0, Math.PI / 2, L.hw * 2 + 1.05],
+      [-L.hw - 0.64, 0, -Math.PI / 2, L.hw * 2 + 1.05],
     ]) {
-      const line = box(w, 0.16, 0.22, MAT.ridge, x, fasciaY, z);
+      const line = box(w, 0.22, 0.32, MAT.ridge, x, fasciaY, z);
       line.rotation.y = ry;
       lvl.add(line);
     }
+    // 明确的暗色檐口线压住瓦面边缘，增强每层屋顶的横向轮廓。
     lvl.add(beamBand(L.hw, L.bh));
     lvl.add(bracketRingSimple(L.hw, L.bh));
 
@@ -271,7 +272,7 @@ function buildTower() {
     let roof;
     if (L.top) {
       roof = buildPyramidRoof({
-        w: (L.hw + L.eave) * 2, h: L.hc, lift: 1.6, sag: 0.16, curve: 1.15,
+        w: (L.hw + L.eave + 0.25) * 2, h: L.hc, lift: 1.9, sag: 0.12, curve: 1.05,
         uSeg: 28, vSeg: 9,
       });
       roof.position.y = L.bh;
@@ -293,11 +294,11 @@ function buildTower() {
     } else {
       const next = LEVELS[i + 1];
       roof = buildRoof({
-        w: (L.hw + L.eave) * 2,
+        w: (L.hw + L.eave + 0.4) * 2,
         h: L.hc,
         topW: (next.hw - 0.45) * 2,
         topD: (next.hw - 0.45) * 2,
-        lift: 1.45, sag: 0.16, curve: 1.08,
+        lift: 1.75, sag: 0.13, curve: 1.0,
         uSeg: 26, vSeg: 8,
       });
       roof.position.y = L.bh;

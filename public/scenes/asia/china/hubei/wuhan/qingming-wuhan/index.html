@@ -3597,10 +3597,8 @@ var TREE=(function(){
     var dr=runs(ctx,E,40,80); for(i=0;i<dr.length;i++)if(R()<0.8){ var sh=rr(-1,1), dp=dr[i].map(function(p){ return [p[0],p[1]+sh]; }); plineZ(ctx,ST.DRAFT,C.ink,rr(55,85),0.5,dp,zf,false); }
     // the ridge: one stroke at the primary grade
     ctx.bline(ST.TREES,mx(E),C.ink,PR.a+rr(-6,10),PR.w*rr(0.9,1.02),E,z);
-    // 皴 (D-10): the body is the three or four fold curves from crest to foot; each fold is drawn as a broken texture line, and
-    // the 皴 are short hatches that start at the fold and run down-slope on its shaded side — rows of them, dense at the fold,
-    // thinning to nothing between folds; the lit side gets only a few right at the fold. No head, no tail, no grid between.
-    var cun=batch(ctx,ST.TREES,C.ink,z), TX=grades(ctx).T, SG=grades(ctx).S, folds=hk.folds, nearest=hk.nearest, footY=hk.footY, HA=0.8; // hill 皴 one grade paler than the trees' twigs (D-16 d)
+    // Larger, legible mountain planes: the washes stay bounded by the existing hill footprint and dissolve through the same noise mask.
+    var cun=batch(ctx,ST.TREES,C.ink,z), TX=grades(ctx).T, SG=grades(ctx).S, folds=hk.folds, nearest=hk.nearest, footY=hk.footY, HA=0.94; // hill 皴 one grade paler than the trees' twigs (D-16 d)
     for(i=0;i<folds.length;i++){ var F=folds[i].pts, fc=folds[i].cum, ft=fc[fc.length-1], fr=runs(ctx,F,12,30), r2;
       for(r2=0;r2<fr.length;r2++){ if(R()<0.2)continue; var fade0=fc[Math.min(fc.length-1,F.indexOf(fr[r2][0]))]/ft, fp2=fr[r2].slice(0,Math.max(2,fr[r2].length-ri(0,1)));
         ctx.bline(ST.TREES,mx(fp2),C.ink,(TX.a+rr(20,45)-fade0*35)*HA,TX.w*rr(1.05,1.25),fp2,z); }
@@ -3671,7 +3669,7 @@ var TREE=(function(){
     while(mp<total-4){ var m=at(E,cum,mp); if(R()<0.7){ var nm=R()<0.35?2:1; for(k=0;k<nm;k++)mo.push({p:[[m.x+rr(-1.5,1.5)+k*2,m.y+rr(0.3,1.8)]],w:rr(1,1.4),a:rr(180,220)}); } mp+=rr(10,30); }
     mo.done();
     // the wash, bounded by the ridge and fading out toward the foot through noise holes
-    var col=hk.tone==='huaqing'?C.huaqing:C.danmo, ink=hk.tone==='huaqing'?rr(0.1,0.14):rr(0.11,0.15), bb=hk.bb, yat=hk.yat;
+    var col=hk.tone==='huaqing'?C.huaqing:C.danmo, ink=hk.tone==='huaqing'?rr(0.15,0.19):rr(0.16,0.2), bb=hk.bb, yat=hk.yat;
     var pred=function(px,py){ var yr=yat(px), f=(py-yr)/Math.max(6,footY(px)-yr), nf=nearest(px,py), sh=nf.d<0?Math.exp(-nf.d*nf.d/900):Math.exp(-nf.d*nf.d/60)*0.5;
       for(var vv=0;vv<hk.valleys.length;vv++){ var VV=hk.valleys[vv], vt2=Math.max(0,Math.min(1,(py-VV.pts[0][1])/Math.max(1,VV.pts[VV.pts.length-1][1]-VV.pts[0][1]))), vd=(px-VV.xat(py))/Math.max(6,VV.hw(vt2)*0.9); sh=Math.max(sh,Math.exp(-vd*vd)*(0.85-vt2*0.55)); } return ctx.noise(px*0.13,py*0.13,3.3)*0.7+ctx.noise(px*0.03,py*0.03,8.1)*0.3>0.2+f*0.7-sh*0.3; };
     ctx.dabs(ST.INDIGO,{x0:bb[0],x1:bb[2],y0:bb[1],y1:bb[3],z:z,inside:ctx.polyInside(hk.poly),edge:ctx.polyEdge(hk.poly)},col,ink,2.4,2.2,pred);
@@ -3681,8 +3679,8 @@ var TREE=(function(){
     var freg={x0:bb[0],x1:bb[2],y0:bb[1],y1:bb[3]+2,z:z,inside:ctx.polyInside(fpts),edge:ctx.polyEdge(fpts)};
     var fpred=function(px,py){ var yr=yat(px), f=(py-yr)/Math.max(6,footY(px)-yr); return ctx.noise(px*0.12,py*0.12,9.4)>0.2+(1-f)*0.9; };
     var gpred=function(px,py){ var nf=nearest(px,py); if(nf.d<0&&nf.d>-8)return false; return fpred(px,py)&&ctx.noise(px*0.07,py*0.07,9.9)>0.35; };
-    ctx.dabs(ST.OCHRE,freg,C.ochre,0.14,2.6,2.6,fpred);
-    ctx.dabs(ST.INDIGO,freg,C.zhilv||ZHILV,0.15,2.6,2.6,gpred);
+    ctx.dabs(ST.OCHRE,freg,C.ochre,0.22,2.3,2.8,fpred);
+    ctx.dabs(ST.INDIGO,freg,C.zhilv||ZHILV,0.22,2.3,2.8,gpred);
     var fp=hillFootprint(ctx,s), out={fp:fp,slots:{ridge:E,top:hk.bb[1],kind:'hill'}}; ctx.reg.zones.push({kind:'hill',fp:fp,slots:out.slots}); return out; }
 
   return {footprint:footprint,build:build,bank:bank,hill:hill,hillFootprint:hillFootprint};

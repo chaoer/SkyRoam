@@ -317,82 +317,55 @@ export function buildWorld(scene, renderer) {
     for (const x of [2.4, 5.0, 7.6]) box(0.26, 0.8, 0.26, M.darkSmooth, x, -0.25, B.zLeg);
   }
 
-  /* ================= 片石假山：层叠太湖石群峰 ================= */
+  /* ================= 片石假山：太湖石主峰与连绵山脚 ================= */
   {
-    // 连续的起伏轮廓由有棱面的自然石体叠成，不再像一排薄片屏风。
-    const rocks = [];
-    const caps = [];
-    const peaks = [
-      { x: -2.6, z: 35.7, h: 4.9, r: 2.0, weight: 1.0 },
-      { x: 3.25, z: 35.9, h: 3.2, r: 1.55, weight: 0.74 },
-      { x: -7.4, z: 36.0, h: 2.2, r: 1.35, weight: 0.56 },
-    ];
-    const rockGeo = new THREE.DodecahedronGeometry(1, 0);
+    // 一组彼此咬合的大体量石峰，远看先读出完整山形，近看再见自然断面。
+    const stoneGeo = new THREE.IcosahedronGeometry(1, 2);
     const cTmp = new THREE.Color();
-    for (const peak of peaks) {
-      // 底层宽石稳住山脚，上层石体向峰顶收束，形成可读的双峰山势。
-      // 少量大体量石块比密集碎片更接近片石叠山的连续轮廓。
-      const count = Math.round(peak.h * 3.1);
-      for (let i = 0; i < count; i++) {
-        const t = (i + 0.5) / count;
-        const a = i * 2.39996 + T.rr(-0.24, 0.24);
-        const radial = peak.r * Math.sqrt(T.rr(0.04, 1)) * (1 - 0.28 * t);
-        const y = 0.18 + t * peak.h + T.rr(-0.22, 0.22);
-        const width = peak.r * (0.72 - 0.34 * t) * T.rr(0.72, 1.18);
-        const depth = peak.r * (0.56 - 0.20 * t) * T.rr(0.72, 1.22);
-        const geo = rockGeo.clone();
-        const pos = geo.attributes.position;
-        for (let v = 0; v < pos.count; v++) {
-          const n = 0.88 + T.rr(-0.15, 0.13);
-          pos.setXYZ(v, pos.getX(v) * n, pos.getY(v) * (0.9 + T.rr(-0.1, 0.1)), pos.getZ(v) * n);
-        }
-        pos.needsUpdate = true;
-        geo.computeVertexNormals();
-        const color = new Float32Array(pos.count * 3);
-        const base = T.rr(0.40, 0.57);
-        const hue = 0.10 + T.rr(-0.018, 0.018);
-        const sat = 0.07 + T.rr(0.02, 0.05);
-        for (let v = 0; v < pos.count; v++) {
-          const shade = THREE.MathUtils.clamp(base + pos.getY(v) * 0.08 + T.rr(-0.035, 0.02), 0.34, 0.68);
-          cTmp.setHSL(hue, sat, shade);
-          color[v * 3] = cTmp.r; color[v * 3 + 1] = cTmp.g; color[v * 3 + 2] = cTmp.b;
-        }
-        geo.setAttribute('color', new THREE.BufferAttribute(color, 3));
-        const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(T.rr(-0.34, 0.34), T.rr(0, 6.28), T.rr(-0.28, 0.28)));
-        const x = peak.x + Math.cos(a) * radial;
-        const z = peak.z + Math.sin(a) * radial * 0.42;
-        const scale = new THREE.Vector3(width * 1.16, Math.max(0.62, peak.h / Math.sqrt(count) * T.rr(1.35, 2.15)), depth * 1.12);
-        const matrix = new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), q, scale);
-        geo.applyMatrix4(matrix);
-        rocks.push(geo);
+    const rocks = [];
+    const stoneForms = [
+      // 贴地横向基岩把峰脚连成一体
+      { x: -3.4, z: 36.55, w: 4.9, h: 1.05, d: 1.45, y: 0.53, yaw: -0.08, tone: 0.29 },
+      { x: -7.35, z: 36.45, w: 2.05, h: 1.15, d: 1.2, y: 0.57, yaw: 0.18, tone: 0.32 },
+      // 左肩峰、主峰、右侧次峰构成高低相依的轮廓
+      { x: -6.0, z: 36.35, w: 1.65, h: 2.35, d: 1.0, y: 1.13, yaw: -0.12, tone: 0.31 },
+      { x: -3.05, z: 36.6, w: 2.25, h: 4.45, d: 1.18, y: 2.15, yaw: 0.1, tone: 0.28 },
+      { x: -0.55, z: 36.45, w: 2.35, h: 2.35, d: 1.3, y: 1.14, yaw: -0.16, tone: 0.32 },
+      { x: 1.6, z: 36.75, w: 1.45, h: 3.05, d: 0.98, y: 1.48, yaw: 0.12, tone: 0.30 },
+      { x: 3.4, z: 36.55, w: 1.8, h: 1.4, d: 1.15, y: 0.68, yaw: -0.1, tone: 0.34 },
+    ];
+    for (let ri = 0; ri < stoneForms.length; ri++) {
+      const form = stoneForms[ri];
+      const geo = stoneGeo.clone();
+      const pos = geo.attributes.position;
+      const color = new Float32Array(pos.count * 3);
+      // Gentle, deterministic distortion keeps each mass craggy without noisy pebble facets.
+      for (let v = 0; v < pos.count; v++) {
+        const x = pos.getX(v), y = pos.getY(v), z = pos.getZ(v);
+        const n = 1 + 0.085 * Math.sin(x * 8.1 + z * 3.7 + ri) * Math.cos(y * 6.3 - z * 4.4);
+        pos.setXYZ(v, x * n, y * (1 + 0.06 * Math.sin(x * 5.2 + z * 7.1)), z * n);
+        const shade = THREE.MathUtils.clamp(form.tone + y * 0.045 + 0.018 * Math.sin(x * 5 + z * 4), 0.23, 0.39);
+        cTmp.setHSL(0.09, 0.075, shade); // 暖灰石色，避免发白或偏土黄
+        color[v * 3] = cTmp.r;
+        color[v * 3 + 1] = cTmp.g;
+        color[v * 3 + 2] = cTmp.b;
       }
-      // 峰顶露出少量尖棱石，避免圆润土堆感.
-      for (let i = 0; i < 4; i++) {
-        const geo = new THREE.ConeGeometry(T.rr(0.42, 0.68), T.rr(0.9, 1.55), 5, 1);
-        geo.rotateY(T.rr(0, 6.28));
-        geo.rotateZ(T.rr(-0.16, 0.16));
-        const capColor = new Float32Array(geo.attributes.position.count * 3);
-        const capTone = T.rr(0.62, 0.78);
-        for (let v = 0; v < geo.attributes.position.count; v++) {
-          cTmp.setHSL(0.10 + T.rr(-0.012, 0.012), 0.09, T.rr(0.43, 0.58));
-          capColor[v * 3] = cTmp.r; capColor[v * 3 + 1] = cTmp.g; capColor[v * 3 + 2] = cTmp.b;
-        }
-        geo.setAttribute('color', new THREE.BufferAttribute(capColor, 3));
-        geo.translate(peak.x + T.rr(-0.72, 0.72), peak.h + T.rr(-0.25, 0.48), peak.z + T.rr(-0.16, 0.16));
-        caps.push(geo);
-      }
+      pos.needsUpdate = true;
+      geo.setAttribute('color', new THREE.BufferAttribute(color, 3));
+      geo.computeVertexNormals();
+      geo.scale(form.w / 2, form.h / 2, form.d / 2);
+      geo.rotateY(form.yaw);
+      geo.translate(form.x, form.y, form.z);
+      rocks.push(geo);
     }
     const merged = mergeGeometries(rocks, false);
-    const stoneMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.94, vertexColors: true, flatShading: true });
-    const mesh = new THREE.Mesh(merged, stoneMat);
-    mesh.castShadow = true; mesh.receiveShadow = true;
-    scene.add(mesh);
-    const capMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.94, vertexColors: true, flatShading: true });
-    for (const cap of caps) {
-      const capMesh = new THREE.Mesh(cap, capMat);
-      capMesh.castShadow = true; capMesh.receiveShadow = true;
-      scene.add(capMesh);
-    }
+    const stoneMat = new THREE.MeshStandardMaterial({
+      color: 0xffffff, roughness: 0.96, metalness: 0, vertexColors: true, flatShading: true,
+    });
+    const massif = new THREE.Mesh(merged, stoneMat);
+    massif.castShadow = true;
+    massif.receiveShadow = true;
+    scene.add(massif);
     // 墙脚压石
     box(29, 0.35, 0.5, M.dark, 0, 0.1, 39.28);
   }
